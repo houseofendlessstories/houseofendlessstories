@@ -1,0 +1,258 @@
+---
+import { CATEGORIES, SITE } from '../config/site';
+import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
+
+const defaultWhatsappHref = buildWhatsAppUrl(
+  'Hi House of Endless Stories, I would like to check availability.',
+);
+const defaultMailHref = buildMailtoUrl(
+  'Availability inquiry — House of Endless Stories',
+  'Hi House of Endless Stories,\n\nI would like to check availability.\nEvent type:\nPreferred date:\nCity / area:\nDetails:',
+);
+const telHref = buildTelUrl();
+---
+
+<div class="booking-shell">
+  <form
+    class="booking-form"
+    data-booking-form
+    data-phone-digits={SITE.contact.phoneDigits}
+    data-email={SITE.contact.email}
+    aria-label="Check date availability"
+  >
+    <div class="field-group">
+      <label class="field-label" for="booking-event-type">Event type</label>
+      <select class="field-control" id="booking-event-type" name="eventType" required>
+        {CATEGORIES.map((category) => (
+          <option value={category.slug}>{category.label}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label" for="booking-date">Preferred date</label>
+        <input class="field-control" id="booking-date" name="date" type="date" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="booking-city">City or area</label>
+        <select class="field-control" id="booking-city" name="city">
+          <option value="Austin, TX">Austin, TX</option>
+          <option value="San Antonio, TX">San Antonio, TX</option>
+          <option value="Central TX">Central TX (nearby)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="booking-note">A quick note (optional)</label>
+      <textarea
+        class="field-control field-textarea"
+        id="booking-note"
+        name="note"
+        rows="4"
+        placeholder="Guest count, time of day, or anything you want to share — no street address needed."
+      ></textarea>
+    </div>
+
+    <p class="booking-disclosure">
+      Choosing either option below opens WhatsApp or your email app with your details prefilled. Nothing is sent until you press send.
+    </p>
+
+    <div class="booking-buttons">
+      <a
+        class="btn-primary"
+        href={defaultWhatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-booking-whatsapp
+      >
+        Continue in WhatsApp
+      </a>
+      <a
+        class="btn-secondary"
+        href={defaultMailHref}
+        data-booking-email
+      >
+        Continue by email
+      </a>
+    </div>
+  </form>
+
+  <noscript>
+    <div class="noscript-fallback">
+      <p>JavaScript is turned off — use these direct links to reach us right away:</p>
+      <ul>
+        <li>
+          <a href={defaultWhatsappHref} target="_blank" rel="noopener noreferrer">
+            WhatsApp: +1 {SITE.contact.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={defaultMailHref}>Email: {SITE.contact.email}</a>
+        </li>
+        <li>
+          <a href={telHref}>Call: {SITE.contact.phoneDisplay}</a>
+        </li>
+      </ul>
+    </div>
+  </noscript>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-booking-form]');
+  if (form) {
+    const eventSelect = form.querySelector<HTMLSelectElement>('#booking-event-type');
+    const dateInput = form.querySelector<HTMLInputElement>('#booking-date');
+    const citySelect = form.querySelector<HTMLSelectElement>('#booking-city');
+    const noteInput = form.querySelector<HTMLTextAreaElement>('#booking-note');
+    const waLink = form.querySelector<HTMLAnchorElement>('[data-booking-whatsapp]');
+    const emailLink = form.querySelector<HTMLAnchorElement>('[data-booking-email]');
+
+    const rawDigits = form.dataset.phoneDigits ?? '';
+    const emailAddress = form.dataset.email ?? '';
+
+    // Preselect event type from URL query parameter (?category=graduation, etc.)
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get('category');
+    if (requestedCategory && eventSelect) {
+      const hasOption = Array.from(eventSelect.options).some(
+        (opt) => opt.value === requestedCategory,
+      );
+      if (hasOption) {
+        eventSelect.value = requestedCategory;
+      }
+    }
+
+    const updateLinks = () => {
+      const eventLabel =
+        eventSelect?.selectedOptions[0]?.textContent?.trim() ?? 'Photography session';
+      const preferredDate = dateInput?.value.trim() ?? '';
+      const city = citySelect?.value.trim() ?? '';
+      const note = noteInput?.value.trim() ?? '';
+
+      const lines = ['Hi House of Endless Stories, I would like to check availability.'];
+      lines.push(`Event type: ${eventLabel}`);
+      if (preferredDate) lines.push(`Preferred date: ${preferredDate}`);
+      if (city) lines.push(`City / area: ${city}`);
+      if (note) lines.push(`Details: ${note}`);
+
+      const message = lines.join('\n');
+
+      if (waLink && /^\d{10}$/.test(rawDigits)) {
+        waLink.href = `https://wa.me/1${rawDigits}?text=${encodeURIComponent(message)}`;
+      }
+      if (emailLink && emailAddress) {
+        const subject = `${eventLabel} availability inquiry`;
+        emailLink.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      }
+    };
+
+    form.addEventListener('input', updateLinks);
+    form.addEventListener('change', updateLinks);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      updateLinks();
+      waLink?.click();
+    });
+
+    updateLinks();
+  }
+</script>
+
+<style>
+  .booking-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .field-row {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .field-label {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .field-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.875rem;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.4;
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-rule);
+    border-radius: 0;
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  .field-control:hover {
+    border-color: var(--color-slate);
+  }
+
+  .field-control:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-color: var(--color-ink);
+  }
+
+  .field-textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .booking-disclosure {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+
+  .booking-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .noscript-fallback {
+    padding: var(--space-4);
+    border: 1px solid var(--color-rule);
+    background-color: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+
+  .noscript-fallback ul {
+    margin: var(--space-3) 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+</style>

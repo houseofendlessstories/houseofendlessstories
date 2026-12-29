@@ -5,7 +5,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StoryGallery from '../../components/StoryGallery.astro';
 import TestimonialList from '../../components/TestimonialList.astro';
 import { CATEGORY_MAP } from '../../config/site';
-import { buildWhatsAppUrl } from '../../lib/contact';
 import { formatStoryDate, getNextStory, getPublishedStories, type StoryEntry } from '../../lib/stories';
 
 export async function getStaticPaths() {
@@ -34,9 +33,7 @@ if (formattedDate) {
   metaParts.push(formattedDate);
 }
 
-const bookingHref = buildWhatsAppUrl(
-  `Hi House of Endless Stories, I would like to ask about ${category.label.toLowerCase()} photography.`,
-);
+const bookingHref = `/book/?category=${encodeURIComponent(category.slug)}`;
 const hasNarrative = Boolean(story.body && story.body.trim().length > 0);
 ---
 
@@ -85,14 +82,9 @@ const hasNarrative = Boolean(story.body && story.body.trim().length > 0);
         <div class="cta-inner">
           <h2 class="cta-heading">Planning {category.label.toLowerCase()}?</h2>
           <p class="cta-copy">
-            Ask about open dates in Austin, San Antonio, and Central Texas. Opens WhatsApp — nothing is sent until you press send.
+            Ask about open dates in Austin, San Antonio, and Central Texas. Pick your date and send via WhatsApp or email — nothing is sent until you press send.
           </p>
-          <a
-            class="btn-primary"
-            href={bookingHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="btn-primary" href={bookingHref}>
             Check availability for {category.shortLabel.toLowerCase()}
           </a>
         </div>

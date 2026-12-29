@@ -56,4 +56,3 @@ order: 3
 published: true
 ---
 
-Draft story copy pending confirmation in `CONTENT_TODO.md`. Note: review `housewarming-17.jpg` (partial street number visible on brick) and `housewarming-08.jpg` before final launch.

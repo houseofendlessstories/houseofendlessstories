@@ -77,9 +77,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
               </div>
               <a
                 class="link-quiet service-action"
-                href={buildWhatsAppUrl(`Hi House of Endless Stories, I would like to ask about ${category.label.toLowerCase()} photography.`)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`/book/?category=${encodeURIComponent(category.slug)}`}
               >
                 {hasPublished ? 'Enquire' : 'Ask availability'}
               </a>
@@ -117,7 +115,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
         <p>{SITE.aboutDraft}</p>
         <p class="about-areas">Serving {SITE.serviceAreas.join(', ')}.</p>
         <div class="about-actions">
-          <a class="link-quiet" href="/#book">Check availability for your date</a>
+          <a class="link-quiet" href="/about/">More about the studio</a>
         </div>
       </div>
     </div>
@@ -135,8 +133,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
       </div>
 
       <div class="booking-actions">
+        <a class="btn-primary" href="/book/">
+          Check my date
+        </a>
         <a
-          class="btn-primary"
+          class="btn-secondary"
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"

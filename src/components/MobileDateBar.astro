@@ -1,12 +1,9 @@
 ---
-import { buildWhatsAppUrl } from '../lib/contact';
-
-const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
 ---
 
 <aside class="mobile-date-bar" aria-label="Quick booking" data-mobile-bar hidden>
-  <a class="mobile-bar-text" href="/#book">Check your date</a>
-  <a class="btn-primary mobile-bar-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+  <span class="mobile-bar-text">Have a date in mind?</span>
+  <a class="btn-primary mobile-bar-cta" href="/book/">
     Check my date
   </a>
 </aside>

@@ -42,4 +42,3 @@ order: 1
 published: true
 ---
 
-Draft story copy pending confirmation in `CONTENT_TODO.md`. Replace with approved notes about the celebration (metro area only, no home address, no children's full names).

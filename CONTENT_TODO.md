@@ -15,14 +15,11 @@ The placeholder gate in `scripts/check-placeholders.ts` intentionally blocks `np
 - [ ] **Slide Show duplicates:** Top-level `Slide Show/` contains full-resolution copies matching selected images from `Birthday-1`, `Birthday-2`, and `House Warming`. Confirm the final 5–10 hero slides once the full library is curated.
 - [ ] **Corrupt file check:** The previously noted 2-byte `Birthday-A (2).jpg` appears intact (multi-MB) in this temporary source folder. Confirm against your primary backup before deleting any old folders.
 - [ ] **Reference frames NOT yet in the temporary source folder:**
-  - [ ] Monochrome father & daughter portrait (*"Every second of her growing up."*)
-  - [ ] Couple walking down the hallway (`H&P-28` — *"Side by side in the in-between."*)
-  - [ ] Gender reveal & celebration (`H&P-210 / 215 / 230 / 237` — *"Joy that can't stay inside the lines."*)
   - [ ] Archival / inverted candid frame (*"Seen from a different angle."*)
+- [x] **Gender Reveal frames imported (`src/assets/stories/harini-pradeep-gender-reveal/`):** `h-p-28.jpg`, `h-p-210.jpg`, `h-p-215.jpg`, `h-p-230.jpg`, `h-p-237.jpg`, `h-p-240.jpg` (31 photos total) are now imported and published in preview (`harini-pradeep-gender-reveal.md`). Confirm whether to add `h-p-28.jpg` and `h-p-230.jpg` / `h-p-240.jpg` to the hero slideshow.
 - [ ] **Categories without photos yet** (booking lists all 6 services; gallery filters stay hidden for empty categories until published stories are added):
   - [ ] Graduation photos (`graduation`)
   - [ ] Baby showers (`baby-shower`)
-  - [ ] Gender reveals (`gender-reveal`)
   - [ ] Fashion (`fashion`)
 
 ## Draft stories & metadata to confirm
@@ -30,8 +27,9 @@ All currently published stories use `published: true` / `featured: true` strictl
 
 - [ ] **Birthday story one (`birthday-story-one`)** — confirm final title, slug, metro city (`Austin, TX` / `San Antonio, TX` / `Central TX`), optional date, hook, and photo captions. Never add home addresses or children's full names.
 - [ ] **Birthday story two (`birthday-story-two`)** — confirm final title, slug, metro city, optional date, hook, and photo captions. Never add home addresses or children's full names.
-- [ ] **House warming story (`house-warming-story`)** — confirm final title, slug, metro city, optional date, hook, and photo captions. Never add home addresses or children's full names.
+- [ ] **House warming story (`house-warming-story`)** — confirm final title, slug, metro city, optional date, hook, and optional narrative body. Never add home addresses or children's full names.
   - [ ] **Privacy review:** `housewarming-17.jpg` (and duplicate `hero/slide-10.jpg`) shows house number `248` on the brick next to the garage — crop/retouch or exclude before final launch if you prefer. Review `housewarming-08.jpg` (exterior with white SUV) as well.
+- [ ] **Harini & Pradeep's Gender Reveal (`harini-pradeep-gender-reveal`)** — confirm city (`San Antonio, TX` currently set as requested placeholder), optional date, and optional narrative body. First names only for adults; no street addresses or children's full names.
 
 ## Draft hero headlines & subtexts
 These draft headlines were supplied as initial direction and should be paired against final confirmed photos once missing frames arrive:

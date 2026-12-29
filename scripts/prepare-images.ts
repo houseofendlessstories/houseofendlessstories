@@ -18,6 +18,7 @@ const JPEG_QUALITY = 85;
 const FOLDER_MAP = new Map<string, string>([
   ['birthday-1', 'stories/birthday-story-one'],
   ['birthday-2', 'stories/birthday-story-two'],
+  ['gender reveal', 'stories/harini-pradeep-gender-reveal'],
   ['house warming', 'stories/house-warming-story'],
   ['slide show', 'hero'],
 ]);

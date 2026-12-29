@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found."
+  showMobileBar={false}
+>
+  <section class="not-found">
+    <div class="container not-found-inner">
+      <h1 class="not-found-title">This page isn’t here.</h1>
+      <p class="not-found-copy">
+        The link may have moved or no longer exists. You can browse published stories, return home, or check availability for your date.
+      </p>
+      <div class="not-found-actions">
+        <a class="btn-primary" href="/stories/">Browse stories</a>
+        <a class="link-quiet" href="/">Return home</a>
+        <a class="link-quiet" href="/book/">Check my date</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4.5rem, 12vw, 8.5rem);
+  }
+
+  .not-found-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: 58ch;
+  }
+
+  .not-found-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .not-found-copy {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    line-height: 1.62;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    padding-top: var(--space-2);
+  }
+</style>
