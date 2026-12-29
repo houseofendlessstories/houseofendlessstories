@@ -45,6 +45,18 @@ export function buildMailtoUrl(subject?: string, body?: string): string {
   return params.length > 0 ? `${base}?${params.join('&')}` : base;
 }
 
+/**
+ * Instagram Direct Message link: https://ig.me/m/<handle>
+ * Returns null while the handle is still a flagged placeholder.
+ */
+export function buildInstagramDmUrl(): string | null {
+  const raw = SITE.contact.instagramHandle.trim().replace(/^@/, '');
+  if (!raw || /TODO/i.test(raw)) {
+    return null;
+  }
+  return `https://ig.me/m/${encodeURIComponent(raw)}`;
+}
+
 export interface BookingInquiry {
   eventType?: string;
   date?: string;

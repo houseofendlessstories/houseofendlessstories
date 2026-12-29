@@ -6,20 +6,20 @@ import { CATEGORIES, SITE } from '../config/site';
 
 <BaseLayout
   title="About"
-  description="About House of Endless Stories — calm, story-led event and portrait photography in Austin, San Antonio, and Central Texas."
+  description="About House of Endless Stories — calm, story-led event and portrait photography in San Antonio, Austin, and Central Texas."
   showMobileBar={true}
 >
   <section class="about-page">
     <div class="container about-grid">
       <header class="about-lead">
         <h1 class="page-title">Quiet storytelling for the days you want to keep.</h1>
-        <p class="about-area">Serving {SITE.serviceAreas.join(', ')}.</p>
+        <p class="about-area">Serving <strong class="area-accent">San Antonio and Austin</strong>, plus nearby Central TX.</p>
       </header>
 
       <div class="about-content">
         <p class="about-prose">{SITE.aboutDraft}</p>
         <p class="about-prose">
-          We photograph birthdays and graduation photos, house warmings, baby showers, gender reveals, and fashion portraits. Galleries preserve each frame at its natural vertical or horizontal proportion so every family moment stays whole.
+          We photograph birthdays, graduation photos, house warmings, baby showers, gender reveals, and fashion portraits across <strong class="area-accent">San Antonio and Austin</strong>. Galleries preserve each frame at its natural vertical or horizontal proportion so every family moment stays whole.
         </p>
 
         <div class="about-actions">
@@ -99,6 +99,11 @@ import { CATEGORIES, SITE } from '../config/site';
   .about-area {
     font-size: var(--text-sm);
     color: var(--color-slate);
+  }
+
+  .area-accent {
+    color: var(--color-ink);
+    font-weight: 500;
   }
 
   .about-content {

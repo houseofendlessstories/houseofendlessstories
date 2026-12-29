@@ -5,12 +5,11 @@ import StoryCard from '../components/StoryCard.astro';
 import TestimonialList from '../components/TestimonialList.astro';
 import { CATEGORIES, SITE } from '../config/site';
 import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
-import { getActiveCategories, getFeaturedStories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
+import { getFeaturedStories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
 
 const heroSlides = await getPublishedHeroSlides();
 const publishedStories = await getPublishedStories();
 const featuredStories = await getFeaturedStories();
-const activeCategorySlugs = new Set(getActiveCategories(publishedStories).map((c) => c.slug));
 
 const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
 const mailHref = buildMailtoUrl('Photography availability inquiry');
@@ -25,7 +24,13 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 ];
 ---
 
-<BaseLayout title={SITE.name} description={SITE.description} showMobileBar={true}>
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  ogImage="/og/default.jpg"
+  ogImageAlt="Black-and-white candid portrait of a father holding his smiling toddler daughter near a bright window"
+  showMobileBar={true}
+>
   <Hero slides={heroSlides} />
 
   <section id="stories" class="section" aria-labelledby="stories-heading">
@@ -57,39 +62,6 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   <hr class="section-rule" />
 
-  <section id="what-we-photograph" class="section" aria-labelledby="services-heading">
-    <div class="container split-section">
-      <div class="split-lead" data-reveal>
-        <h2 id="services-heading" class="section-heading">What we photograph</h2>
-        <p class="section-intro">
-          Birthdays and graduation photos, house warmings, baby showers, gender reveals, and fashion portraits across Austin and San Antonio.
-        </p>
-      </div>
-
-      <ul class="services-list">
-        {CATEGORIES.map((category) => {
-          const hasPublished = activeCategorySlugs.has(category.slug);
-          return (
-            <li class="service-row" data-reveal>
-              <div class="service-text">
-                <h3 class="service-name">{category.label}</h3>
-                <p class="service-desc">{category.bookingDescription}</p>
-              </div>
-              <a
-                class="link-quiet service-action"
-                href={`/book/?category=${encodeURIComponent(category.slug)}`}
-              >
-                {hasPublished ? 'Enquire' : 'Ask availability'}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </section>
-
-  <hr class="section-rule" />
-
   <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
     <div class="container split-section">
       <div class="split-lead" data-reveal>
@@ -105,6 +77,34 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   <hr class="section-rule" />
 
+  <section id="what-we-photograph" class="section" aria-labelledby="services-heading">
+    <div class="container split-section">
+      <div class="split-lead" data-reveal>
+        <h2 id="services-heading" class="section-heading">What we photograph</h2>
+        <p class="section-intro">
+          Birthdays, graduation photos, house warmings, baby showers, gender reveals, and fashion portraits across <strong class="area-accent">San Antonio and Austin</strong>.
+        </p>
+      </div>
+
+      <div class="services-wrap">
+        <ul class="services-list">
+          {CATEGORIES.map((category) => (
+            <li class="service-row" data-reveal>
+              <h3 class="service-name">{category.label}</h3>
+              <p class="service-desc">{category.bookingDescription}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="services-cta" data-reveal>
+          <a class="link-quiet" href="/book/">Enquire about your date</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
   <section id="about" class="section" aria-labelledby="about-heading">
     <div class="container split-section">
       <div class="split-lead" data-reveal>
@@ -113,7 +113,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
       <div class="about-body" data-reveal>
         <p>{SITE.aboutDraft}</p>
-        <p class="about-areas">Serving {SITE.serviceAreas.join(', ')}.</p>
+        <p class="about-areas">Serving <strong class="area-accent">San Antonio and Austin</strong>, plus nearby Central TX.</p>
         <div class="about-actions">
           <a class="link-quiet" href="/about/">More about the studio</a>
         </div>
@@ -128,7 +128,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
       <div class="booking-copy">
         <h2 id="book-heading" class="section-heading">Check your date</h2>
         <p class="section-intro">
-          Tell us the occasion, preferred date, and city in Austin, San Antonio, or Central Texas. Sending a message opens WhatsApp or your email app — nothing is sent until you press send.
+          Tell us the occasion, preferred date, and city in <strong class="area-accent">San Antonio and Austin</strong> (or nearby Central Texas). Sending a message opens WhatsApp or your email app — nothing is sent until you press send.
         </p>
       </div>
 
@@ -181,6 +181,12 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     font-size: var(--text-base);
     color: var(--color-slate);
     line-height: 1.6;
+  }
+
+  /* Subtle, understated editorial emphasis for metro areas */
+  .area-accent {
+    color: var(--color-ink);
+    font-weight: 500;
   }
 
   /* Alternating wide / narrow editorial story layout */
@@ -240,7 +246,12 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     gap: var(--space-3);
   }
 
-  /* What we photograph hairline index */
+  /* What we photograph calm hairline index */
+  .services-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
   .services-list {
     list-style: none;
     padding: 0;
@@ -251,24 +262,9 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   .service-row {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 0.25rem;
     padding-block: var(--space-5);
     border-bottom: 1px solid var(--color-rule);
-  }
-
-  @media (min-width: 600px) {
-    .service-row {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-5);
-    }
-  }
-
-  .service-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
   }
 
   .service-name {
@@ -280,18 +276,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   .service-desc {
     font-size: var(--text-base);
     color: var(--color-slate);
-    max-width: 48ch;
+    max-width: 52ch;
   }
 
-  .service-action {
-    flex-shrink: 0;
-    align-self: flex-start;
-  }
-
-  @media (min-width: 600px) {
-    .service-action {
-      align-self: center;
-    }
+  .services-cta {
+    padding-top: var(--space-5);
   }
 
   /* About */

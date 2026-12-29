@@ -10,6 +10,7 @@ html {
   color: var(--color-ink);
   font-family: var(--font-body);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -194,26 +195,6 @@ button {
   border: 0;
   border-top: 1px solid var(--color-rule);
   margin: 0;
-}
-
-/* Restrained progressive-enhancement scroll pacing (visible without JS!) */
-html.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 520ms var(--ease-editorial), transform 520ms var(--ease-editorial);
-}
-
-html.js-reveal [data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.js-reveal [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 /* Reserve space for slim bottom mobile bar on phones */

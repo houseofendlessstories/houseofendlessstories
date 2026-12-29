@@ -1,6 +1,6 @@
 ---
 import { CATEGORIES, SITE } from '../config/site';
-import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
+import { buildInstagramDmUrl, buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
 
 const defaultWhatsappHref = buildWhatsAppUrl(
   'Hi House of Endless Stories, I would like to check availability.',
@@ -10,6 +10,8 @@ const defaultMailHref = buildMailtoUrl(
   'Hi House of Endless Stories,\n\nI would like to check availability.\nEvent type:\nPreferred date:\nCity / area:\nDetails:',
 );
 const telHref = buildTelUrl();
+// Resolves to https://ig.me/m/<handle> once SITE.contact.instagramHandle is confirmed
+const instagramDmHref = buildInstagramDmUrl();
 ---
 
 <div class="booking-shell">
@@ -38,8 +40,8 @@ const telHref = buildTelUrl();
       <div class="field-group">
         <label class="field-label" for="booking-city">City or area</label>
         <select class="field-control" id="booking-city" name="city">
-          <option value="Austin, TX">Austin, TX</option>
           <option value="San Antonio, TX">San Antonio, TX</option>
+          <option value="Austin, TX">Austin, TX</option>
           <option value="Central TX">Central TX (nearby)</option>
         </select>
       </div>
@@ -77,6 +79,23 @@ const telHref = buildTelUrl();
       >
         Continue by email
       </a>
+    </div>
+
+    <div class="booking-ig-slot">
+      {instagramDmHref ? (
+        <a
+          class="link-quiet"
+          href={instagramDmHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          or DM us on Instagram
+        </a>
+      ) : (
+        <p class="ig-placeholder">
+          or DM us on Instagram <span class="ig-pending">(link coming once handle is confirmed)</span>
+        </p>
+      )}
     </div>
   </form>
 
@@ -239,6 +258,19 @@ const telHref = buildTelUrl();
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .booking-ig-slot {
+    padding-top: var(--space-1);
+  }
+
+  .ig-placeholder {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+  }
+
+  .ig-pending {
+    font-style: italic;
   }
 
   .noscript-fallback {

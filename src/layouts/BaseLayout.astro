@@ -14,18 +14,47 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   showMobileBar?: boolean;
+  noIndex?: boolean;
 }
 
 const {
   title = SITE.name,
   description = SITE.description,
   canonicalPath = Astro.url.pathname,
+  ogImage = '/og/default.jpg',
+  ogImageAlt = `${SITE.name} — ${SITE.tagline}`,
   showMobileBar = false,
+  noIndex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
-const pageTitle = title === SITE.name ? `${SITE.name} — Austin & San Antonio photography` : `${title} | ${SITE.name}`;
+const ogImageUrl = new URL(ogImage, SITE_URL).toString();
+const pageTitle = title === SITE.name ? `${SITE.name} — San Antonio & Austin photography` : `${title} | ${SITE.name}`;
+
+const sameAs =
+  SITE.contact.instagramUrl.startsWith('https://') && !/TODO/i.test(SITE.contact.instagramUrl)
+    ? [SITE.contact.instagramUrl]
+    : undefined;
+
+// LocalBusiness JSON-LD: metro service area only — NO street address for privacy.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.name,
+  description: SITE.description,
+  url: SITE_URL,
+  image: new URL('/og/default.jpg', SITE_URL).toString(),
+  telephone: `+1${SITE.contact.phoneDigits}`,
+  email: SITE.contact.email,
+  areaServed: [
+    { '@type': 'City', name: 'San Antonio', addressRegion: 'TX', addressCountry: 'US' },
+    { '@type': 'City', name: 'Austin', addressRegion: 'TX', addressCountry: 'US' },
+  ],
+  ...(sameAs ? { sameAs } : {}),
+};
 ---
 
 <!doctype html>
@@ -35,6 +64,7 @@ const pageTitle = title === SITE.name ? `${SITE.name} — Austin & San Antonio p
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#FFFFFF" />
@@ -43,9 +73,16 @@ const pageTitle = title === SITE.name ? `${SITE.name} — Austin & San Antonio p
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class={showMobileBar ? 'has-mobile-bar' : undefined}>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -55,36 +92,5 @@ const pageTitle = title === SITE.name ? `${SITE.name} — Austin & San Antonio p
     </main>
     <SiteFooter />
     {showMobileBar && <MobileDateBar />}
-
-    <script>
-      // Progressive-enhancement gentle reveal for below-the-fold sections.
-      // Without JS or with prefers-reduced-motion, everything remains visible at opacity: 1.
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-
-      if (!reduceMotion && nodes.length > 0 && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('js-reveal');
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
-        );
-
-        for (const node of nodes) {
-          const rect = node.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            node.classList.add('is-visible');
-          } else {
-            observer.observe(node);
-          }
-        }
-      }
-    </script>
   </body>
 </html>

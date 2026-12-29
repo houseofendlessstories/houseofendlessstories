@@ -11,7 +11,7 @@ const telHref = buildTelUrl();
 
 <BaseLayout
   title="Check your date"
-  description="Check photography availability for birthdays, graduations, house warmings, baby showers, gender reveals, and fashion in Austin, San Antonio, and Central Texas."
+  description="Check photography availability for birthdays, graduations, house warmings, baby showers, gender reveals, and fashion in San Antonio, Austin, and Central Texas."
   showMobileBar={false}
 >
   <section class="book-page">
@@ -19,7 +19,7 @@ const telHref = buildTelUrl();
       <header class="book-lead">
         <h1 class="page-title">Check your date</h1>
         <p class="lead-copy">
-          Event and portrait photography in Austin, San Antonio, and Central Texas. Share a few details below and we will reply with open availability.
+          Event and portrait photography in <strong class="area-accent">San Antonio and Austin</strong> (plus nearby Central Texas). Share a few details below and we will reply with open availability.
         </p>
 
         <div class="direct-contact">
@@ -103,6 +103,11 @@ const telHref = buildTelUrl();
     color: var(--color-slate);
     line-height: 1.62;
     max-width: 48ch;
+  }
+
+  .area-accent {
+    color: var(--color-ink);
+    font-weight: 500;
   }
 
   .direct-contact {

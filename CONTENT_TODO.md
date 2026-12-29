@@ -32,15 +32,16 @@ All currently published stories use `published: true` / `featured: true` strictl
 - [ ] **Harini & Pradeep's Gender Reveal (`harini-pradeep-gender-reveal`)** — confirm city (`San Antonio, TX` currently set as requested placeholder), optional date, and optional narrative body. First names only for adults; no street addresses or children's full names.
 
 ## Draft hero headlines & subtexts
-These draft headlines were supplied as initial direction and should be paired against final confirmed photos once missing frames arrive:
+The hero slideshow shows **one photo per published event** (4 unique slides, auto-advancing every 2.5 seconds with pause on hover/tap and disabled under `prefers-reduced-motion`):
 
-- [ ] *"Every second of her growing up."* — awaiting monochrome father & daughter portrait.
-- [ ] *"High enough to touch the sky."* — paired provisionally with `Birthday-B 5` / `6`.
-- [ ] *"Blessings before the walls settle."* — paired with `HouseWarming 6`.
-- [ ] *"New keys, same anchor."* — paired with `HouseWarming 19`.
-- [ ] *"Side by side in the in-between."* — awaiting `H&P-28`.
-- [ ] *"Joy that can't stay inside the lines."* — awaiting `H&P-210 / 215 / 230 / 237`.
-- [ ] *"Seen from a different angle."* — awaiting inverted candid frame.
+- [ ] **Slide 1 (`01-every-second.md`)** — `birthday-story-two` (`slide-04.jpg`): *"Every second of her growing up."*
+- [ ] **Slide 2 (`02-gathered.md`)** — `birthday-story-one` (`slide-02.jpg`): *"Gathered around the table."* (draft copy)
+- [ ] **Slide 3 (`03-blessings.md`)** — `house-warming-story` (`slide-08.jpg`): *"Blessings before the walls settle."*
+- [ ] **Slide 4 (`04-gender-reveal.md`)** — `harini-pradeep-gender-reveal` (`h-p-240.jpg`): *"Joy that can't stay inside the lines."*
+- Alternate frames still available in `src/assets/` if you ever want to swap: `birthday-b-05.jpg` / `birthday-b-06.jpg`, `housewarming-19.jpg`, `slide-05.jpg`, `h-p-28.jpg`, `h-p-230.jpg`.
+
+## Booking page Instagram DM slot
+- [ ] Confirm `SITE.contact.instagramHandle` in `src/config/site.ts` so the subtle **"or DM us on Instagram"** link on `/book/` activates at `https://ig.me/m/<handle>`.
 
 ## Temporary testimonials & About copy
 All testimonials below are explicit placeholders (no personal name used):

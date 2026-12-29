@@ -22,10 +22,10 @@ export const SITE_URL = 'https://TODO-DOMAIN.houseofendlessstories.workers.dev';
 
 export const SITE = {
   name: 'House of Endless Stories',
-  tagline: 'Event and portrait photography in Austin and San Antonio',
+  tagline: 'Event and portrait photography in San Antonio and Austin',
   description:
-    'Editorial event and portrait photography in Austin, San Antonio, and Central Texas — birthdays, graduations, house warmings, baby showers, gender reveals, and fashion.',
-  serviceAreas: ['Austin, TX', 'San Antonio, TX', 'Central TX'] as const,
+    'Editorial event and portrait photography in San Antonio, Austin, and Central Texas — birthdays, graduations, house warmings, baby showers, gender reveals, and fashion.',
+  serviceAreas: ['San Antonio, TX', 'Austin, TX', 'Central TX'] as const,
   contact: {
     /** Display format for Austin/San Antonio local dialing */
     phoneDisplay: '945-214-4051',
@@ -38,7 +38,7 @@ export const SITE = {
   },
   /** Temporary About draft — flagged in CONTENT_TODO.md until replaced */
   aboutDraft:
-    'House of Endless Stories documents family milestones and portrait sessions across Austin, San Antonio, and Central Texas. We keep sessions calm, unhurried, and true to the room—focusing on natural light, candid warmth, and clean framing that preserves every vertical and horizontal detail.',
+    'House of Endless Stories documents family milestones and portrait sessions across San Antonio, Austin, and Central Texas. We keep sessions calm, unhurried, and true to the room—focusing on natural light, candid warmth, and clean framing that preserves every vertical and horizontal detail.',
   /** Flagged temporary placeholder testimonials until final client reviews are pasted */
   testimonials: [
     {

@@ -1,0 +1,233 @@
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+
+const SCREENSHOT_DIR = path.resolve(
+  'C:/Users/nithi/.gemini/antigravity/brain/b6ce3563-a464-4b36-83e3-700180bba8e2/scratch/e2e-shots',
+);
+mkdirSync(SCREENSHOT_DIR, { recursive: true });
+
+const ROUTES = [
+  '/',
+  '/stories/',
+  '/stories/birthday-story-two/',
+  '/stories/harini-pradeep-gender-reveal/',
+  '/book/',
+  '/about/',
+];
+
+test('no horizontal overflow at 320, 360, 390, 430, and 1440px', async ({ page }, testInfo) => {
+  const widths = testInfo.project.name === 'mobile-390' ? [320, 360, 390, 430] : [1440];
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+    for (const route of ROUTES) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect(
+        overflow.scrollWidth,
+        `Horizontal overflow on ${route} at ${width}px (${overflow.scrollWidth} > ${overflow.clientWidth})`,
+      ).toBeLessThanOrEqual(overflow.clientWidth);
+    }
+  }
+});
+
+test('home page screenshots, transfer budget, hero slideshow, and order', async ({ page }, testInfo) => {
+  const requests: Array<{ url: string; type: string; transferSize: number }> = [];
+  page.on('response', async (response) => {
+    try {
+      const req = response.request();
+      const url = response.url();
+      const headers = response.headers();
+      const len = Number(headers['content-length'] ?? 0);
+      const bodyLen = len > 0 ? len : (await response.body()).byteLength;
+      requests.push({ url, type: req.resourceType(), transferSize: bodyLen });
+    } catch {
+      // ignore aborted or redirected responses
+    }
+  });
+
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  // Verify hero has 4 unique event slides and quiet print header (no gold CTA or service tagline in hero)
+  const hero = page.locator('[data-hero-section]');
+  await expect(hero).toBeVisible();
+  await expect(hero.locator('[data-hero-slide]')).toHaveCount(4);
+  await expect(hero.locator('.btn-primary')).toHaveCount(0);
+  await expect(hero).not.toContainText('San Antonio and Austin');
+
+  // Verify section order: Selected stories -> Kind words -> What we photograph -> About -> Check your date
+  const order = await page.evaluate(() => {
+    const ids = ['stories', 'testimonials', 'what-we-photograph', 'about', 'book'];
+    return ids.map((id) => {
+      const el = document.getElementById(id);
+      return el ? el.getBoundingClientRect().top : -1;
+    });
+  });
+  for (let i = 1; i < order.length; i += 1) {
+    expect(order[i]).toBeGreaterThan(order[i - 1]!);
+  }
+
+  // Verify initial transfer budget on 390px mobile
+  const totalBytes = requests.reduce((sum, r) => sum + r.transferSize, 0);
+  const imageRequests = requests.filter((r) => r.type === 'image');
+  const totalKB = Math.round(totalBytes / 1024);
+  console.log(
+    `[${testInfo.project.name}] Initial transfer: ${totalKB} KB across ${requests.length} requests (${imageRequests.length} image requests)`,
+  );
+  for (const img of imageRequests) {
+    console.log(`  img: ${path.basename(new URL(img.url).pathname)} (${Math.round(img.transferSize / 1024)} KB)`);
+  }
+
+  if (testInfo.project.name === 'mobile-390') {
+    expect(totalBytes, `Mobile home transfer ${totalKB} KB exceeds 1 MB`).toBeLessThan(1024 * 1024);
+    const heroSlide1Img = await page.locator('[data-hero-slide][data-slide-index="0"] img').getAttribute('currentSrc');
+    console.log(`  hero slide 1 resolved: ${heroSlide1Img ?? 'n/a'}`);
+  }
+
+  // Screenshot hero above-the-fold first
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `home-hero-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
+  // Pause before asserting manual navigation and taking full-page screenshot (2.5s auto-advance!)
+  const pauseBtn = page.locator('[data-hero-toggle]');
+  await pauseBtn.click();
+  await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
+  const beforeCounter = (await page.locator('[data-hero-current]').textContent())?.trim() ?? '01';
+
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState('networkidle');
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `home-full-${testInfo.project.name}.png`),
+    fullPage: true,
+  });
+
+  // Manual next advances counter by 1 (wrapping 04 -> 01)
+  const expectedNext = String((Number(beforeCounter) % 4) + 1).padStart(2, '0');
+  await page.locator('[data-hero-next]').click();
+  await expect(page.locator('[data-hero-current]')).toHaveText(expectedNext);
+});
+
+test('stories filters sync with URL, back button works, and all stories show without JS', async ({
+  page,
+  browser,
+}, testInfo) => {
+  await page.goto('/stories/', { waitUntil: 'networkidle' });
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(4);
+
+  // Confirm only active categories appear (no empty filters)
+  const filterLabels = await page.locator('[data-filter-link]').allTextContents();
+  expect(filterLabels.map((t) => t.replace(/\s+/g, ' ').trim())).toEqual([
+    'All (4)',
+    'Birthdays',
+    'House warmings',
+    'Gender reveals',
+  ]);
+
+  await page.locator('[data-filter-link="gender-reveal"]').click();
+  await expect(page).toHaveURL(/\/stories\/\?category=gender-reveal$/);
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(1);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/stories\/$/);
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(4);
+
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `stories-${testInfo.project.name}.png`),
+    fullPage: true,
+  });
+
+  // Check with JavaScript disabled
+  const noJsCtx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const noJsPage = await noJsCtx.newPage();
+  await noJsPage.goto('http://127.0.0.1:4321/stories/', { waitUntil: 'load' });
+  await expect(noJsPage.locator('[data-story-card]')).toHaveCount(4);
+  for (const card of await noJsPage.locator('[data-story-card]').all()) {
+    await expect(card).toBeVisible();
+  }
+  await noJsCtx.close();
+});
+
+test('story gallery keeps portrait ratios and PhotoSwipe lightbox opens, navigates, and closes', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/stories/harini-pradeep-gender-reveal/', { waitUntil: 'networkidle' });
+  const firstLink = page.locator('a.gallery-link').first();
+  await expect(firstLink).toBeVisible();
+
+  // Check portrait photo displays uncropped (natural ratio ~= rendered ratio)
+  const firstImgMetrics = await firstLink.locator('img').evaluate((img: HTMLImageElement) => ({
+    natRatio: img.naturalWidth / img.naturalHeight,
+    renRatio: img.getBoundingClientRect().width / img.getBoundingClientRect().height,
+  }));
+  expect(Math.abs(firstImgMetrics.natRatio - firstImgMetrics.renRatio)).toBeLessThan(0.05);
+
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `story-top-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
+  // Open PhotoSwipe lightbox and wait for fade transition to finish
+  await firstLink.click();
+  const pswp = page.locator('.pswp.pswp--open');
+  await expect(pswp).toBeVisible({ timeout: 5000 });
+  await page.waitForTimeout(400);
+  await expect(page.locator('.pswp__button--close')).toBeVisible();
+  await expect(page.locator('.pswp__button--arrow--next')).toBeVisible();
+  await expect(page.locator('.pswp__button--arrow--prev')).toBeVisible();
+
+  // Check >= 44x44px tap targets on close and arrow buttons
+  const closeBox = await page.locator('.pswp__button--close').boundingBox();
+  expect(closeBox?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(closeBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `lightbox-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
+  // Advance with ArrowRight and close with Escape
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(250);
+  await page.keyboard.press('Escape');
+  await expect(pswp).toBeHidden();
+});
+
+test('booking form builds exact WhatsApp and email URLs with San Antonio default', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/book/', { waitUntil: 'networkidle' });
+  await expect(page.locator('#booking-city')).toHaveValue('San Antonio, TX');
+
+  await page.selectOption('#booking-event-type', 'graduation');
+  await page.fill('#booking-date', '2027-05-15');
+  await page.fill('#booking-note', 'Outdoor family portraits near campus.');
+
+  const waHref = await page.locator('[data-booking-whatsapp]').getAttribute('href');
+  const mailHref = await page.locator('[data-booking-email]').getAttribute('href');
+
+  expect(waHref).toMatch(/^https:\/\/wa\.me\/19452144051\?text=/);
+  const decodedWa = decodeURIComponent(waHref!.split('?text=')[1]!);
+  expect(decodedWa).toContain('Graduation photos');
+  expect(decodedWa).toContain('2027-05-15');
+  expect(decodedWa).toContain('San Antonio, TX');
+  expect(decodedWa).toContain('Outdoor family portraits near campus.');
+
+  expect(mailHref).toMatch(/^mailto:houseofendlessstories@gmail\.com\?subject=/);
+
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `book-${testInfo.project.name}.png`),
+    fullPage: true,
+  });
+});

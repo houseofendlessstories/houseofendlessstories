@@ -313,10 +313,18 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
   }
 
   :global(.pswp__button--arrow) {
-    width: 52px;
-    height: 64px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 60px;
     opacity: 0.92 !important;
-    background: rgba(0, 0, 0, 0.38);
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  /* Keep prev/next arrows visible on touch phones too (except single-slide galleries) */
+  :global(.pswp.pswp--touch:not(.pswp--one-slide) .pswp__button--arrow) {
+    visibility: visible !important;
   }
 
   :global(.pswp__button--arrow--prev) {

@@ -9,6 +9,6 @@ focalPoint:
 layout: full
 storySlug: birthday-story-one
 isDraftCopy: true
-order: 5
+order: 2
 published: true
 ---
