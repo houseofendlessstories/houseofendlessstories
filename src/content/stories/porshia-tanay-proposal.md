@@ -109,5 +109,5 @@ photos:
     alt: Vertical portrait of Porshia smiling toward the camera with her ring hand raised beside the lights
 featured: false
 order: 6
-published: false
+published: true
 ---

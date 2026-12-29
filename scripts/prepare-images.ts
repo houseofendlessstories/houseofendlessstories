@@ -23,6 +23,7 @@ const FOLDER_MAP = new Map<string, string>([
   ['navya & sandeep', 'stories/navya-sandeep'],
   ["porshia & tanay's proposal", 'stories/porshia-tanay-proposal'],
   ['slide show', 'hero'],
+  ['hero', 'hero'],
 ]);
 
 const DEFAULT_EXCLUDED_DIRS = new Set(['uncompressed']);
@@ -51,15 +52,25 @@ interface SkipRecord {
   reason: string;
 }
 
-function parseArgs(argv: string[]): { sourceDir: string | undefined; force: boolean; excluded: Set<string> } {
+function parseArgs(argv: string[]): {
+  sourceDir: string | undefined;
+  force: boolean;
+  excluded: Set<string>;
+  targetHero: boolean;
+} {
   let sourceDir = process.env.ORIGINALS_DIR;
   let force = false;
+  let targetHero = false;
   const excluded = new Set(DEFAULT_EXCLUDED_DIRS);
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--source' && argv[i + 1]) {
       sourceDir = argv[i + 1];
+      i += 1;
+    } else if (arg === '--hero' && argv[i + 1]) {
+      sourceDir = argv[i + 1];
+      targetHero = true;
       i += 1;
     } else if (arg === '--force') {
       force = true;
@@ -69,7 +80,7 @@ function parseArgs(argv: string[]): { sourceDir: string | undefined; force: bool
     }
   }
 
-  return { sourceDir, force, excluded };
+  return { sourceDir, force, excluded, targetHero };
 }
 
 function slugifySegment(raw: string): string {
@@ -177,7 +188,7 @@ async function loadManifest(manifestPath: string): Promise<ManifestFile> {
 }
 
 async function main(): Promise<void> {
-  const { sourceDir, force, excluded } = parseArgs(process.argv.slice(2));
+  const { sourceDir, force, excluded, targetHero } = parseArgs(process.argv.slice(2));
   if (!sourceDir) {
     console.error(
       'Missing originals directory. Pass --source "<path>" or set ORIGINALS_DIR env var.\n' +
@@ -234,7 +245,7 @@ async function main(): Promise<void> {
     }
 
     const relDir = path.dirname(sourceRel) === '.' ? '' : path.dirname(sourceRel);
-    const targetFolder = mapTargetFolder(relDir);
+    const targetFolder = targetHero ? 'hero' : mapTargetFolder(relDir);
     let cleanName = toCleanFilename(path.basename(fullPath));
     let outputRel = path.posix.join(targetFolder, cleanName);
 

@@ -64,7 +64,7 @@ cover:
 
 Top slideshow images live in their own decoupled folder so they **do not** require a full story album:
 
-- Images: `src/assets/hero/` (populated from a `Slide Show/` originals subfolder via `npm run images`, or any single prepared image under `src/assets/`).
+- Images: `src/assets/hero/` — drop prepared web images here directly (lowercase kebab-case names), **or** run `npm run images -- --hero "D:\path\to\hero-photos"` (any `Slide Show/` or `hero/` subfolder in your originals folder also maps here automatically).
 - Slide entries: `src/content/hero/*.md` (sorted ascending by `order`).
 
 ```yaml
@@ -145,3 +145,13 @@ This project deploys as **Cloudflare Workers static assets** using `wrangler.jso
   npm run check
   ```
 - `--force` re-decodes and regenerates every web master cleanly from the backup folder.
+
+---
+
+## 9. How to manage later
+
+- **Static hosting is not a CMS:** Cloudflare Workers static assets serves pre-built files from `dist/` — there is no database, admin backend, or runtime upload API.
+- **Today (Git + files):** Add or remove a shoot by running `npm run images`, adding/editing/deleting its `.md` file in `src/content/stories/` (or `published: false` to hide it), running `npm run og` + `npm run check`, and pushing/deploying.
+- **Clean local naming:** Repo folders and filenames under `src/assets/` and `src/content/` are strictly lowercase kebab-case; your external originals folder is never modified.
+- **Browser-based editing later:** Because every story and hero slide is a plain frontmatter Markdown file with standard fields, you can drop in **Sveltia CMS** later (`public/admin/config.yml` pointing at `src/content/stories` and `src/content/hero`) with zero changes to Astro templates.
+- **Deploy trigger:** Push changes and run `npx wrangler deploy` (or connect Cloudflare Workers Builds to `main`) whenever you update content.

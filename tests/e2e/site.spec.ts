@@ -12,6 +12,8 @@ const ROUTES = [
   '/stories/',
   '/stories/birthday-story-two/',
   '/stories/harini-pradeep-gender-reveal/',
+  '/stories/navya-sandeep-maternity/',
+  '/stories/porshia-tanay-proposal/',
   '/book/',
   '/about/',
 ];
@@ -132,15 +134,17 @@ test('stories filters sync with URL, back button works, and all stories show wit
   browser,
 }, testInfo) => {
   await page.goto('/stories/', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-story-card]:visible')).toHaveCount(4);
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(6);
 
   // Confirm only active categories appear (no empty filters)
   const filterLabels = await page.locator('[data-filter-link]').allTextContents();
   expect(filterLabels.map((t) => t.replace(/\s+/g, ' ').trim())).toEqual([
-    'All (4)',
+    'All (6)',
     'Birthdays',
     'House warmings',
     'Gender reveals',
+    'Maternity',
+    'Proposals',
   ]);
 
   await page.locator('[data-filter-link="gender-reveal"]').click();
@@ -149,7 +153,7 @@ test('stories filters sync with URL, back button works, and all stories show wit
 
   await page.goBack();
   await expect(page).toHaveURL(/\/stories\/$/);
-  await expect(page.locator('[data-story-card]:visible')).toHaveCount(4);
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(6);
 
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `stories-${testInfo.project.name}.png`),
@@ -160,7 +164,7 @@ test('stories filters sync with URL, back button works, and all stories show wit
   const noJsCtx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const noJsPage = await noJsCtx.newPage();
   await noJsPage.goto('http://127.0.0.1:4321/stories/', { waitUntil: 'load' });
-  await expect(noJsPage.locator('[data-story-card]')).toHaveCount(4);
+  await expect(noJsPage.locator('[data-story-card]')).toHaveCount(6);
   for (const card of await noJsPage.locator('[data-story-card]').all()) {
     await expect(card).toBeVisible();
   }

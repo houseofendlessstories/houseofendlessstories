@@ -42,5 +42,5 @@ photos:
     alt: Vertical solo maternity portrait of Navya standing on a garden path beneath a shaded pavilion
 featured: false
 order: 5
-published: false
+published: true
 ---
