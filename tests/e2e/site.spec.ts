@@ -69,6 +69,9 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(320);
   }
 
+  // Verify "Selected stories" subcopy was removed cleanly
+  await expect(page.locator('#stories')).not.toContainText('Calm, story-led frames from family gatherings');
+
   // Verify section order: Selected stories -> Kind words -> What we photograph -> About -> Check your date
   const order = await page.evaluate(() => {
     const ids = ['stories', 'testimonials', 'what-we-photograph', 'about', 'book'];
@@ -174,6 +177,22 @@ test('stories filters sync with URL, back button works, and all stories show wit
 test('story gallery keeps portrait ratios and PhotoSwipe lightbox opens, navigates, and closes', async ({
   page,
 }, testInfo) => {
+  // Also capture Yashna's gallery rhythm (warm paper, offset mobile rhythm, letterbox + feature frames)
+  await page.goto('/stories/birthday-story-two/', { waitUntil: 'networkidle' });
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState('networkidle');
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `gallery-rhythm-${testInfo.project.name}.png`),
+    fullPage: true,
+  });
+
+  // Back to Gender Reveal for portrait ratio + PhotoSwipe checks
   await page.goto('/stories/harini-pradeep-gender-reveal/', { waitUntil: 'networkidle' });
   const firstLink = page.locator('a.gallery-link').first();
   await expect(firstLink).toBeVisible();

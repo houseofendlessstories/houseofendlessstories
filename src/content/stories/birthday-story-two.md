@@ -20,6 +20,7 @@ photos:
   - src: ../../assets/stories/birthday-story-two/birthday-b-04.jpg
     alt: Black-and-white candid portrait of a father holding his laughing toddler daughter by bright windows
     caption: The laughter.
+    presentation: letterbox
   - src: ../../assets/stories/birthday-story-two/birthday-b-05.jpg
     alt: Vertical outdoor portrait of a mother in teal lifting her toddler daughter into the air at golden hour
     caption: The affection.
@@ -29,6 +30,7 @@ photos:
     alt: Vertical outdoor candid of a toddler in a pale yellow tulle dress running playfully across the patio
   - src: ../../assets/stories/birthday-story-two/birthday-b-08.jpg
     alt: Multi-generational family group portrait standing together in front of the butterfly birthday backdrop
+    presentation: feature
   - src: ../../assets/stories/birthday-story-two/birthday-b-09.jpg
     alt: Parents holding their birthday toddler alongside visiting family in front of the pastel balloon arch
   - src: ../../assets/stories/birthday-story-two/birthday-b-10.jpg

@@ -44,6 +44,7 @@ const stories = defineCollection({
             src: image(),
             alt: z.string().trim().min(1, 'Every photo requires non-empty alt text.'),
             caption: z.string().trim().optional(),
+            presentation: z.enum(['editorial', 'letterbox', 'feature']).optional(),
           }),
         )
         .min(1, 'Each story must contain at least one photo.'),

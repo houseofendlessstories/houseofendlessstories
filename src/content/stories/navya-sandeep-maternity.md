@@ -18,6 +18,7 @@ photos:
   - src: ../../assets/stories/navya-sandeep/a7r07663-01.jpg
     alt: Sandeep kneeling on the stone bridge gently holding Navya's baby bump against soft evening sky
     caption: Quiet anticipation.
+    presentation: feature
   - src: ../../assets/stories/navya-sandeep/a7r07819-01.jpg
     alt: Wide vertical view of Navya and Sandeep standing beside a lush rock waterfall and stone stairway
   - src: ../../assets/stories/navya-sandeep/a7r07849-01.jpg

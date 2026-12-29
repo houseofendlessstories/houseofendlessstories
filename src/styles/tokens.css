@@ -1,7 +1,9 @@
 :root {
-  /* Core palette */
+  /* Core palette (warm archival paper ground for gallery framing) */
   --color-bg: #ffffff;
-  --color-surface: #f7f6f3;
+  --color-paper: #faf7f2;
+  --color-surface: #f2ece3;
+  --color-paper-rule: #e6dfd4;
   --color-ink: #16181b;
   --color-slate: #565d66;
   --color-rule: #e3e5e8;

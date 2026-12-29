@@ -24,6 +24,7 @@ photos:
   - src: ../../assets/stories/house-warming-story/housewarming-06.jpg
     alt: Black-and-white documentary view of the couple seated opposite a priest during the house warming ceremony
     caption: The rituals.
+    presentation: letterbox
   - src: ../../assets/stories/house-warming-story/housewarming-07.jpg
     alt: Over-the-shoulder view of the couple seated before the decorated home altar with flowers and brass lamps
   - src: ../../assets/stories/house-warming-story/housewarming-08.jpg
@@ -51,6 +52,7 @@ photos:
   - src: ../../assets/stories/house-warming-story/housewarming-19.jpg
     alt: Parents walking down the sunlit driveway holding hands with their toddler daughter in front of their new home
     caption: New beginnings.
+    presentation: feature
 featured: true
 order: 3
 published: true

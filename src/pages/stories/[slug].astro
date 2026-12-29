@@ -60,11 +60,18 @@ const hasNarrative = Boolean(story.body && story.body.trim().length > 0);
           </div>
         )}
       </header>
+    </div>
 
-      <StoryGallery
-        photos={story.data.photos}
-        galleryId={`gallery-${story.data.slug}`}
-      />
+    <div class="story-gallery-band">
+      <div class="container gallery-container">
+        <StoryGallery
+          photos={story.data.photos}
+          galleryId={`gallery-${story.data.slug}`}
+        />
+      </div>
+    </div>
+
+    <div class="container">
 
       {story.data.testimonial && (
         <section class="story-testimonial" aria-label="Client reflection">
@@ -130,6 +137,19 @@ const hasNarrative = Boolean(story.body && story.body.trim().length > 0);
   .story-page {
     padding-top: var(--space-5);
     padding-bottom: var(--space-8);
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-paper-rule);
+  }
+
+  .story-gallery-band {
+    width: 100%;
+    padding-block: clamp(1rem, 2.5vw, 2rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  @media (max-width: 699px) {
+    .gallery-container {
+      padding-inline: 0;
+    }
   }
 
   .story-breadcrumb {

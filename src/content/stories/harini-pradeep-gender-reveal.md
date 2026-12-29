@@ -57,11 +57,13 @@ photos:
   - src: ../../assets/stories/harini-pradeep-gender-reveal/h-p-230.jpg
     alt: Harini and Pradeep laughing while playfully dabbing cake frosting on each other's faces
     caption: The cake.
+    presentation: letterbox
   - src: ../../assets/stories/harini-pradeep-gender-reveal/h-p-237.jpg
     alt: One inflatable baby costume tumbling playfully on the patio floor as Harini laughs beside the table
   - src: ../../assets/stories/harini-pradeep-gender-reveal/h-p-240.jpg
     alt: Harini and Pradeep releasing a cloud of blue smoke in front of the backdrop to reveal a baby boy
     caption: The reveal.
+    presentation: feature
   - src: ../../assets/stories/harini-pradeep-gender-reveal/h-p-243.jpg
     alt: Harini and Pradeep posing with friends behind the cake table after the reveal
   - src: ../../assets/stories/harini-pradeep-gender-reveal/h-p-249.jpg

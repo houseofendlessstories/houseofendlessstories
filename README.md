@@ -33,7 +33,7 @@ Built with **Astro 7** (static output, strict TypeScript), self-hosted **Newsrea
    - Clean lowercase hyphenated web masters are written under `src/assets/stories/<slug>/`.
    - *(Optional: add custom folder-to-slug mappings to `FOLDER_MAP` in `scripts/prepare-images.ts`.)*
 3. Create a Markdown file in `src/content/stories/<slug>.md`:
-   - Required frontmatter: `title`, `slug`, `category`, `city` (metro area only — never a home address or children's full names), `hook`, `cover` (`src`, `alt`, `focalPoint`), `photos` (`src`, `alt`, optional 2–3 word `caption`), `featured`, `order`, and `published`.
+   - Required frontmatter: `title`, `slug`, `category`, `city` (metro area only — never a home address or children's full names), `hook`, `cover` (`src`, `alt`, `focalPoint`), `photos` (`src`, `alt`, optional 2–3 word `caption`, optional `presentation: 'editorial' | 'letterbox' | 'feature'`), `featured`, `order`, and `published`.
    - Leave `published: false` while drafting. Only `published: true` stories render on the site, appear in the sitemap, or generate category filter buttons.
 4. Run `npm run og` to create `public/og/<slug>.jpg`.
 5. Run `npm run check` to confirm zero missing images, missing `alt` text, unknown categories, or duplicate slugs.

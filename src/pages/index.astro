@@ -44,13 +44,10 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   <hr class="section-rule" />
 
-  <section id="stories" class="section" aria-labelledby="stories-heading">
+  <section id="stories" class="section stories-paper" aria-labelledby="stories-heading">
     <div class="container">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2 id="stories-heading" class="section-heading">Selected stories</h2>
-        <p class="section-intro">
-          Calm, story-led frames from family gatherings across Central Texas — kept at each photograph's natural proportion.
-        </p>
       </div>
 
       <div class="stories-editorial">
@@ -171,6 +168,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 <style>
   .section {
     padding-block: var(--space-9);
+  }
+
+  .stories-paper {
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-paper-rule);
   }
 
   .editorial-band {

@@ -64,6 +64,7 @@ photos:
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00377.jpg
     alt: Tanay kneeling under glowing string lights as he proposes to Porshia at night
     caption: The question.
+    presentation: feature
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00397.jpg
     alt: Vertical night frame of Tanay proposing on one knee beneath twinkling overhead lights
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00402.jpg
@@ -91,6 +92,7 @@ photos:
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00605.jpg
     alt: Horizontal portrait of Tanay kissing Porshia's forehead in front of the glowing red-brick facade
     caption: After yes.
+    presentation: letterbox
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00606.jpg
     alt: Black-and-white portrait of Porshia and Tanay embracing before the lit brick facade
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00608.jpg

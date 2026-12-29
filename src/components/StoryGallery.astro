@@ -1,13 +1,14 @@
 ---
 import { getImage, Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { buildJustifiedRows } from '../lib/rows';
+import { buildJustifiedRows, type PhotoPresentation } from '../lib/rows';
 import 'photoswipe/style.css';
 
 export interface GalleryPhoto {
   src: ImageMetadata;
   alt: string;
   caption?: string | undefined;
+  presentation?: PhotoPresentation | undefined;
 }
 
 interface Props {
@@ -44,7 +45,7 @@ const prepared = await Promise.all(
   }),
 );
 
-const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 });
+const rows = buildJustifiedRows(prepared);
 ---
 
 <div
@@ -55,25 +56,47 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
 >
   {rows.map((row) => {
     const isSinglePortrait = row.items.length === 1 && row.items[0]!.aspect < 1;
+    const isShowcase = row.kind === 'feature' || row.kind === 'letterbox';
+
     return (
       <div
         class:list={[
           'gallery-row',
+          `row-${row.kind}`,
           row.isPartial && 'is-partial',
           isSinglePortrait && 'is-single-portrait',
         ]}
+        data-row-kind={row.kind}
         data-row-count={row.items.length}
       >
         {row.items.map(({ item, index, aspect }) => {
           const sharePct = Math.round((aspect / row.aspectSum) * 100);
-          const sizes =
-            row.items.length === 1
-              ? '(max-width: 699px) 100vw, (max-width: 1200px) 84vw, 1080px'
-              : `(max-width: 699px) 100vw, ${Math.min(92, Math.max(24, sharePct))}vw`;
+          const sizes = isShowcase
+            ? '(max-width: 699px) 100vw, (max-width: 1200px) 90vw, 1200px'
+            : row.items.length === 1
+              ? '(max-width: 699px) 94vw, (max-width: 1200px) 84vw, 1080px'
+              : `(max-width: 699px) 94vw, ${Math.min(92, Math.max(24, sharePct))}vw`;
+
+          // Restrained alternating mobile offsets & ultra-subtle micro-tilt on editorial frames only
+          const offsetClass = isShowcase
+            ? 'offset-none'
+            : index % 3 === 1
+              ? 'offset-right'
+              : index % 3 === 2
+                ? 'offset-left'
+                : 'offset-center';
+          const tiltClass = isShowcase
+            ? ''
+            : index % 6 === 1
+              ? 'tilt-pos'
+              : index % 6 === 4
+                ? 'tilt-neg'
+                : '';
 
           return (
             <figure
-              class="gallery-item"
+              class:list={['gallery-item', offsetClass, tiltClass]}
+              data-presentation={item.presentation ?? 'editorial'}
               style={`--item-aspect: ${aspect.toFixed(4)}; flex: ${aspect.toFixed(4)} 1 0%;`}
             >
               <a
@@ -89,7 +112,7 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
                   src={item.src}
                   formats={['avif', 'webp']}
                   fallbackFormat="jpeg"
-                  widths={[400, 640, 960]}
+                  widths={isShowcase ? [400, 640, 960, 1280] : [400, 640, 960]}
                   sizes={sizes}
                   alt={item.alt}
                   loading="lazy"
@@ -146,7 +169,6 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
       arrowNextTitle: 'Next photo',
     });
 
-    // Optional short editorial caption (only displayed when present on the photo)
     lightbox.on('uiRegister', () => {
       lightbox.pswp?.ui?.registerElement({
         name: 'editorial-caption',
@@ -207,7 +229,6 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
       }
     });
 
-    // Track exact clicked opener link (useful on touch devices where activeElement stays on body)
     galleryEl.addEventListener('click', (event) => {
       const link = (event.target as Element | null)?.closest('a.gallery-link');
       if (link instanceof HTMLElement) {
@@ -220,17 +241,18 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
 </script>
 
 <style>
+  /* Warm paper editorial gallery ground with clean breathing room */
   .story-gallery {
     display: flex;
     flex-direction: column;
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    overflow-x: clip;
   }
 
-  /* Phones: calm single column preserving full native aspect ratio (zero crop) */
   .gallery-row {
     display: flex;
     flex-direction: column;
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: clamp(1.75rem, 4vw, 2.5rem);
   }
 
   .gallery-item {
@@ -239,7 +261,67 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
+  }
+
+  /* Gentle mobile-first editorial inset offsets (positive padding only — never overflows!) */
+  @media (max-width: 699px) {
+    .gallery-item.offset-center {
+      padding-inline: 0.75rem;
+    }
+
+    .gallery-item.offset-right {
+      padding-left: 1.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .gallery-item.offset-left {
+      padding-left: 0.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .gallery-item.offset-none {
+      padding-inline: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .gallery-item.tilt-pos .gallery-link {
+        transform: rotate(0.45deg);
+      }
+
+      .gallery-item.tilt-neg .gallery-link {
+        transform: rotate(-0.45deg);
+      }
+
+      .gallery-item .gallery-link:focus-visible {
+        transform: none;
+      }
+    }
+  }
+
+  /* Opt-in full-bleed / letterboxed warm paper showcase bands */
+  .gallery-row.row-letterbox {
+    background-color: var(--color-surface);
+    padding: clamp(2.25rem, 6vw, 4.75rem) clamp(1rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--color-paper-rule);
+    border-bottom: 1px solid var(--color-paper-rule);
+    align-items: center;
+  }
+
+  .gallery-row.row-letterbox .gallery-item {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .gallery-row.row-feature {
+    align-items: center;
+    padding-block: clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  .gallery-row.row-feature .gallery-item {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
   }
 
   .gallery-link {
@@ -248,6 +330,7 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
     background-color: var(--color-surface);
     overflow: hidden;
     cursor: zoom-in;
+    transform-origin: center center;
   }
 
   .gallery-link :global(picture),
@@ -267,32 +350,45 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
     font-style: italic;
     font-size: var(--text-sm);
     color: var(--color-slate);
-    line-height: 1.4;
+    line-height: 1.45;
     padding-top: 0.125rem;
   }
 
-  /* Tablet & desktop: justified horizontal rows — exact aspect ratios, identical row heights */
+  .gallery-row.row-letterbox .gallery-caption {
+    text-align: center;
+  }
+
+  /* Tablet & desktop: calm asymmetric 2-up / 3-up justified rows, zero tilt */
   @media (min-width: 700px) {
-    .gallery-row {
+    .gallery-row.row-pair,
+    .gallery-row.row-trio {
       flex-direction: row;
       align-items: flex-start;
+      gap: clamp(1.25rem, 2.2vw, 1.9rem);
     }
 
-    .gallery-row.is-single-portrait {
-      justify-content: center;
+    .gallery-row.row-pair {
+      padding-inline: clamp(0rem, 2.5vw, 2.5rem);
     }
 
     .gallery-row.is-single-portrait .gallery-item {
-      flex: 0 1 56% !important;
-      max-width: 560px;
+      flex: 0 1 52% !important;
+      max-width: 540px;
+      margin-inline: auto;
     }
 
-    .gallery-row.is-partial:not(.is-single-portrait) .gallery-item {
+    .gallery-row.row-feature.is-single-portrait .gallery-item,
+    .gallery-row.row-letterbox.is-single-portrait .gallery-item {
+      flex: 0 1 58% !important;
+      max-width: 620px;
+    }
+
+    .gallery-row.is-partial:not(.is-single-portrait):not(.row-feature):not(.row-letterbox) .gallery-item {
       max-width: 68%;
     }
   }
 
-  /* PhotoSwipe overrides: pure black background, >= 44x44px controls, safe-area insets */
+  /* PhotoSwipe overrides: pure black background, >= 44x44px controls, visible touch arrows, safe-area insets */
   :global(.pswp) {
     --pswp-bg: #000000;
     --pswp-icon-color: #ffffff;
@@ -322,7 +418,6 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
     background: rgba(0, 0, 0, 0.45);
   }
 
-  /* Keep prev/next arrows visible on touch phones too (except single-slide galleries) */
   :global(.pswp.pswp--touch:not(.pswp--one-slide) .pswp__button--arrow) {
     visibility: visible !important;
   }
@@ -360,7 +455,6 @@ const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 
     display: none;
   }
 
-  /* Ensure mobile sticky bottom bar never sits behind or distracts during lightbox */
   :global(html.pswp-is-open .mobile-date-bar) {
     display: none !important;
   }
