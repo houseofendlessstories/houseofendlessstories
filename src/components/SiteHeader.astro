@@ -8,7 +8,7 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
+  <div class="header-inner">
     <a class="brand" href="/">{SITE.name}</a>
     <nav class="header-actions" aria-label="Primary">
       <a class="header-link" href="/book/">Enquire</a>
@@ -103,6 +103,8 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
   }
 
   .header-inner {
+    width: 100%;
+    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
     display: flex;
     align-items: center;
     justify-content: space-between;

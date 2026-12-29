@@ -3,7 +3,7 @@ title: Lavender butterfly first birthday
 slug: birthday-story-one
 category: birthday
 city: Central TX
-hook: Lavender balloons, a quiet cake-cutting table, and a room full of kids swept up in a magic show.
+hook: A lavender afternoon, a little birthday magic, and a room full of people celebrating one little life.
 cover:
   src: ../../assets/stories/birthday-story-one/birthday-a-03.jpg
   alt: Parents and siblings guiding a toddler's hand over a pink birthday cake in front of lavender balloons

@@ -54,6 +54,14 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
 
   await page.goto('/', { waitUntil: 'networkidle' });
 
+  // Verify full-width desktop header pins brand flush left and actions flush right
+  if (testInfo.project.name === 'desktop-1440') {
+    const brandBox = await page.locator('.site-header .brand').boundingBox();
+    const actionsBox = await page.locator('.site-header .header-actions').boundingBox();
+    expect(brandBox?.x ?? 999).toBeLessThanOrEqual(48);
+    expect((actionsBox?.x ?? 0) + (actionsBox?.width ?? 0)).toBeGreaterThanOrEqual(1440 - 48);
+  }
+
   // Verify hero has 4 unique event slides and quiet print header (no gold CTA or service tagline in hero)
   const hero = page.locator('[data-hero-section]');
   await expect(hero).toBeVisible();
@@ -250,7 +258,7 @@ test('booking form builds exact WhatsApp and email URLs with San Antonio default
 
   expect(waHref).toMatch(/^https:\/\/wa\.me\/19452144051\?text=/);
   const decodedWa = decodeURIComponent(waHref!.split('?text=')[1]!);
-  expect(decodedWa).toContain('Graduation photos');
+  expect(decodedWa).toContain('Graduation portraits');
   expect(decodedWa).toContain('2027-05-15');
   expect(decodedWa).toContain('San Antonio, TX');
   expect(decodedWa).toContain('Outdoor family portraits near campus.');

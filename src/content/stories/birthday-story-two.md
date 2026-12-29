@@ -3,7 +3,7 @@ title: "Yashna's family celebration"
 slug: birthday-story-two
 category: birthday
 city: Central TX
-hook: Quiet monochrome portraits and open-air laughter from a first birthday surrounded by family.
+hook: Quiet monochrome portraits, soft laughter, and a first birthday held close by family.
 cover:
   src: ../../assets/stories/birthday-story-two/birthday-b-04.jpg
   alt: Black-and-white candid portrait of a father holding his smiling toddler daughter near a bright window

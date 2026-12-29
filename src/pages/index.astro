@@ -33,11 +33,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 >
   <Hero slides={heroSlides} />
 
-  <section class="editorial-band" aria-label="Studio philosophy">
+  <section class="editorial-band" aria-label="Studio introduction">
     <div class="container editorial-band-inner">
-      <p class="editorial-statement">Your milestones. And every feeling around them.</p>
+      <h2 class="editorial-statement">Life, as it unfolds.</h2>
       <p class="editorial-note">
-        Birthdays, graduations, house warmings, baby showers, gender reveals, and portraits — photographed honestly across <strong class="area-accent">San Antonio and Austin</strong>.
+        Every celebration has its own rhythm. These are a few of the stories we've had the joy of preserving.
       </p>
     </div>
   </section>
@@ -47,7 +47,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   <section id="stories" class="section stories-paper" aria-labelledby="stories-heading">
     <div class="container">
       <div class="section-head">
-        <h2 id="stories-heading" class="section-heading">Selected stories</h2>
+        <h2 id="stories-heading" class="section-heading">Selected stories.</h2>
       </div>
 
       <div class="stories-editorial">
@@ -62,7 +62,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
         })}
       </div>
 
-      <div class="stories-all-link" data-reveal>
+      <div class="stories-all-link">
         <a class="link-quiet" href="/stories/">View all stories ({publishedStories.length})</a>
       </div>
     </div>
@@ -72,11 +72,8 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
     <div class="container split-section">
-      <div class="split-lead" data-reveal>
-        <h2 id="testimonials-heading" class="section-heading">Kind words</h2>
-        <p class="section-intro">
-          Temporary placeholder reviews are shown below until final client notes are confirmed.
-        </p>
+      <div class="split-lead">
+        <h2 id="testimonials-heading" class="section-heading">A few kind words.</h2>
       </div>
 
       <TestimonialList items={SITE.testimonials} />
@@ -87,24 +84,24 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   <section id="what-we-photograph" class="section" aria-labelledby="services-heading">
     <div class="container split-section">
-      <div class="split-lead" data-reveal>
-        <h2 id="services-heading" class="section-heading">What we photograph</h2>
+      <div class="split-lead">
+        <h2 id="services-heading" class="section-heading">The occasions we hold onto</h2>
         <p class="section-intro">
-          Birthdays, graduation photos, house warmings, baby showers, gender reveals, and fashion portraits across <strong class="area-accent">San Antonio and Austin</strong>.
+          From family celebrations to personal milestones, every gathering has a story worth remembering.
         </p>
       </div>
 
       <div class="services-wrap">
         <ul class="services-list">
           {CATEGORIES.map((category) => (
-            <li class="service-row" data-reveal>
+            <li class="service-row">
               <h3 class="service-name">{category.label}</h3>
               <p class="service-desc">{category.bookingDescription}</p>
             </li>
           ))}
         </ul>
 
-        <div class="services-cta" data-reveal>
+        <div class="services-cta">
           <a class="link-quiet" href="/book/">Enquire about your date</a>
         </div>
       </div>
@@ -115,15 +112,16 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   <section id="about" class="section" aria-labelledby="about-heading">
     <div class="container split-section">
-      <div class="split-lead" data-reveal>
-        <h2 id="about-heading" class="section-heading">Quiet storytelling for the days you want to keep.</h2>
+      <div class="split-lead">
+        <h2 id="about-heading" class="section-heading">{SITE.aboutHeading}</h2>
       </div>
 
-      <div class="about-body" data-reveal>
-        <p>{SITE.aboutDraft}</p>
-        <p class="about-areas">Serving <strong class="area-accent">San Antonio and Austin</strong>, plus nearby Central TX.</p>
+      <div class="about-body">
+        <p class="about-subline">{SITE.aboutSubline}</p>
+        <p class="about-prose">{SITE.aboutBody}</p>
+        <p class="about-areas">{SITE.serviceAreaLine}</p>
         <div class="about-actions">
-          <a class="link-quiet" href="/about/">More about the studio</a>
+          <a class="link-quiet" href="/about/">Discover the studio</a>
         </div>
       </div>
     </div>
@@ -132,11 +130,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   <hr class="section-rule" />
 
   <section id="book" class="section booking-band" aria-labelledby="book-heading">
-    <div class="container booking-inner" data-reveal>
+    <div class="container booking-inner">
       <div class="booking-copy">
-        <h2 id="book-heading" class="section-heading">Check your date</h2>
+        <h2 id="book-heading" class="section-heading">Have a date in mind?</h2>
         <p class="section-intro">
-          Tell us the occasion, preferred date, and city in <strong class="area-accent">San Antonio and Austin</strong> (or nearby Central Texas). Sending a message opens WhatsApp or your email app — nothing is sent until you press send.
+          Tell us a little about your occasion and when you're planning it. We'd love to hear your story.
         </p>
       </div>
 
@@ -221,12 +219,6 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     line-height: 1.6;
   }
 
-  /* Subtle, understated editorial emphasis for metro areas */
-  .area-accent {
-    color: var(--color-ink);
-    font-weight: 500;
-  }
-
   /* Alternating wide / narrow editorial story layout */
   .stories-editorial {
     display: grid;
@@ -261,7 +253,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   .stories-all-link {
     margin-top: var(--space-8);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--color-rule);
+    border-top: 1px solid var(--color-paper-rule);
   }
 
   /* Shared editorial 2-column split */
@@ -284,7 +276,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     gap: var(--space-3);
   }
 
-  /* What we photograph calm hairline index */
+  /* Services calm hairline index */
   .services-wrap {
     display: flex;
     flex-direction: column;
@@ -326,8 +318,20 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+  }
+
+  .about-subline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+    line-height: 1.42;
+    color: var(--color-ink);
+  }
+
+  .about-prose {
     font-size: var(--text-lg);
-    line-height: 1.62;
+    line-height: 1.64;
+    color: var(--color-ink);
   }
 
   .about-areas {

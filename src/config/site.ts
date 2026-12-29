@@ -26,10 +26,11 @@ export const SITE = {
   name: 'House of Endless Stories',
   tagline: 'Event and portrait photography in San Antonio and Austin',
   description:
-    'Editorial event and portrait photography in San Antonio, Austin, and Central Texas — birthdays, graduations, house warmings, baby showers, gender reveals, and fashion.',
+    'Family milestones and portraits captured with warmth, honesty, and an editorial eye across San Antonio, Austin, and nearby Central Texas.',
   serviceAreas: ['San Antonio, TX', 'Austin, TX', 'Central TX'] as const,
+  serviceAreaLine: 'Serving San Antonio, Austin, and nearby Central Texas.',
   contact: {
-    /** Display format for Austin/San Antonio local dialing */
+    /** Display format for San Antonio / Austin dialing */
     phoneDisplay: '945-214-4051',
     /** 10 US digits only — used for tel:+1XXXXXXXXXX and https://wa.me/1XXXXXXXXXX */
     phoneDigits: '9452144051',
@@ -38,31 +39,29 @@ export const SITE = {
     instagramHandle: 'TODO_INSTAGRAM_HANDLE',
     instagramUrl: 'TODO_INSTAGRAM_URL',
   },
-  /** Temporary About draft — flagged in CONTENT_TODO.md until replaced */
-  aboutDraft:
-    'House of Endless Stories documents family milestones and portrait sessions across San Antonio, Austin, and Central Texas. We keep sessions calm, unhurried, and true to the room—focusing on natural light, candid warmth, and clean framing that preserves every vertical and horizontal detail.',
-  /** Flagged temporary placeholder testimonials until final client reviews are pasted */
+  aboutHeading: 'Quiet stories. Beautifully remembered.',
+  aboutSubline:
+    'Family milestones and portraits, captured with warmth, honesty, and an editorial eye.',
+  aboutBody:
+    'From joyful celebrations to quieter family moments, we photograph the people, details, and feelings that make each gathering yours.',
   testimonials: [
     {
       quote:
-        'Placeholder review — felt calm and unhurried from start to finish, and the candid moments between family members looked natural rather than posed.',
-      author: 'Client placeholder',
-      context: 'Baby Shower, Austin, TX',
-      isPlaceholder: true,
+        "We hardly noticed the camera was there. The photographs brought back so many little moments from the day that we didn't even realize were happening.",
+      author: 'Birthday family',
+      context: 'Austin',
     },
     {
       quote:
-        'Placeholder review — easy direction on location, clean lighting, and galleries that actually framed full-length shots properly on mobile.',
-      author: 'Client placeholder',
-      context: 'Graduation Portraits, San Antonio, TX',
-      isPlaceholder: true,
+        'The photographs felt so much like us. They captured the excitement, the people, and all the little moments we wanted to remember from graduation.',
+      author: 'Graduation family',
+      context: 'San Antonio',
     },
     {
       quote:
-        'Placeholder review — captured the warmth of the room without getting in the way of guests, with fast delivery and zero clutter.',
-      author: 'Client placeholder',
-      context: 'House Warming / Birthday, Central TX',
-      isPlaceholder: true,
+        "Our housewarming meant so much to our family, and having those traditions captured so beautifully is something we'll treasure for years.",
+      author: 'Housewarming family',
+      context: 'Central Texas',
     },
   ],
 } as const;
@@ -77,37 +76,37 @@ export const CATEGORIES: readonly CategoryInfo[] = [
     slug: 'birthday',
     label: 'Birthdays',
     shortLabel: 'Birthdays',
-    bookingDescription: 'Quiet family moments, cake tables, laughter, and milestones as they unfold.',
+    bookingDescription: 'Little celebrations, big feelings, and all the moments in between.',
   },
   {
     slug: 'graduation',
-    label: 'Graduation photos',
+    label: 'Graduation portraits',
     shortLabel: 'Graduations',
-    bookingDescription: 'Unrushed on-location portraits with clean framing for full-length gowns and group frames.',
+    bookingDescription: 'Thoughtful portraits that capture the pride, personality, and beginning of something new.',
   },
   {
     slug: 'house-warming',
     label: 'House warmings',
     shortLabel: 'House warmings',
-    bookingDescription: 'Ceremonies, elders, incense, and the first family chapter inside a new home.',
+    bookingDescription: 'Family traditions, meaningful rituals, and the first memories of a new home.',
   },
   {
     slug: 'baby-shower',
     label: 'Baby showers',
     shortLabel: 'Baby showers',
-    bookingDescription: 'Calm, documentary coverage of loved ones gathered ahead of a new arrival.',
+    bookingDescription: 'The anticipation, familiar faces, and joy of welcoming someone new.',
   },
   {
     slug: 'gender-reveal',
     label: 'Gender reveals',
     shortLabel: 'Gender reveals',
-    bookingDescription: 'Unscripted reactions, joyful chaos, and every candid frame in between.',
+    bookingDescription: 'Unscripted reactions, happy surprises, and a moment everyone will remember.',
   },
   {
     slug: 'fashion',
-    label: 'Fashion',
+    label: 'Fashion portraits',
     shortLabel: 'Fashion',
-    bookingDescription: 'Editorial portrait direction with natural movement, texture, and honest color.',
+    bookingDescription: 'Personal style, quiet confidence, and portraits that feel entirely your own.',
   },
 ] as const;
 

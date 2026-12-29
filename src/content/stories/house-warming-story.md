@@ -3,7 +3,7 @@ title: A new home, blessed together
 slug: house-warming-story
 category: house-warming
 city: Central TX
-hook: Morning rituals, sacred fire, and the first quiet portrait standing in front of a new family home.
+hook: Morning rituals, family traditions, and the first memories made in a new home.
 cover:
   src: ../../assets/stories/house-warming-story/housewarming-06.jpg
   alt: Black-and-white scene of a couple seated with a priest during a traditional house warming ceremony

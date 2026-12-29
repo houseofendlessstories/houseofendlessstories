@@ -3,7 +3,7 @@ title: Harini & Pradeep's Gender Reveal
 slug: harini-pradeep-gender-reveal
 category: gender-reveal
 city: San Antonio, TX
-hook: Joy that can't stay inside the lines - a room full of laughter, confetti, and people already cheering for whoever arrives next.
+hook: Joy that can't stay inside the lines — a room full of laughter, blue smoke, and people cheering for who arrives next.
 cover:
   src: ../../assets/stories/harini-pradeep-gender-reveal/h-p-240.jpg
   alt: Harini and Pradeep releasing a burst of blue smoke beside the moon-and-star backdrop during the gender reveal

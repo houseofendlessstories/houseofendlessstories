@@ -48,13 +48,11 @@ The hero slideshow shows **one photo per published event** (4 unique slides, aut
 ## Booking page Instagram DM slot
 - [ ] Confirm `SITE.contact.instagramHandle` in `src/config/site.ts` so the subtle **"or DM us on Instagram"** link on `/book/` activates at `https://ig.me/m/<handle>`.
 
-## Temporary testimonials & About copy
-All testimonials below are explicit placeholders (no personal name used):
+## Testimonials & About copy
+Updated with approved editorial copy in `src/config/site.ts` (zero `"placeholder"`/`"temporary"`/`"draft"` labels on the live site):
 
-- [ ] **Baby Shower (Austin, TX)** — replace `"Placeholder review — felt calm and unhurried from start to finish..."` (`Client placeholder`).
-- [ ] **Graduation Portraits (San Antonio, TX)** — replace `"Placeholder review — easy direction on location, clean lighting..."` (`Client placeholder`).
-- [ ] **House Warming / Birthday (Central TX)** — replace `"Placeholder review — captured the warmth of the room..."` (`Client placeholder`).
-- [ ] **About page & homepage short About** — replace the temporary draft in `SITE.aboutDraft` (`src/config/site.ts`) with approved final studio copy (3–5 sentences, no personal name).
+- [x] **Testimonials (3 stacked quotes):** Birthday family (Austin), Graduation family (San Antonio), Housewarming family (Central Texas) — replace later only if attributing to specific client names with written permission.
+- [x] **About & studio copy:** *"Quiet stories. Beautifully remembered."* (no personal name).
 
 ## Copy edits / old errors checklist
 - [x] Use **House of Endless Stories** everywhere (no personal name anywhere in site copy, headings, metadata, About, or testimonials).

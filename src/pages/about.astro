@@ -6,21 +6,19 @@ import { CATEGORIES, SITE } from '../config/site';
 
 <BaseLayout
   title="About"
-  description="About House of Endless Stories — calm, story-led event and portrait photography in San Antonio, Austin, and Central Texas."
+  description={SITE.description}
   showMobileBar={true}
 >
   <section class="about-page">
     <div class="container about-grid">
       <header class="about-lead">
-        <h1 class="page-title">Quiet storytelling for the days you want to keep.</h1>
-        <p class="about-area">Serving <strong class="area-accent">San Antonio and Austin</strong>, plus nearby Central TX.</p>
+        <h1 class="page-title">{SITE.aboutHeading}</h1>
+        <p class="about-area">{SITE.serviceAreaLine}</p>
       </header>
 
       <div class="about-content">
-        <p class="about-prose">{SITE.aboutDraft}</p>
-        <p class="about-prose">
-          We photograph birthdays, graduation photos, house warmings, baby showers, gender reveals, and fashion portraits across <strong class="area-accent">San Antonio and Austin</strong>. Galleries preserve each frame at its natural vertical or horizontal proportion so every family moment stays whole.
-        </p>
+        <p class="about-subline">{SITE.aboutSubline}</p>
+        <p class="about-prose">{SITE.aboutBody}</p>
 
         <div class="about-actions">
           <a class="btn-primary" href="/book/">Check my date</a>
@@ -34,7 +32,12 @@ import { CATEGORIES, SITE } from '../config/site';
 
   <section class="about-section" aria-labelledby="about-services">
     <div class="container about-grid">
-      <h2 id="about-services" class="section-heading">What we photograph</h2>
+      <div class="about-section-lead">
+        <h2 id="about-services" class="section-heading">The occasions we hold onto</h2>
+        <p class="section-note">
+          From family celebrations to personal milestones, every gathering has a story worth remembering.
+        </p>
+      </div>
       <ul class="about-services-list">
         {CATEGORIES.map((category) => (
           <li>
@@ -50,12 +53,7 @@ import { CATEGORIES, SITE } from '../config/site';
 
   <section class="about-section" aria-labelledby="about-words">
     <div class="container about-grid">
-      <div class="about-words-lead">
-        <h2 id="about-words" class="section-heading">Kind words</h2>
-        <p class="about-note">
-          Temporary placeholder reviews are shown below until final client notes are confirmed.
-        </p>
-      </div>
+      <h2 id="about-words" class="section-heading">A few kind words.</h2>
       <TestimonialList items={SITE.testimonials} />
     </div>
   </section>
@@ -101,15 +99,19 @@ import { CATEGORIES, SITE } from '../config/site';
     color: var(--color-slate);
   }
 
-  .area-accent {
-    color: var(--color-ink);
-    font-weight: 500;
-  }
-
   .about-content {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+  }
+
+  .about-subline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.42;
+    color: var(--color-ink);
+    max-width: 56ch;
   }
 
   .about-prose {
@@ -126,20 +128,20 @@ import { CATEGORIES, SITE } from '../config/site';
     padding-top: var(--space-3);
   }
 
+  .about-section-lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
   .section-heading {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     line-height: 1.15;
   }
 
-  .about-words-lead {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .about-note {
-    font-size: var(--text-sm);
+  .section-note {
+    font-size: var(--text-base);
     color: var(--color-slate);
     max-width: 40ch;
   }
