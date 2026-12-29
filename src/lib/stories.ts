@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { CATEGORIES, type CategoryInfo, type CategorySlug } from '../config/site';
+import { ALL_CATEGORIES, type CategoryInfo, type CategorySlug } from '../config/site';
 
 export type StoryEntry = CollectionEntry<'stories'>;
 export type HeroSlideEntry = CollectionEntry<'hero'>;
@@ -39,7 +39,7 @@ export async function getFeaturedStories(): Promise<StoryEntry[]> {
 
 export function getActiveCategories(stories: StoryEntry[]): CategoryInfo[] {
   const present = new Set<CategorySlug>(stories.map((story) => story.data.category));
-  return CATEGORIES.filter((category) => present.has(category.slug));
+  return ALL_CATEGORIES.filter((category) => present.has(category.slug));
 }
 
 export function getNextStory(stories: StoryEntry[], currentSlug: string): StoryEntry | null {

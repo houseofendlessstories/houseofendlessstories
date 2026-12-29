@@ -9,6 +9,8 @@ const categoryEnum = z.enum([
   'baby-shower',
   'gender-reveal',
   'fashion',
+  'maternity',
+  'proposal',
 ]);
 
 const slugSchema = z

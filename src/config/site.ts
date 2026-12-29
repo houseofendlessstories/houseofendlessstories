@@ -4,7 +4,9 @@ export type CategorySlug =
   | 'house-warming'
   | 'baby-shower'
   | 'gender-reveal'
-  | 'fashion';
+  | 'fashion'
+  | 'maternity'
+  | 'proposal';
 
 export interface CategoryInfo {
   readonly slug: CategorySlug;
@@ -109,8 +111,25 @@ export const CATEGORIES: readonly CategoryInfo[] = [
   },
 ] as const;
 
+const EXTRA_CATEGORIES: readonly CategoryInfo[] = [
+  {
+    slug: 'maternity',
+    label: 'Maternity',
+    shortLabel: 'Maternity',
+    bookingDescription: 'Quiet outdoor and studio maternity portraits capturing the season before arrival.',
+  },
+  {
+    slug: 'proposal',
+    label: 'Proposals',
+    shortLabel: 'Proposals',
+    bookingDescription: 'Discreet, unscripted coverage of the moment you ask and the portraits that follow.',
+  },
+] as const;
+
+export const ALL_CATEGORIES: readonly CategoryInfo[] = [...CATEGORIES, ...EXTRA_CATEGORIES];
+
 export const CATEGORY_MAP: Record<CategorySlug, CategoryInfo> = Object.fromEntries(
-  CATEGORIES.map((category) => [category.slug, category]),
+  ALL_CATEGORIES.map((category) => [category.slug, category]),
 ) as Record<CategorySlug, CategoryInfo>;
 
 const PLACEHOLDER_PATTERN = /\bTODO\b|TODO_|\[[A-Z0-9\s_-]+\]|example\.com|example\.workers\.dev/i;

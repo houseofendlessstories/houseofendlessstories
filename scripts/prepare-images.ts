@@ -20,6 +20,8 @@ const FOLDER_MAP = new Map<string, string>([
   ['birthday-2', 'stories/birthday-story-two'],
   ['gender reveal', 'stories/harini-pradeep-gender-reveal'],
   ['house warming', 'stories/house-warming-story'],
+  ['navya & sandeep', 'stories/navya-sandeep'],
+  ["porshia & tanay's proposal", 'stories/porshia-tanay-proposal'],
   ['slide show', 'hero'],
 ]);
 
