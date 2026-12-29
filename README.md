@@ -22,4 +22,4 @@ cover:
 - Adjust `focalPoint` (`0`–`100` percentage from left/top) if a cropped preview (`1200×630` share card or hero frame) needs to shift focus.
 - Run `npm run og` after swapping a cover so `public/og/<slug>.jpg` regenerates to match.
 
-To swap a **hero slideshow** frame, edit the corresponding file in `src/content/hero/` (one file per event).
+To swap a **hero slideshow** frame, edit the corresponding file in `src/content/hero/` (one file per event). Hero slides are decoupled from full story albums — `storySlug:` is optional. When present, the slide shows **View this story** linking to `/stories/<slug>/`; when omitted (for a standalone photograph), no story link is rendered.

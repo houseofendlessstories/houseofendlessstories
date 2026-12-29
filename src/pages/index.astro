@@ -33,6 +33,17 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 >
   <Hero slides={heroSlides} />
 
+  <section class="editorial-band" aria-label="Studio philosophy">
+    <div class="container editorial-band-inner">
+      <p class="editorial-statement">Your milestones. And every feeling around them.</p>
+      <p class="editorial-note">
+        Birthdays, graduations, house warmings, baby showers, gender reveals, and portraits — photographed honestly across <strong class="area-accent">San Antonio and Austin</strong>.
+      </p>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
   <section id="stories" class="section" aria-labelledby="stories-heading">
     <div class="container">
       <div class="section-head" data-reveal>
@@ -160,6 +171,31 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 <style>
   .section {
     padding-block: var(--space-9);
+  }
+
+  .editorial-band {
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  }
+
+  .editorial-band-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 68ch;
+  }
+
+  .editorial-statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .editorial-note {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    line-height: 1.62;
   }
 
   .section-head {

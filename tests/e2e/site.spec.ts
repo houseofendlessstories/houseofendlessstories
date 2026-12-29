@@ -59,6 +59,14 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   await expect(hero.locator('.btn-primary')).toHaveCount(0);
   await expect(hero).not.toContainText('San Antonio and Austin');
 
+  // Verify full-bleed edge-to-edge hero image on mobile (zero side margins) and flush-left on desktop
+  const mediaBox = await hero.locator('[data-hero-slide][data-slide-index="0"] .hero-media').boundingBox();
+  expect(mediaBox?.x ?? 999).toBeLessThanOrEqual(1);
+  if (testInfo.project.name === 'mobile-390') {
+    expect(Math.round(mediaBox?.width ?? 0)).toBeGreaterThanOrEqual(389);
+    expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(320);
+  }
+
   // Verify section order: Selected stories -> Kind words -> What we photograph -> About -> Check your date
   const order = await page.evaluate(() => {
     const ids = ['stories', 'testimonials', 'what-we-photograph', 'about', 'book'];
