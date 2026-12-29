@@ -19,10 +19,10 @@ photos:
     alt: Pastel green and pink butterfly balloon arch and mushroom props arranged for a first birthday backdrop
   - src: ../../assets/stories/birthday-story-two/birthday-b-04.jpg
     alt: Black-and-white candid portrait of a father holding his laughing toddler daughter by bright windows
-    caption: Every second of her growing up.
+    caption: The laughter.
   - src: ../../assets/stories/birthday-story-two/birthday-b-05.jpg
     alt: Vertical outdoor portrait of a mother in teal lifting her toddler daughter into the air at golden hour
-    caption: High enough to touch the sky.
+    caption: The affection.
   - src: ../../assets/stories/birthday-story-two/birthday-b-06.jpg
     alt: Black-and-white vertical portrait of a father in a light suit lifting his smiling toddler daughter toward the sky
   - src: ../../assets/stories/birthday-story-two/birthday-b-07.jpg

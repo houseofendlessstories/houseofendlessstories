@@ -23,7 +23,7 @@ photos:
     alt: Vertical candid of a husband tying a traditional ceremonial thread onto his wife's wrist
   - src: ../../assets/stories/house-warming-story/housewarming-06.jpg
     alt: Black-and-white documentary view of the couple seated opposite a priest during the house warming ceremony
-    caption: Blessings before the walls settle.
+    caption: The rituals.
   - src: ../../assets/stories/house-warming-story/housewarming-07.jpg
     alt: Over-the-shoulder view of the couple seated before the decorated home altar with flowers and brass lamps
   - src: ../../assets/stories/house-warming-story/housewarming-08.jpg
@@ -50,7 +50,7 @@ photos:
     alt: Wide exterior portrait of a couple holding their toddler outside the front of their new house
   - src: ../../assets/stories/house-warming-story/housewarming-19.jpg
     alt: Parents walking down the sunlit driveway holding hands with their toddler daughter in front of their new home
-    caption: New keys, same anchor.
+    caption: New beginnings.
 featured: true
 order: 3
 published: true

@@ -148,7 +148,19 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
     transition: opacity var(--duration-fast) ease;
   }
 
-  .header-link:hover,
+  .header-link {
+    border: 1px solid var(--color-rule);
+    padding-inline: 1rem;
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .header-link:hover {
+    text-decoration: none;
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
   .menu-trigger:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;

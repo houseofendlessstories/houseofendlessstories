@@ -55,4 +55,4 @@ All testimonials below are explicit placeholders (no personal name used):
 ## Copy edits / old errors checklist
 - [x] Use **House of Endless Stories** everywhere (no personal name anywhere in site copy, headings, metadata, About, or testimonials).
 - [x] Normalize phrasing: *"Birthdays and graduation photos"*, *"What we photograph"*, *"Yashna's family"* (when/if that story is confirmed — not used until confirmed).
-- [ ] Review all final story alt texts and captions for accuracy and privacy before launch.
+- [ ] Review all final story alt texts and selective optional 2–3 word captions (only placed on curated frames, never forced under every photo) for accuracy and privacy before launch.
