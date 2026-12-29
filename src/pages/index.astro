@@ -1,0 +1,25 @@
+---
+import { SITE } from '../config/site';
+import { getActiveCategories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
+
+const heroSlides = await getPublishedHeroSlides();
+const stories = await getPublishedStories();
+const activeCategories = getActiveCategories(stories);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.name}</title>
+    <meta name="description" content={SITE.description} />
+  </head>
+  <body>
+    <main>
+      <h1>{SITE.name}</h1>
+      <p>{SITE.tagline}</p>
+      <p>Phase 1 scaffold verified: {heroSlides.length} hero slides, {stories.length} published stories, {activeCategories.length} active categories ({activeCategories.map((c) => c.label).join(', ')}).</p>
+    </main>
+  </body>
+</html>

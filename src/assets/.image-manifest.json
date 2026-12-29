@@ -1,0 +1,577 @@
+{
+  "version": 1,
+  "maxLongEdge": 2400,
+  "jpegQuality": 85,
+  "entries": {
+    "stories/birthday-story-one/birthday-a-01.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (1).jpg",
+      "sourceBytes": 14924659,
+      "sourceSha256": "70ac4411aec1a12cde9d1439576f3ebd14a5935ff5c013cb4fa968f0ca5e7632",
+      "outputRel": "stories/birthday-story-one/birthday-a-01.jpg",
+      "outputBytes": 306885,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-02.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (2).jpg",
+      "sourceBytes": 6582324,
+      "sourceSha256": "daea076a311e6a05b91e5119bc89122ce4a789139d92760dfa5a2ff6f155d188",
+      "outputRel": "stories/birthday-story-one/birthday-a-02.jpg",
+      "outputBytes": 314970,
+      "width": 2400,
+      "height": 1672,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-03.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (3).jpg",
+      "sourceBytes": 10666000,
+      "sourceSha256": "6a221cec7ae756fb87c68089e62dc463d44a67ae35d213cd4fa54ce4b5c060c8",
+      "outputRel": "stories/birthday-story-one/birthday-a-03.jpg",
+      "outputBytes": 391324,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-04.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (4).jpg",
+      "sourceBytes": 9458664,
+      "sourceSha256": "5ad567f781941bf5a32a4aa330ec14704cc5565e9cda1e5886544edab86f98f5",
+      "outputRel": "stories/birthday-story-one/birthday-a-04.jpg",
+      "outputBytes": 420885,
+      "width": 2400,
+      "height": 1601,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-05.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (5).jpg",
+      "sourceBytes": 14318081,
+      "sourceSha256": "3e03ae723778477d54f26b0b36aa5fea22ebf3d80cdee04e6a54c682f410b0b3",
+      "outputRel": "stories/birthday-story-one/birthday-a-05.jpg",
+      "outputBytes": 413711,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-06.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (6).jpg",
+      "sourceBytes": 15151534,
+      "sourceSha256": "51513b0ab2e636885c7d9a110dab39766d71056b664505125c9f0268f3694235",
+      "outputRel": "stories/birthday-story-one/birthday-a-06.jpg",
+      "outputBytes": 469594,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-07.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (7).jpg",
+      "sourceBytes": 13856000,
+      "sourceSha256": "33b949d8d201e31728610fc86cc880564473f30542f39882c0c255b334ab0bd5",
+      "outputRel": "stories/birthday-story-one/birthday-a-07.jpg",
+      "outputBytes": 404796,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-a-08.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (8).jpg",
+      "sourceBytes": 3601013,
+      "sourceSha256": "5d40ee35f128d4d1243d287c3762388b80bfd659643fa11864ee9e9f6deb3b09",
+      "outputRel": "stories/birthday-story-one/birthday-a-08.jpg",
+      "outputBytes": 295732,
+      "width": 2240,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-a-09.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (9).jpg",
+      "sourceBytes": 15104891,
+      "sourceSha256": "412328f0943e193edb18b8e6cc1eac257129e78983937272e7adf8ce1cfe7824",
+      "outputRel": "stories/birthday-story-one/birthday-a-09.jpg",
+      "outputBytes": 336141,
+      "width": 2400,
+      "height": 1533,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-10.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (10).jpg",
+      "sourceBytes": 13388267,
+      "sourceSha256": "5685f442c5e8d8c504d1d3e4f5f677a11941d5f22512f2f48102d32681a9b10c",
+      "outputRel": "stories/birthday-story-one/birthday-a-10.jpg",
+      "outputBytes": 352288,
+      "width": 2400,
+      "height": 1676,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-11.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (11).jpg",
+      "sourceBytes": 14552882,
+      "sourceSha256": "9692af45d2aa84d44ed1552ced24d9add03739c32dd049b9a17613cc31561083",
+      "outputRel": "stories/birthday-story-one/birthday-a-11.jpg",
+      "outputBytes": 357556,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-12.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (12).jpg",
+      "sourceBytes": 18043670,
+      "sourceSha256": "e28ea3917926d85dad5dce41f130bc7f5c9f2a3f04151adba43b00652b59efd1",
+      "outputRel": "stories/birthday-story-one/birthday-a-12.jpg",
+      "outputBytes": 442784,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-a-13.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (13).jpg",
+      "sourceBytes": 10843294,
+      "sourceSha256": "257c4ce3dbe9823b2bdc35de2f0cb8472531fe66894c1f03f7e929938f63fa1d",
+      "outputRel": "stories/birthday-story-one/birthday-a-13.jpg",
+      "outputBytes": 319663,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-a-14.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (14).jpg",
+      "sourceBytes": 10759837,
+      "sourceSha256": "b8d2916e5371f76223c63b61645d58b7fd052d8b8f1c33d2f50a9843792218ca",
+      "outputRel": "stories/birthday-story-one/birthday-a-14.jpg",
+      "outputBytes": 426240,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-a-15.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (15).jpg",
+      "sourceBytes": 14256662,
+      "sourceSha256": "7ebd8bf3a8560fcc7a4b055a77b311e9cc2bfb9d61b3f295573478226255a3b6",
+      "outputRel": "stories/birthday-story-one/birthday-a-15.jpg",
+      "outputBytes": 310063,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-a-16.jpg": {
+      "sourceRel": "Birthday-1/Birthday-A (16).jpg",
+      "sourceBytes": 11426498,
+      "sourceSha256": "eb199cc98c1be1b87dcb23ce5fcaf5b4ada1cc35714805f9d109976f215e69c7",
+      "outputRel": "stories/birthday-story-one/birthday-a-16.jpg",
+      "outputBytes": 346398,
+      "width": 2400,
+      "height": 1700,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-01.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (1).jpg",
+      "sourceBytes": 4967766,
+      "sourceSha256": "37fa3e7566fb5fd1c0b9fdff8a53213ce0788478630b9b3067bf57dd04acb1ed",
+      "outputRel": "stories/birthday-story-two/birthday-b-01.jpg",
+      "outputBytes": 279945,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-two/birthday-b-02.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (2).jpg",
+      "sourceBytes": 6357361,
+      "sourceSha256": "8cd2a51ff5496543c8e16d6d1bff2ab59da926e4b204ecee6905b26601489bc5",
+      "outputRel": "stories/birthday-story-two/birthday-b-02.jpg",
+      "outputBytes": 268240,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-03.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (3).jpg",
+      "sourceBytes": 14776949,
+      "sourceSha256": "c32747ada47a20e3da078be26f97b2703f220182532a5f54dc20eb5c43afba66",
+      "outputRel": "stories/birthday-story-two/birthday-b-03.jpg",
+      "outputBytes": 430031,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-04.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (4).jpg",
+      "sourceBytes": 8728404,
+      "sourceSha256": "220d3b91e2f526e73a7230d463e36b73605c122fe65fd06ee7dac6328bd5214d",
+      "outputRel": "stories/birthday-story-two/birthday-b-04.jpg",
+      "outputBytes": 216360,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-05.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (5).jpg",
+      "sourceBytes": 7968418,
+      "sourceSha256": "71d6b8ba66cc604c100c0aba00e2ef10f59bc927332b9c17d88b8e8f7383934b",
+      "outputRel": "stories/birthday-story-two/birthday-b-05.jpg",
+      "outputBytes": 272228,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-two/birthday-b-06.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (6).jpg",
+      "sourceBytes": 5405898,
+      "sourceSha256": "d4ce0e2b6984e160979b1ef661f6a24068bd7d8be432fe48299c1df001d21c9e",
+      "outputRel": "stories/birthday-story-two/birthday-b-06.jpg",
+      "outputBytes": 191204,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-two/birthday-b-07.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (7).jpg",
+      "sourceBytes": 4138084,
+      "sourceSha256": "53065c9a6c3db7b1abfd996faac12b910ccbc0fd18860eab71301aceb564e0f8",
+      "outputRel": "stories/birthday-story-two/birthday-b-07.jpg",
+      "outputBytes": 484485,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-two/birthday-b-08.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (8).jpg",
+      "sourceBytes": 7474469,
+      "sourceSha256": "da36f311e367c746663c30a4e0d2fc7ec89f7df3f24cadc70ee674f55ab8d46b",
+      "outputRel": "stories/birthday-story-two/birthday-b-08.jpg",
+      "outputBytes": 473992,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-09.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (9).jpg",
+      "sourceBytes": 6857216,
+      "sourceSha256": "7ea9a83a2df6a35c373379ae732b85358a3cedd140641f86a496fe4ec8450fc3",
+      "outputRel": "stories/birthday-story-two/birthday-b-09.jpg",
+      "outputBytes": 412606,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-10.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (10).jpg",
+      "sourceBytes": 7622901,
+      "sourceSha256": "83462f401f689d2b7f71601b6904af15ef765a13810148208657907f6ab1048c",
+      "outputRel": "stories/birthday-story-two/birthday-b-10.jpg",
+      "outputBytes": 443507,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-11.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (11).jpg",
+      "sourceBytes": 7350845,
+      "sourceSha256": "e40c59272bdc546a9d2324738b9550453d2161d0edaf83477d248c6b7ecc805a",
+      "outputRel": "stories/birthday-story-two/birthday-b-11.jpg",
+      "outputBytes": 382230,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-two/birthday-b-12.jpg": {
+      "sourceRel": "Birthday-2/Birthday-B (12).jpg",
+      "sourceBytes": 6844920,
+      "sourceSha256": "5669f699fadda91b2e73ac44038e45e8174030bc8ba22414323ff62d2972c0e1",
+      "outputRel": "stories/birthday-story-two/birthday-b-12.jpg",
+      "outputBytes": 362955,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-01.jpg": {
+      "sourceRel": "House Warming/HouseWarming (1).jpg",
+      "sourceBytes": 6441297,
+      "sourceSha256": "7327d8ca4bab735b305220818aaf7c17f2819dd6e3a57b649e43667589687f67",
+      "outputRel": "stories/house-warming-story/housewarming-01.jpg",
+      "outputBytes": 414860,
+      "width": 2400,
+      "height": 1485,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-02.jpg": {
+      "sourceRel": "House Warming/HouseWarming (2).jpg",
+      "sourceBytes": 16901149,
+      "sourceSha256": "1eb4118198e64b11ff1682f61e393984e23337e9310cac9796b301347dd6f78a",
+      "outputRel": "stories/house-warming-story/housewarming-02.jpg",
+      "outputBytes": 279994,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-03.jpg": {
+      "sourceRel": "House Warming/HouseWarming (3).jpg",
+      "sourceBytes": 23094785,
+      "sourceSha256": "c034b6f8a9a8b7c00ab5894d9217abcce61e109b7fb12f8ff3ef25721632442b",
+      "outputRel": "stories/house-warming-story/housewarming-03.jpg",
+      "outputBytes": 315623,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-04.jpg": {
+      "sourceRel": "House Warming/HouseWarming (4).jpg",
+      "sourceBytes": 15498571,
+      "sourceSha256": "a8f759bdf19cfbe654589464149f2b0999fc64b04037128f00126a0909cf7114",
+      "outputRel": "stories/house-warming-story/housewarming-04.jpg",
+      "outputBytes": 294768,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-05.jpg": {
+      "sourceRel": "House Warming/HouseWarming (5).jpg",
+      "sourceBytes": 13453309,
+      "sourceSha256": "7887a679970df5d4a716bd8654ce6f95a831be48796f664ae33dc77d407d79c5",
+      "outputRel": "stories/house-warming-story/housewarming-05.jpg",
+      "outputBytes": 208861,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-06.jpg": {
+      "sourceRel": "House Warming/HouseWarming (6).jpg",
+      "sourceBytes": 11134171,
+      "sourceSha256": "9415487676ca954933ef757df2c47571f2b11507e476e2347e7896b6a7022396",
+      "outputRel": "stories/house-warming-story/housewarming-06.jpg",
+      "outputBytes": 338453,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-07.jpg": {
+      "sourceRel": "House Warming/HouseWarming (7).jpg",
+      "sourceBytes": 14590095,
+      "sourceSha256": "054b21418b4f28b98605b6ff8ba2d3944768c8ee886b100d0acf6a128d7cf034",
+      "outputRel": "stories/house-warming-story/housewarming-07.jpg",
+      "outputBytes": 410711,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-08.jpg": {
+      "sourceRel": "House Warming/HouseWarming (8).jpg",
+      "sourceBytes": 15459192,
+      "sourceSha256": "831516322a03ba3bc1c9de5fba0598a809f3fcffff3cfd135e469a0cd1df3b77",
+      "outputRel": "stories/house-warming-story/housewarming-08.jpg",
+      "outputBytes": 530507,
+      "width": 2400,
+      "height": 1423,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-09.jpg": {
+      "sourceRel": "House Warming/HouseWarming (9).jpg",
+      "sourceBytes": 12876272,
+      "sourceSha256": "94f2ebeef2464225a2545ecef06b1431e9ef35329d24a06dc60f7cfec224598b",
+      "outputRel": "stories/house-warming-story/housewarming-09.jpg",
+      "outputBytes": 239840,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-10.jpg": {
+      "sourceRel": "House Warming/HouseWarming (10).jpg",
+      "sourceBytes": 20267800,
+      "sourceSha256": "ee32bf34593e920dc914273bf8d336de9e645fd725eb24f170f896512f4d8182",
+      "outputRel": "stories/house-warming-story/housewarming-10.jpg",
+      "outputBytes": 522165,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-11.jpg": {
+      "sourceRel": "House Warming/HouseWarming (11).jpg",
+      "sourceBytes": 8481216,
+      "sourceSha256": "e2a43e5645ac260cc7a2251f789600e9e4cf8eb80ca35cee4acad66ae46de3ad",
+      "outputRel": "stories/house-warming-story/housewarming-11.jpg",
+      "outputBytes": 292963,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-12.jpg": {
+      "sourceRel": "House Warming/HouseWarming (12).jpg",
+      "sourceBytes": 10701126,
+      "sourceSha256": "bd4cc04195e410faddbe81093f5dd862c1b190781e03f01710507f41c7df32d1",
+      "outputRel": "stories/house-warming-story/housewarming-12.jpg",
+      "outputBytes": 459836,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-13.jpg": {
+      "sourceRel": "House Warming/HouseWarming (13).jpg",
+      "sourceBytes": 4954475,
+      "sourceSha256": "93545c3604792412c25df0b695249fdf8be1809dfced01f653526eba533f264d",
+      "outputRel": "stories/house-warming-story/housewarming-13.jpg",
+      "outputBytes": 231820,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-14.jpg": {
+      "sourceRel": "House Warming/HouseWarming (14).jpg",
+      "sourceBytes": 7471888,
+      "sourceSha256": "800fa1333881ae07f2dc33e326eea41be2914239d96efb88e9fa82c2e2befd6b",
+      "outputRel": "stories/house-warming-story/housewarming-14.jpg",
+      "outputBytes": 348816,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-15.jpg": {
+      "sourceRel": "House Warming/HouseWarming (15).jpg",
+      "sourceBytes": 8596955,
+      "sourceSha256": "dd3b826b97bf8bc5cea97097724b565e4186ea0d2259e157e5e6c404959da8fc",
+      "outputRel": "stories/house-warming-story/housewarming-15.jpg",
+      "outputBytes": 394493,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-16.jpg": {
+      "sourceRel": "House Warming/HouseWarming (16).jpg",
+      "sourceBytes": 2982332,
+      "sourceSha256": "8dcd61efe0395b0891dde7857d39faa2b75e913f5761dde0186904e118284e72",
+      "outputRel": "stories/house-warming-story/housewarming-16.jpg",
+      "outputBytes": 206106,
+      "width": 1351,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/house-warming-story/housewarming-17.jpg": {
+      "sourceRel": "House Warming/HouseWarming (17).jpg",
+      "sourceBytes": 6112161,
+      "sourceSha256": "ab1f7d3c6592e556016fe36ef1b73cdbe4e610b1b4cd1b404b354723afddd8aa",
+      "outputRel": "stories/house-warming-story/housewarming-17.jpg",
+      "outputBytes": 385880,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-18.jpg": {
+      "sourceRel": "House Warming/HouseWarming (18).jpg",
+      "sourceBytes": 5610686,
+      "sourceSha256": "ae5c116831e8e714d2afeee9909c45cb0ec007fb9f3d56251f08bb0535d3f01f",
+      "outputRel": "stories/house-warming-story/housewarming-18.jpg",
+      "outputBytes": 317603,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "stories/house-warming-story/housewarming-19.jpg": {
+      "sourceRel": "House Warming/HouseWarming (19).jpg",
+      "sourceBytes": 5965133,
+      "sourceSha256": "babd4e6926b69f599cfc29efb0022b0ec5a20dc37aaa79e0a694a3ce9a4f12d6",
+      "outputRel": "stories/house-warming-story/housewarming-19.jpg",
+      "outputBytes": 337521,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "hero/slide-01.jpg": {
+      "sourceRel": "Slide Show/Slide (1).jpg",
+      "sourceBytes": 6582324,
+      "sourceSha256": "daea076a311e6a05b91e5119bc89122ce4a789139d92760dfa5a2ff6f155d188",
+      "outputRel": "hero/slide-01.jpg",
+      "outputBytes": 314970,
+      "width": 2400,
+      "height": 1672,
+      "orientation": "landscape"
+    },
+    "hero/slide-02.jpg": {
+      "sourceRel": "Slide Show/Slide (2).jpg",
+      "sourceBytes": 10666000,
+      "sourceSha256": "6a221cec7ae756fb87c68089e62dc463d44a67ae35d213cd4fa54ce4b5c060c8",
+      "outputRel": "hero/slide-02.jpg",
+      "outputBytes": 391324,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "hero/slide-03.jpg": {
+      "sourceRel": "Slide Show/Slide (3).jpg",
+      "sourceBytes": 9458664,
+      "sourceSha256": "5ad567f781941bf5a32a4aa330ec14704cc5565e9cda1e5886544edab86f98f5",
+      "outputRel": "hero/slide-03.jpg",
+      "outputBytes": 420885,
+      "width": 2400,
+      "height": 1601,
+      "orientation": "landscape"
+    },
+    "hero/slide-04.jpg": {
+      "sourceRel": "Slide Show/Slide (4).jpg",
+      "sourceBytes": 8728404,
+      "sourceSha256": "220d3b91e2f526e73a7230d463e36b73605c122fe65fd06ee7dac6328bd5214d",
+      "outputRel": "hero/slide-04.jpg",
+      "outputBytes": 216360,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "hero/slide-05.jpg": {
+      "sourceRel": "Slide Show/Slide (5).jpg",
+      "sourceBytes": 4138084,
+      "sourceSha256": "53065c9a6c3db7b1abfd996faac12b910ccbc0fd18860eab71301aceb564e0f8",
+      "outputRel": "hero/slide-05.jpg",
+      "outputBytes": 484485,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "hero/slide-06.jpg": {
+      "sourceRel": "Slide Show/Slide (6).jpg",
+      "sourceBytes": 5610686,
+      "sourceSha256": "ae5c116831e8e714d2afeee9909c45cb0ec007fb9f3d56251f08bb0535d3f01f",
+      "outputRel": "hero/slide-06.jpg",
+      "outputBytes": 317603,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "hero/slide-07.jpg": {
+      "sourceRel": "Slide Show/Slide (7).jpg",
+      "sourceBytes": 5965133,
+      "sourceSha256": "babd4e6926b69f599cfc29efb0022b0ec5a20dc37aaa79e0a694a3ce9a4f12d6",
+      "outputRel": "hero/slide-07.jpg",
+      "outputBytes": 337521,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "hero/slide-08.jpg": {
+      "sourceRel": "Slide Show/Slide (8).jpg",
+      "sourceBytes": 11134171,
+      "sourceSha256": "9415487676ca954933ef757df2c47571f2b11507e476e2347e7896b6a7022396",
+      "outputRel": "hero/slide-08.jpg",
+      "outputBytes": 338453,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    },
+    "hero/slide-09.jpg": {
+      "sourceRel": "Slide Show/Slide (9).jpg",
+      "sourceBytes": 15459192,
+      "sourceSha256": "831516322a03ba3bc1c9de5fba0598a809f3fcffff3cfd135e469a0cd1df3b77",
+      "outputRel": "hero/slide-09.jpg",
+      "outputBytes": 530507,
+      "width": 2400,
+      "height": 1423,
+      "orientation": "landscape"
+    },
+    "hero/slide-10.jpg": {
+      "sourceRel": "Slide Show/Slide (10).jpg",
+      "sourceBytes": 6112161,
+      "sourceSha256": "ab1f7d3c6592e556016fe36ef1b73cdbe4e610b1b4cd1b404b354723afddd8aa",
+      "outputRel": "hero/slide-10.jpg",
+      "outputBytes": 385880,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
+    }
+  }
+}

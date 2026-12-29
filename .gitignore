@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build and generated output
+dist/
+.astro/
+.wrangler/
+
+# Environment and local config
+.env
+.env.*
+!.env.example
+
+# Never commit raw originals if placed inside repo accidentally
+originals/
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.log
