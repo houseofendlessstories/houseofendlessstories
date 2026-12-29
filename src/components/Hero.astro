@@ -1,0 +1,677 @@
+---
+import { Picture } from 'astro:assets';
+import { SITE } from '../config/site';
+import { buildWhatsAppUrl } from '../lib/contact';
+import type { HeroSlideEntry } from '../lib/stories';
+
+interface Props {
+  slides: HeroSlideEntry[];
+}
+
+const { slides } = Astro.props;
+const total = slides.length;
+const paddedTotal = String(total).padStart(2, '0');
+const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
+---
+
+<section
+  class="hero"
+  aria-roledescription="carousel"
+  aria-label="Featured moments"
+  data-hero-section
+  data-slide-count={total}
+>
+  <div class="container hero-shell">
+    <div class="hero-stage" data-hero-stage>
+      {slides.map((slide, index) => {
+        const isFirst = index === 0;
+        const pos = `${slide.data.focalPoint.x}% ${slide.data.focalPoint.y}%`;
+        const isDiptych = slide.data.layout === 'diptych' && Boolean(slide.data.companionImage);
+        const isPortrait = slide.data.layout === 'portrait';
+
+        return (
+          <article
+            class:list={[
+              'hero-slide',
+              isFirst && 'is-active',
+              isDiptych && 'layout-diptych',
+              isPortrait && 'layout-portrait',
+            ]}
+            data-hero-slide
+            data-slide-index={index}
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${total}`}
+            hidden={!isFirst}
+          >
+            <div class="hero-media" data-hero-media>
+              {isDiptych && slide.data.companionImage ? (
+                <div class="diptych-grid">
+                  <div class="diptych-frame">
+                    <Picture
+                      src={slide.data.image}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="jpeg"
+                      widths={[400, 640, 960]}
+                      sizes="(max-width: 959px) 48vw, 32vw"
+                      alt={slide.data.alt}
+                      loading={isFirst ? 'eager' : 'lazy'}
+                      decoding={isFirst ? 'sync' : 'async'}
+                      fetchpriority={isFirst ? 'high' : 'low'}
+                      quality={78}
+                    />
+                  </div>
+                  <div class="diptych-frame">
+                    <Picture
+                      src={slide.data.companionImage}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="jpeg"
+                      widths={[400, 640, 960]}
+                      sizes="(max-width: 959px) 48vw, 32vw"
+                      alt={slide.data.companionAlt ?? slide.data.alt}
+                      loading={isFirst ? 'eager' : 'lazy'}
+                      decoding={isFirst ? 'sync' : 'async'}
+                      fetchpriority={isFirst ? 'high' : 'low'}
+                      quality={78}
+                    />
+                  </div>
+                </div>
+              ) : isPortrait ? (
+                <div class="portrait-mat">
+                  <Picture
+                    src={slide.data.image}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="jpeg"
+                    widths={[400, 640, 960]}
+                    sizes="(max-width: 959px) 62vw, 36vw"
+                    alt={slide.data.alt}
+                    loading={isFirst ? 'eager' : 'lazy'}
+                    decoding={isFirst ? 'sync' : 'async'}
+                    fetchpriority={isFirst ? 'high' : 'low'}
+                    quality={78}
+                  />
+                </div>
+              ) : (
+                <div class="full-frame">
+                  <Picture
+                    src={slide.data.image}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="jpeg"
+                    widths={[400, 640, 960, 1280, 1600]}
+                    sizes="(max-width: 959px) 100vw, 66vw"
+                    alt={slide.data.alt}
+                    loading={isFirst ? 'eager' : 'lazy'}
+                    decoding={isFirst ? 'sync' : 'async'}
+                    fetchpriority={isFirst ? 'high' : 'low'}
+                    style={`object-position: ${pos};`}
+                    quality={isFirst ? 76 : 78}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div class="hero-copy">
+              <p class="hero-service-line">{SITE.tagline}</p>
+
+              {isFirst ? (
+                <h1 class="hero-headline">{slide.data.headline}</h1>
+              ) : (
+                <h2 class="hero-headline">{slide.data.headline}</h2>
+              )}
+
+              <p class="hero-subtext">{slide.data.subtext}</p>
+
+              <div class="hero-actions">
+                <a
+                  class="btn-primary"
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Check my date
+                </a>
+                <a class="link-quiet" href="/#stories">
+                  Selected stories
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="hero-controls" aria-label="Slideshow controls">
+      <button
+        type="button"
+        class="ctrl-btn"
+        data-hero-prev
+        aria-label="Previous slide"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+
+      <div class="progress-track" aria-hidden="true">
+        <div
+          class="progress-fill"
+          data-hero-progress
+          style={`transform: scaleX(${total > 0 ? 1 / total : 1});`}
+        ></div>
+      </div>
+
+      <p class="ctrl-counter" aria-live="polite" aria-atomic="true">
+        <span data-hero-current>01</span>
+        <span class="ctrl-sep"> / </span>
+        <span>{paddedTotal}</span>
+      </p>
+
+      <button
+        type="button"
+        class="ctrl-btn ctrl-pause"
+        data-hero-toggle
+        aria-label="Pause slideshow"
+        aria-pressed="false"
+      >
+        <span data-hero-toggle-icon aria-hidden="true">❚❚</span>
+      </button>
+
+      <button
+        type="button"
+        class="ctrl-btn"
+        data-hero-next
+        aria-label="Next slide"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero-section]');
+  if (hero) {
+    const slides = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const prevBtn = hero.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const nextBtn = hero.querySelector<HTMLButtonElement>('[data-hero-next]');
+    const toggleBtn = hero.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+    const toggleIcon = hero.querySelector<HTMLElement>('[data-hero-toggle-icon]');
+    const currentEl = hero.querySelector<HTMLElement>('[data-hero-current]');
+    const progressEl = hero.querySelector<HTMLElement>('[data-hero-progress]');
+    const stageEl = hero.querySelector<HTMLElement>('[data-hero-stage]');
+
+    const count = slides.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const INTERVAL_MS = 6500;
+
+    let activeIndex = 0;
+    let userPaused = reduceMotion;
+    let hoverPaused = false;
+    let focusPaused = false;
+    let timer: number | undefined;
+
+    const updatePauseUi = () => {
+      if (!toggleBtn || !toggleIcon) return;
+      toggleBtn.setAttribute('aria-pressed', String(userPaused));
+      toggleBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      toggleIcon.textContent = userPaused ? '▶' : '❚❚';
+    };
+
+    const stopTimer = () => {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (count <= 1 || userPaused || hoverPaused || focusPaused || document.hidden) return;
+      timer = window.setInterval(() => {
+        showSlide(activeIndex + 1, false);
+      }, INTERVAL_MS);
+    };
+
+    const preloadImageAt = (index: number) => {
+      const slide = slides[(index + count) % count];
+      if (!slide) return;
+      const imgs = slide.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
+      for (const img of imgs) {
+        img.loading = 'eager';
+      }
+    };
+
+    const showSlide = (nextIndex: number, isManual: boolean) => {
+      if (count === 0) return;
+      const normalized = ((nextIndex % count) + count) % count;
+      if (normalized === activeIndex && !slides[normalized]?.hidden) return;
+
+      const outgoing = slides[activeIndex];
+      const incoming = slides[normalized];
+      if (!incoming) return;
+
+      if (outgoing) {
+        outgoing.classList.remove('is-active');
+        outgoing.hidden = true;
+      }
+
+      incoming.hidden = false;
+      preloadImageAt(normalized);
+      // Force layout frame so CSS opacity transition triggers cleanly on user change
+      void incoming.offsetWidth;
+      incoming.classList.add('is-active');
+
+      activeIndex = normalized;
+
+      if (currentEl) {
+        currentEl.textContent = String(activeIndex + 1).padStart(2, '0');
+      }
+      if (progressEl) {
+        progressEl.style.transform = `scaleX(${(activeIndex + 1) / count})`;
+      }
+
+      if (isManual) {
+        startTimer();
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => showSlide(activeIndex - 1, true));
+    nextBtn?.addEventListener('click', () => showSlide(activeIndex + 1, true));
+
+    toggleBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updatePauseUi();
+      startTimer();
+    });
+
+    // Pause on hover (desktop pointer)
+    hero.addEventListener('mouseenter', () => {
+      hoverPaused = true;
+      stopTimer();
+    });
+    hero.addEventListener('mouseleave', () => {
+      hoverPaused = false;
+      startTimer();
+    });
+
+    // Pause on keyboard focus within slideshow
+    hero.addEventListener('focusin', () => {
+      focusPaused = true;
+      stopTimer();
+    });
+    hero.addEventListener('focusout', (event) => {
+      const related = event.relatedTarget as Node | null;
+      if (!related || !hero.contains(related)) {
+        focusPaused = false;
+        startTimer();
+      }
+    });
+
+    // Touch swipe + tap-to-pause on media frame
+    if (stageEl) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let swiped = false;
+
+      stageEl.addEventListener(
+        'touchstart',
+        (event) => {
+          const touch = event.changedTouches[0];
+          if (!touch) return;
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+          swiped = false;
+        },
+        { passive: true },
+      );
+
+      stageEl.addEventListener(
+        'touchend',
+        (event) => {
+          const touch = event.changedTouches[0];
+          if (!touch) return;
+          const dx = touch.clientX - touchStartX;
+          const dy = touch.clientY - touchStartY;
+          if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            swiped = true;
+            showSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1, true);
+          }
+        },
+        { passive: true },
+      );
+
+      const mediaContainers = hero.querySelectorAll<HTMLElement>('[data-hero-media]');
+      for (const media of mediaContainers) {
+        media.addEventListener('click', () => {
+          if (swiped) return;
+          userPaused = !userPaused;
+          updatePauseUi();
+          startTimer();
+        });
+      }
+    }
+
+    // Keyboard navigation when focused inside the hero or not typing elsewhere
+    hero.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showSlide(activeIndex - 1, true);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showSlide(activeIndex + 1, true);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    updatePauseUi();
+    if (count > 1 && !userPaused) {
+      startTimer();
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .hero-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-stage {
+    position: relative;
+  }
+
+  .hero-slide {
+    display: grid;
+    gap: var(--space-4);
+    opacity: 0;
+    transition: opacity var(--duration-med) var(--ease-editorial);
+  }
+
+  .hero-slide[hidden] {
+    display: none;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+      transition: none;
+    }
+  }
+
+  /* Media frame: preserves natural aspect ratios with zero awkward crops */
+  .hero-media {
+    width: 100%;
+    cursor: pointer;
+    background-color: var(--color-surface);
+  }
+
+  .full-frame {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+
+  .full-frame :global(picture),
+  .full-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Side-by-side diptych keeps both vertical portraits 100% uncropped */
+  .diptych-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    aspect-ratio: 3 / 2;
+    padding: 0.5rem;
+    background-color: var(--color-surface);
+    align-items: center;
+  }
+
+  .diptych-frame {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .diptych-frame :global(picture) {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .diptych-frame :global(img) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Portrait slide framed gracefully in full */
+  .portrait-mat {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    padding: 0.625rem;
+    background-color: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .portrait-mat :global(picture) {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portrait-mat :global(img) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Copy column (always on clean white, never over busy photos) */
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .hero-service-line {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+    line-height: 1.4;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+
+  .hero-subtext {
+    font-size: var(--text-base);
+    line-height: 1.56;
+    color: var(--color-slate);
+    max-width: 46ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  /* Minimal editorial controls */
+  .hero-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+
+  .ctrl-btn:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-rule);
+  }
+
+  .ctrl-pause {
+    font-size: 0.72rem;
+    letter-spacing: -0.05em;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-ink);
+    transform-origin: left center;
+    transition: transform 360ms var(--ease-editorial);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill {
+      transition: none;
+    }
+  }
+
+  .ctrl-counter {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .ctrl-sep {
+    color: var(--color-slate);
+  }
+
+  /* Desktop editorial split: full 3:2 stage left, calm typography right */
+  @media (min-width: 960px) {
+    .hero {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-5);
+    }
+
+    .hero-slide {
+      grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+
+    .full-frame,
+    .diptych-grid,
+    .portrait-mat {
+      max-height: min(64vh, 600px);
+    }
+
+    .hero-copy {
+      gap: var(--space-4);
+    }
+
+    .hero-headline {
+      max-width: 14ch;
+    }
+
+    .hero-controls {
+      padding-top: var(--space-3);
+    }
+  }
+
+  /* Tighter mobile framing so slide + headline + CTA + controls fit inside 390x844 */
+  @media (max-width: 480px) {
+    .hero {
+      padding-top: var(--space-3);
+      padding-bottom: var(--space-4);
+    }
+
+    .hero-shell {
+      gap: var(--space-3);
+    }
+
+    .hero-slide {
+      gap: var(--space-3);
+    }
+
+    .hero-copy {
+      gap: var(--space-2);
+    }
+
+    .hero-service-line {
+      font-size: 0.875rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.65rem, 6.8vw, 2rem);
+    }
+
+    .hero-subtext {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      padding-top: var(--space-1);
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .hero-controls {
+      gap: var(--space-1);
+      padding-top: 0;
+    }
+  }
+</style>

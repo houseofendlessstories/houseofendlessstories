@@ -1,0 +1,96 @@
+---
+import { buildWhatsAppUrl } from '../lib/contact';
+
+const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
+---
+
+<aside class="mobile-date-bar" aria-label="Quick booking" data-mobile-bar hidden>
+  <a class="mobile-bar-text" href="/#book">Check your date</a>
+  <a class="btn-primary mobile-bar-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+    Check my date
+  </a>
+</aside>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
+  const hero = document.querySelector<HTMLElement>('[data-hero-section]');
+  const booking = document.getElementById('book');
+
+  if (bar && hero && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let inBooking = false;
+
+    const update = () => {
+      const shouldShow = window.innerWidth < 768 && pastHero && !inBooking;
+      bar.hidden = !shouldShow;
+      bar.classList.toggle('is-visible', shouldShow);
+    };
+
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        update();
+      },
+      { threshold: 0.05 },
+    );
+    heroObserver.observe(hero);
+
+    if (booking) {
+      const bookingObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry) return;
+          inBooking = entry.isIntersecting;
+          update();
+        },
+        { threshold: 0.1 },
+      );
+      bookingObserver.observe(booking);
+    }
+
+    window.addEventListener('resize', update, { passive: true });
+  }
+</script>
+
+<style>
+  .mobile-date-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-mobile-bar);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.625rem var(--gutter) calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .mobile-date-bar[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-date-bar {
+      display: none !important;
+    }
+  }
+
+  .mobile-bar-text {
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    text-decoration: none;
+    min-height: var(--tap-min);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .mobile-bar-cta {
+    min-height: 44px;
+    padding: 0.5rem 1.125rem;
+    white-space: nowrap;
+  }
+</style>

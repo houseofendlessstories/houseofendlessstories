@@ -1,25 +1,339 @@
 ---
-import { SITE } from '../config/site';
-import { getActiveCategories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StoryCard from '../components/StoryCard.astro';
+import TestimonialList from '../components/TestimonialList.astro';
+import { CATEGORIES, SITE } from '../config/site';
+import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
+import { getActiveCategories, getFeaturedStories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
 
 const heroSlides = await getPublishedHeroSlides();
-const stories = await getPublishedStories();
-const activeCategories = getActiveCategories(stories);
+const publishedStories = await getPublishedStories();
+const featuredStories = await getFeaturedStories();
+const activeCategorySlugs = new Set(getActiveCategories(publishedStories).map((c) => c.slug));
+
+const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
+const mailHref = buildMailtoUrl('Photography availability inquiry');
+const telHref = buildTelUrl();
+
+// Alternating wide / narrow editorial placements on desktop
+const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narrow-left'> = [
+  'wide-left',
+  'narrow-right',
+  'wide-right',
+  'narrow-left',
+];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{SITE.name}</title>
-    <meta name="description" content={SITE.description} />
-  </head>
-  <body>
-    <main>
-      <h1>{SITE.name}</h1>
-      <p>{SITE.tagline}</p>
-      <p>Phase 1 scaffold verified: {heroSlides.length} hero slides, {stories.length} published stories, {activeCategories.length} active categories ({activeCategories.map((c) => c.label).join(', ')}).</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title={SITE.name} description={SITE.description} showMobileBar={true}>
+  <Hero slides={heroSlides} />
+
+  <section id="stories" class="section" aria-labelledby="stories-heading">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="stories-heading" class="section-heading">Selected stories</h2>
+        <p class="section-intro">
+          Calm, story-led frames from family gatherings across Central Texas — kept at each photograph's natural proportion.
+        </p>
+      </div>
+
+      <div class="stories-editorial">
+        {featuredStories.map((story, index) => {
+          const placement = storyPlacements[index % storyPlacements.length] ?? 'wide-left';
+          const variant = placement.startsWith('wide') ? 'wide' : 'narrow';
+          return (
+            <div class:list={['story-slot', `slot-${placement}`]} id={`story-${story.data.slug}`}>
+              <StoryCard story={story} href={`#story-${story.data.slug}`} variant={variant} />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <section id="what-we-photograph" class="section" aria-labelledby="services-heading">
+    <div class="container split-section">
+      <div class="split-lead" data-reveal>
+        <h2 id="services-heading" class="section-heading">What we photograph</h2>
+        <p class="section-intro">
+          Birthdays and graduation photos, house warmings, baby showers, gender reveals, and fashion portraits across Austin and San Antonio.
+        </p>
+      </div>
+
+      <ul class="services-list">
+        {CATEGORIES.map((category) => {
+          const hasPublished = activeCategorySlugs.has(category.slug);
+          return (
+            <li class="service-row" data-reveal>
+              <div class="service-text">
+                <h3 class="service-name">{category.label}</h3>
+                <p class="service-desc">{category.bookingDescription}</p>
+              </div>
+              <a
+                class="link-quiet service-action"
+                href={buildWhatsAppUrl(`Hi House of Endless Stories, I would like to ask about ${category.label.toLowerCase()} photography.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {hasPublished ? 'Enquire' : 'Ask availability'}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
+    <div class="container split-section">
+      <div class="split-lead" data-reveal>
+        <h2 id="testimonials-heading" class="section-heading">Kind words</h2>
+        <p class="section-intro">
+          Temporary placeholder reviews are shown below until final client notes are confirmed.
+        </p>
+      </div>
+
+      <TestimonialList items={SITE.testimonials} />
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <section id="about" class="section" aria-labelledby="about-heading">
+    <div class="container split-section">
+      <div class="split-lead" data-reveal>
+        <h2 id="about-heading" class="section-heading">Quiet storytelling for the days you want to keep.</h2>
+      </div>
+
+      <div class="about-body" data-reveal>
+        <p>{SITE.aboutDraft}</p>
+        <p class="about-areas">Serving {SITE.serviceAreas.join(', ')}.</p>
+        <div class="about-actions">
+          <a class="link-quiet" href="/#book">Check availability for your date</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <section id="book" class="section booking-band" aria-labelledby="book-heading">
+    <div class="container booking-inner" data-reveal>
+      <div class="booking-copy">
+        <h2 id="book-heading" class="section-heading">Check your date</h2>
+        <p class="section-intro">
+          Tell us the occasion, preferred date, and city in Austin, San Antonio, or Central Texas. Sending a message opens WhatsApp or your email app — nothing is sent until you press send.
+        </p>
+      </div>
+
+      <div class="booking-actions">
+        <a
+          class="btn-primary"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message on WhatsApp
+        </a>
+        <a class="btn-secondary" href={mailHref}>
+          Email us
+        </a>
+      </div>
+
+      <p class="booking-direct">
+        Prefer to call? <a href={telHref}>{SITE.contact.phoneDisplay}</a> ·{' '}
+        <a href={mailHref}>{SITE.contact.email}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: var(--space-9);
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+    max-width: 56ch;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .section-intro {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    line-height: 1.6;
+  }
+
+  /* Alternating wide / narrow editorial story layout */
+  .stories-editorial {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 860px) {
+    .stories-editorial {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-6);
+      row-gap: clamp(4.5rem, 8vw, 7rem);
+    }
+
+    .slot-wide-left {
+      grid-column: 1 / span 8;
+    }
+
+    .slot-narrow-right {
+      grid-column: 7 / span 6;
+    }
+
+    .slot-wide-right {
+      grid-column: 5 / span 8;
+    }
+
+    .slot-narrow-left {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  /* Shared editorial 2-column split */
+  .split-section {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .split-section {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  .split-lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* What we photograph hairline index */
+  .services-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .service-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 600px) {
+    .service-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+  }
+
+  .service-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    max-width: 48ch;
+  }
+
+  .service-action {
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  @media (min-width: 600px) {
+    .service-action {
+      align-self: center;
+    }
+  }
+
+  /* About */
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    font-size: var(--text-lg);
+    line-height: 1.62;
+  }
+
+  .about-areas {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+  }
+
+  .about-actions {
+    padding-top: var(--space-1);
+  }
+
+  /* Booking CTA */
+  .booking-band {
+    padding-bottom: var(--space-7);
+  }
+
+  .booking-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    max-width: 64ch;
+  }
+
+  .booking-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .booking-direct {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+  }
+
+  .booking-direct a {
+    color: var(--color-ink);
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+</style>

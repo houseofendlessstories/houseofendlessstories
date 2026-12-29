@@ -1,0 +1,98 @@
+---
+import { SITE } from '../config/site';
+import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
+
+const year = new Date().getFullYear();
+const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
+const telHref = buildTelUrl();
+const mailHref = buildMailtoUrl('Photography availability inquiry');
+const hasConfirmedInstagram =
+  SITE.contact.instagramUrl.startsWith('https://') && !/TODO/i.test(SITE.contact.instagramUrl);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">{SITE.name}</p>
+      <p class="footer-meta">{SITE.tagline}</p>
+      <p class="footer-meta">{SITE.serviceAreas.join(' · ')}</p>
+    </div>
+
+    <div class="footer-links" aria-label="Direct contact">
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href={mailHref}>{SITE.contact.email}</a>
+      <a href={telHref}>{SITE.contact.phoneDisplay}</a>
+      {hasConfirmedInstagram && (
+        <a href={SITE.contact.instagramUrl} target="_blank" rel="noopener noreferrer">
+          Instagram ({SITE.contact.instagramHandle})
+        </a>
+      )}
+    </div>
+
+    <p class="footer-copy">© {year} {SITE.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-rule);
+    padding-block: var(--space-7) var(--space-7);
+    margin-top: var(--space-9);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: start;
+    }
+
+    .footer-copy {
+      grid-column: 1 / -1;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-rule);
+    }
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-meta {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+    line-height: 1.5;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer-copy {
+    font-size: var(--text-xs);
+    color: var(--color-slate);
+  }
+</style>
