@@ -35,9 +35,8 @@ export const SITE = {
     /** 10 US digits only — used for tel:+1XXXXXXXXXX and https://wa.me/1XXXXXXXXXX */
     phoneDigits: '9452144051',
     email: 'houseofendlessstories@gmail.com',
-    /** Flagged placeholder until confirmed — blocks production `npm run build` */
-    instagramHandle: 'TODO_INSTAGRAM_HANDLE',
-    instagramUrl: 'TODO_INSTAGRAM_URL',
+    instagramHandle: 'house.of.endless.stories',
+    instagramUrl: 'https://www.instagram.com/house.of.endless.stories',
   },
   aboutHeading: 'Quiet stories. Beautifully remembered.',
   aboutSubline:

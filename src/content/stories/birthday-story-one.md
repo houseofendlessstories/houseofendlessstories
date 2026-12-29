@@ -1,5 +1,5 @@
 ---
-title: Lavender butterfly first birthday
+title: Shridhi's Birthday
 slug: birthday-story-one
 category: birthday
 city: Central TX

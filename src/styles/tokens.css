@@ -1,9 +1,10 @@
 :root {
-  /* Core palette (warm archival paper ground for gallery framing) */
+  /* Core palette (warm archival paper & stone editorial bands) */
   --color-bg: #ffffff;
   --color-paper: #faf7f2;
+  --color-stone: #f0ebe3;
   --color-surface: #f2ece3;
-  --color-paper-rule: #e6dfd4;
+  --color-paper-rule: #e0d8cc;
   --color-ink: #16181b;
   --color-slate: #565d66;
   --color-rule: #e3e5e8;

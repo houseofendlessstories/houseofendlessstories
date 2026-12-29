@@ -3,19 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import StoryCard from '../components/StoryCard.astro';
 import TestimonialList from '../components/TestimonialList.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
 import { CATEGORIES, SITE } from '../config/site';
 import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
 import { getFeaturedStories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
 
 const heroSlides = await getPublishedHeroSlides();
 const publishedStories = await getPublishedStories();
-const featuredStories = await getFeaturedStories();
+const featuredStories = (await getFeaturedStories()).slice(0, 6);
 
 const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
 const mailHref = buildMailtoUrl('Photography availability inquiry');
 const telHref = buildTelUrl();
 
-// Alternating wide / narrow editorial placements on desktop
+// Alternating wide / narrow editorial placements on desktop (supports up to 6 stories)
 const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narrow-left'> = [
   'wide-left',
   'narrow-right',
@@ -33,21 +34,19 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 >
   <Hero slides={heroSlides} />
 
-  <section class="editorial-band" aria-label="Studio introduction">
+  <section class="editorial-band band-stone" aria-label="Studio introduction">
     <div class="container editorial-band-inner">
-      <h2 class="editorial-statement">Life, as it unfolds.</h2>
+      <h2 class="editorial-statement">Some moments stay with us.</h2>
       <p class="editorial-note">
-        Every celebration has its own rhythm. These are a few of the stories we've had the joy of preserving.
+        A gathering of memories, emotions, and little details worth remembering.
       </p>
     </div>
   </section>
 
-  <hr class="section-rule" />
-
-  <section id="stories" class="section stories-paper" aria-labelledby="stories-heading">
+  <section id="stories" class="section band-paper" aria-labelledby="stories-heading">
     <div class="container">
       <div class="section-head">
-        <h2 id="stories-heading" class="section-heading">Selected stories.</h2>
+        <h2 id="stories-heading" class="section-heading">The beauty in between</h2>
       </div>
 
       <div class="stories-editorial">
@@ -68,21 +67,17 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     </div>
   </section>
 
-  <hr class="section-rule" />
-
-  <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
+  <section id="testimonials" class="section band-stone" aria-labelledby="testimonials-heading">
     <div class="container split-section">
       <div class="split-lead">
-        <h2 id="testimonials-heading" class="section-heading">A few kind words.</h2>
+        <h2 id="testimonials-heading" class="section-heading">A few kind words</h2>
       </div>
 
       <TestimonialList items={SITE.testimonials} />
     </div>
   </section>
 
-  <hr class="section-rule" />
-
-  <section id="what-we-photograph" class="section" aria-labelledby="services-heading">
+  <section id="what-we-photograph" class="section band-white" aria-labelledby="services-heading">
     <div class="container split-section">
       <div class="split-lead">
         <h2 id="services-heading" class="section-heading">The occasions we hold onto</h2>
@@ -108,9 +103,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     </div>
   </section>
 
-  <hr class="section-rule" />
-
-  <section id="about" class="section" aria-labelledby="about-heading">
+  <section id="about" class="section band-paper" aria-labelledby="about-heading">
     <div class="container split-section">
       <div class="split-lead">
         <h2 id="about-heading" class="section-heading">{SITE.aboutHeading}</h2>
@@ -127,9 +120,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     </div>
   </section>
 
-  <hr class="section-rule" />
-
-  <section id="book" class="section booking-band" aria-labelledby="book-heading">
+  <section id="book" class="section band-stone booking-band" aria-labelledby="book-heading">
     <div class="container booking-inner">
       <div class="booking-copy">
         <h2 id="book-heading" class="section-heading">Have a date in mind?</h2>
@@ -156,8 +147,19 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
       </div>
 
       <p class="booking-direct">
-        Prefer to call? <a href={telHref}>{SITE.contact.phoneDisplay}</a> ·{' '}
+        <span>Prefer to call? <a href={telHref}>{SITE.contact.phoneDisplay}</a></span>
+        <span aria-hidden="true"> · </span>
         <a href={mailHref}>{SITE.contact.email}</a>
+        <span aria-hidden="true"> · </span>
+        <a
+          class="booking-ig-link"
+          href={SITE.contact.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <InstagramIcon />
+          <span>@{SITE.contact.instagramHandle}</span>
+        </a>
       </p>
     </div>
   </section>
@@ -166,15 +168,23 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 <style>
   .section {
     padding-block: var(--space-9);
+    border-top: 1px solid var(--color-paper-rule);
   }
 
-  .stories-paper {
+  .band-white {
+    background-color: var(--color-bg);
+  }
+
+  .band-paper {
     background-color: var(--color-paper);
-    border-bottom: 1px solid var(--color-paper-rule);
+  }
+
+  .band-stone {
+    background-color: var(--color-stone);
   }
 
   .editorial-band {
-    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+    padding-block: clamp(3rem, 6vw, 4.75rem);
   }
 
   .editorial-band-inner {
@@ -186,8 +196,9 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   .editorial-statement {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
-    line-height: 1.18;
+    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+    font-weight: 400;
+    line-height: 1.14;
     letter-spacing: -0.02em;
     color: var(--color-ink);
   }
@@ -209,6 +220,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   .section-heading {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
+    font-weight: 400;
     line-height: 1.12;
     letter-spacing: -0.02em;
   }
@@ -216,7 +228,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   .section-intro {
     font-size: var(--text-base);
     color: var(--color-slate);
-    line-height: 1.6;
+    line-height: 1.62;
   }
 
   /* Alternating wide / narrow editorial story layout */
@@ -300,6 +312,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   .service-name {
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-weight: 400;
     line-height: 1.2;
   }
 
@@ -345,7 +358,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
   /* Booking CTA */
   .booking-band {
-    padding-bottom: var(--space-7);
+    padding-bottom: var(--space-8);
   }
 
   .booking-inner {
@@ -353,7 +366,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-5);
-    max-width: 64ch;
+    max-width: 68ch;
   }
 
   .booking-copy {
@@ -369,13 +382,22 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   }
 
   .booking-direct {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
     font-size: var(--text-sm);
     color: var(--color-slate);
   }
 
   .booking-direct a {
     color: var(--color-ink);
-    display: inline-block;
-    padding-block: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .booking-ig-link {
+    gap: 0.35rem;
   }
 </style>

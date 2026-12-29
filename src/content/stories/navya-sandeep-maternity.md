@@ -41,7 +41,7 @@ photos:
     alt: Horizontal garden view of Navya and Sandeep standing behind pink blossoms below a sunlit limestone ridge
   - src: ../../assets/stories/navya-sandeep/a7r08099-01.jpg
     alt: Vertical solo maternity portrait of Navya standing on a garden path beneath a shaded pavilion
-featured: false
+featured: true
 order: 5
 published: true
 ---

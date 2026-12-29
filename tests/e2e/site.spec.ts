@@ -77,10 +77,13 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(320);
   }
 
-  // Verify "Selected stories" subcopy was removed cleanly
-  await expect(page.locator('#stories')).not.toContainText('Calm, story-led frames from family gatherings');
+  // Verify updated section copy & order: The beauty in between -> A few kind words -> The occasions we hold onto -> About -> Have a date in mind?
+  await expect(page.locator('#stories-heading')).toHaveText('The beauty in between');
+  await expect(page.locator('#testimonials-heading')).toHaveText('A few kind words');
+  await expect(page.locator('#stories [data-story-card], #stories .story-card')).toHaveCount(6);
+  await expect(page.locator('#stories')).toContainText('View all stories (6)');
+  await expect(page.locator('footer a[href*="instagram.com/house.of.endless.stories"]')).toBeVisible();
 
-  // Verify section order: Selected stories -> Kind words -> What we photograph -> About -> Check your date
   const order = await page.evaluate(() => {
     const ids = ['stories', 'testimonials', 'what-we-photograph', 'about', 'book'];
     return ids.map((id) => {

@@ -109,7 +109,7 @@ photos:
     alt: Vertical night portrait of Porshia showing her engagement ring in front of the lit holiday tree
   - src: ../../assets/stories/porshia-tanay-proposal/pbn00656.jpg
     alt: Vertical portrait of Porshia smiling toward the camera with her ring hand raised beside the lights
-featured: false
+featured: true
 order: 6
 published: true
 ---

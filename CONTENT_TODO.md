@@ -6,8 +6,8 @@ Every item below is a temporary placeholder, draft, or missing confirmation. Not
 The placeholder gate in `scripts/check-placeholders.ts` intentionally blocks `npm run build` until these values in `src/config/site.ts` are replaced with confirmed production values:
 
 - [ ] **`SITE_URL`** — currently staging placeholder `https://TODO-DOMAIN.houseofendlessstories.workers.dev`. Replace with the live `.workers.dev` URL or final custom `.com` domain.
-- [ ] **`SITE.contact.instagramHandle`** — currently `TODO_INSTAGRAM_HANDLE`. Confirm the official Instagram handle.
-- [ ] **`SITE.contact.instagramUrl`** — currently `TODO_INSTAGRAM_URL`. Confirm the full `https://instagram.com/...` URL.
+- [x] **`SITE.contact.instagramHandle`** — set to `house.of.endless.stories`.
+- [x] **`SITE.contact.instagramUrl`** — set to `https://www.instagram.com/house.of.endless.stories`.
 
 ## Temporary assets & missing reference frames
 - [ ] **Temporary source folder:** All images currently under `src/assets/hero/` and `src/assets/stories/` were processed from the temporary desktop source folder (`Vercel.app Images`). Confirm final gallery selections before launch.
@@ -45,8 +45,8 @@ The hero slideshow shows **one photo per published event** (4 unique slides, aut
 - [ ] **Slide 4 (`04-gender-reveal.md`)** — `harini-pradeep-gender-reveal` (`h-p-240.jpg`): *"Joy that can't stay inside the lines."*
 - Alternate frames still available in `src/assets/` if you ever want to swap: `birthday-b-05.jpg` / `birthday-b-06.jpg`, `housewarming-19.jpg`, `slide-05.jpg`, `h-p-28.jpg`, `h-p-230.jpg`.
 
-## Booking page Instagram DM slot
-- [ ] Confirm `SITE.contact.instagramHandle` in `src/config/site.ts` so the subtle **"or DM us on Instagram"** link on `/book/` activates at `https://ig.me/m/<handle>`.
+## Booking page Instagram DM link
+- [x] Activated at `https://ig.me/m/house.of.endless.stories` with inline SVG icon on `/book/`, homepage `#book`, Menu, and footer (`https://www.instagram.com/house.of.endless.stories`).
 
 ## Testimonials & About copy
 Updated with approved editorial copy in `src/config/site.ts` (zero `"placeholder"`/`"temporary"`/`"draft"` labels on the live site):

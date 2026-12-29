@@ -1,4 +1,5 @@
 ---
+import InstagramIcon from './InstagramIcon.astro';
 import { SITE } from '../config/site';
 import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
 
@@ -48,6 +49,15 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href={mailHref}>{SITE.contact.email}</a>
         <a href={telHref}>{SITE.contact.phoneDisplay}</a>
+        <a
+          class="menu-ig-link"
+          href={SITE.contact.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <InstagramIcon />
+          <span>@{SITE.contact.instagramHandle}</span>
+        </a>
       </div>
     </div>
   </div>
@@ -284,5 +294,9 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
   .menu-contact-links a:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+
+  .menu-ig-link {
+    gap: 0.45rem;
   }
 </style>

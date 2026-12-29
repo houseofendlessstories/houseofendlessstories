@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingForm from '../components/BookingForm.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
 import { CATEGORIES, SITE } from '../config/site';
 import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
 
@@ -36,6 +37,17 @@ const telHref = buildTelUrl();
             <li>
               <a href={telHref}>Phone · {SITE.contact.phoneDisplay}</a>
             </li>
+            <li>
+              <a
+                class="direct-ig-link"
+                href={SITE.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon />
+                <span>Instagram · @{SITE.contact.instagramHandle}</span>
+              </a>
+            </li>
           </ul>
         </div>
       </header>
@@ -45,8 +57,6 @@ const telHref = buildTelUrl();
       </div>
     </div>
   </section>
-
-  <hr class="section-rule" />
 
   <section class="book-services" aria-labelledby="book-services-heading">
     <div class="container services-wrap">
@@ -70,6 +80,7 @@ const telHref = buildTelUrl();
 <style>
   .book-page {
     padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--space-9);
+    background-color: var(--color-paper);
   }
 
   .book-grid {
@@ -147,8 +158,14 @@ const telHref = buildTelUrl();
     text-underline-offset: 0.25em;
   }
 
+  .direct-ig-link {
+    gap: 0.45rem;
+  }
+
   .book-services {
-    padding-block: var(--space-8);
+    padding-block: var(--space-9);
+    background-color: var(--color-stone);
+    border-top: 1px solid var(--color-paper-rule);
   }
 
   .services-wrap {
@@ -160,7 +177,9 @@ const telHref = buildTelUrl();
   .services-heading {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
-    line-height: 1.15;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
   .services-intro {

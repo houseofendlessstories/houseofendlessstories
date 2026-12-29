@@ -1,4 +1,5 @@
 ---
+import InstagramIcon from './InstagramIcon.astro';
 import { SITE } from '../config/site';
 import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
 
@@ -23,8 +24,14 @@ const hasConfirmedInstagram =
       <a href={mailHref}>{SITE.contact.email}</a>
       <a href={telHref}>{SITE.contact.phoneDisplay}</a>
       {hasConfirmedInstagram && (
-        <a href={SITE.contact.instagramUrl} target="_blank" rel="noopener noreferrer">
-          Instagram ({SITE.contact.instagramHandle})
+        <a
+          class="footer-ig-link"
+          href={SITE.contact.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <InstagramIcon />
+          <span>@{SITE.contact.instagramHandle}</span>
         </a>
       )}
     </div>
@@ -35,9 +42,9 @@ const hasConfirmedInstagram =
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-rule);
+    border-top: 1px solid var(--color-paper-rule);
     padding-block: var(--space-7) var(--space-7);
-    margin-top: var(--space-9);
+    background-color: var(--color-bg);
   }
 
   .footer-inner {
@@ -89,6 +96,10 @@ const hasConfirmedInstagram =
   .footer-links a:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
+  }
+
+  .footer-ig-link {
+    gap: 0.45rem;
   }
 
   .footer-copy {
