@@ -43,10 +43,14 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
           const variant = placement.startsWith('wide') ? 'wide' : 'narrow';
           return (
             <div class:list={['story-slot', `slot-${placement}`]} id={`story-${story.data.slug}`}>
-              <StoryCard story={story} href={`#story-${story.data.slug}`} variant={variant} />
+              <StoryCard story={story} href={`/stories/${story.data.slug}/`} variant={variant} />
             </div>
           );
         })}
+      </div>
+
+      <div class="stories-all-link" data-reveal>
+        <a class="link-quiet" href="/stories/">View all stories ({publishedStories.length})</a>
       </div>
     </div>
   </section>
@@ -207,6 +211,12 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     .slot-narrow-left {
       grid-column: 1 / span 6;
     }
+  }
+
+  .stories-all-link {
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-rule);
   }
 
   /* Shared editorial 2-column split */

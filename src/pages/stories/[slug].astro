@@ -1,0 +1,295 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryGallery from '../../components/StoryGallery.astro';
+import TestimonialList from '../../components/TestimonialList.astro';
+import { CATEGORY_MAP } from '../../config/site';
+import { buildWhatsAppUrl } from '../../lib/contact';
+import { formatStoryDate, getNextStory, getPublishedStories, type StoryEntry } from '../../lib/stories';
+
+export async function getStaticPaths() {
+  const stories = await getPublishedStories();
+  return stories.map((story) => ({
+    params: { slug: story.data.slug },
+    props: {
+      story,
+      nextStory: getNextStory(stories, story.data.slug),
+    },
+  }));
+}
+
+interface Props {
+  story: StoryEntry;
+  nextStory: StoryEntry | null;
+}
+
+const { story, nextStory } = Astro.props;
+const { Content } = await render(story);
+
+const category = CATEGORY_MAP[story.data.category];
+const formattedDate = formatStoryDate(story.data.date);
+const metaParts = [category.label, story.data.city];
+if (formattedDate) {
+  metaParts.push(formattedDate);
+}
+
+const bookingHref = buildWhatsAppUrl(
+  `Hi House of Endless Stories, I would like to ask about ${category.label.toLowerCase()} photography.`,
+);
+const hasNarrative = Boolean(story.body && story.body.trim().length > 0);
+---
+
+<BaseLayout
+  title={story.data.title}
+  description={story.data.hook}
+  showMobileBar={true}
+>
+  <article class="story-page">
+    <div class="container">
+      <nav class="story-breadcrumb" aria-label="Back navigation">
+        <a class="link-quiet" href="/stories/">← All stories</a>
+      </nav>
+
+      <header class="story-header">
+        <h1 class="story-title">{story.data.title}</h1>
+        <p class="story-meta">{metaParts.join(' · ')}</p>
+        <p class="story-hook">{story.data.hook}</p>
+        {hasNarrative && (
+          <div class="story-narrative">
+            <Content />
+          </div>
+        )}
+      </header>
+
+      <StoryGallery
+        photos={story.data.photos}
+        galleryId={`gallery-${story.data.slug}`}
+      />
+
+      {story.data.testimonial && (
+        <section class="story-testimonial" aria-label="Client reflection">
+          <TestimonialList
+            items={[
+              {
+                quote: story.data.testimonial.quote,
+                author: story.data.testimonial.author,
+                context: story.data.testimonial.context ?? `${category.label}, ${story.data.city}`,
+              },
+            ]}
+          />
+        </section>
+      )}
+
+      <section class="story-cta" aria-label="Enquire about this category">
+        <div class="cta-inner">
+          <h2 class="cta-heading">Planning {category.label.toLowerCase()}?</h2>
+          <p class="cta-copy">
+            Ask about open dates in Austin, San Antonio, and Central Texas. Opens WhatsApp — nothing is sent until you press send.
+          </p>
+          <a
+            class="btn-primary"
+            href={bookingHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Check availability for {category.shortLabel.toLowerCase()}
+          </a>
+        </div>
+      </section>
+
+      {nextStory && (
+        <nav class="next-story" aria-label="Next story">
+          <a class="next-link" href={`/stories/${nextStory.data.slug}/`}>
+            <div class="next-media">
+              <Picture
+                src={nextStory.data.cover.src}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpeg"
+                widths={[400, 640, 960]}
+                sizes="(max-width: 767px) 100vw, 420px"
+                alt={nextStory.data.cover.alt}
+                loading="lazy"
+                decoding="async"
+                quality={76}
+              />
+            </div>
+            <div class="next-copy">
+              <span class="next-label">Next story</span>
+              <span class="next-title">{nextStory.data.title}</span>
+              <span class="next-meta">
+                {CATEGORY_MAP[nextStory.data.category].label} · {nextStory.data.city}
+              </span>
+            </div>
+          </a>
+        </nav>
+      )}
+
+      <div class="story-footer-nav">
+        <a class="link-quiet" href="/stories/">← All stories</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .story-page {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-8);
+  }
+
+  .story-breadcrumb {
+    margin-bottom: var(--space-6);
+  }
+
+  .story-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 62ch;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .story-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+
+  .story-meta {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+  }
+
+  .story-hook {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.42;
+    color: var(--color-ink);
+    padding-top: var(--space-1);
+  }
+
+  .story-narrative {
+    padding-top: var(--space-3);
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+
+  .story-narrative :global(p + p) {
+    margin-top: var(--space-4);
+  }
+
+  .story-testimonial {
+    margin-top: var(--space-8);
+    max-width: 68ch;
+  }
+
+  .story-cta {
+    margin-top: var(--space-9);
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: 58ch;
+  }
+
+  .cta-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  .cta-copy {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+  }
+
+  .next-story {
+    margin-top: var(--space-8);
+  }
+
+  .next-link {
+    display: grid;
+    gap: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+    align-items: center;
+  }
+
+  @media (min-width: 720px) {
+    .next-link {
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+
+  .next-media {
+    width: 100%;
+    background-color: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .next-media :global(picture),
+  .next-media :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 550ms var(--ease-editorial);
+  }
+
+  .next-link:hover .next-media :global(img) {
+    transform: scale(1.015);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .next-media :global(img) {
+      transition: none;
+    }
+    .next-link:hover .next-media :global(img) {
+      transform: none;
+    }
+  }
+
+  .next-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .next-label {
+    font-size: var(--text-xs);
+    color: var(--color-slate);
+  }
+
+  .next-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    line-height: 1.15;
+    color: var(--color-ink);
+  }
+
+  .next-link:hover .next-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .next-meta {
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+  }
+
+  .story-footer-nav {
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+  }
+</style>

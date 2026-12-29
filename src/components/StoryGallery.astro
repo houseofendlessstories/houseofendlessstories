@@ -1,0 +1,359 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { buildJustifiedRows } from '../lib/rows';
+import 'photoswipe/style.css';
+
+export interface GalleryPhoto {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string | undefined;
+}
+
+interface Props {
+  photos: readonly GalleryPhoto[];
+  galleryId: string;
+}
+
+const { photos, galleryId } = Astro.props;
+
+// Prepare lightbox-sized (1600–2000px long edge) WebP URLs at build time.
+// These files are NEVER fetched until a visitor opens the lightbox on click.
+const prepared = await Promise.all(
+  photos.map(async (photo) => {
+    const isLandscape = photo.src.width >= photo.src.height;
+    const targetWidth = isLandscape
+      ? Math.min(photo.src.width, 2000)
+      : Math.min(photo.src.width, Math.round((2000 * photo.src.width) / photo.src.height));
+    const lightboxImage = await getImage({
+      src: photo.src,
+      width: targetWidth,
+      format: 'webp',
+      quality: 84,
+    });
+    const lightboxHeight = Math.round((targetWidth * photo.src.height) / photo.src.width);
+
+    return {
+      ...photo,
+      width: photo.src.width,
+      height: photo.src.height,
+      lightboxSrc: lightboxImage.src,
+      lightboxWidth: targetWidth,
+      lightboxHeight,
+    };
+  }),
+);
+
+const rows = buildJustifiedRows(prepared, { targetAspectSum: 2.35, maxPerRow: 3 });
+---
+
+<div
+  id={galleryId}
+  class="story-gallery"
+  data-pswp-gallery
+  aria-label="Story photographs"
+>
+  {rows.map((row) => {
+    const isSinglePortrait = row.items.length === 1 && row.items[0]!.aspect < 1;
+    return (
+      <div
+        class:list={[
+          'gallery-row',
+          row.isPartial && 'is-partial',
+          isSinglePortrait && 'is-single-portrait',
+        ]}
+        data-row-count={row.items.length}
+      >
+        {row.items.map(({ item, index, aspect }) => {
+          const sharePct = Math.round((aspect / row.aspectSum) * 100);
+          const sizes =
+            row.items.length === 1
+              ? '(max-width: 699px) 100vw, (max-width: 1200px) 84vw, 1080px'
+              : `(max-width: 699px) 100vw, ${Math.min(92, Math.max(24, sharePct))}vw`;
+
+          return (
+            <figure
+              class="gallery-item"
+              style={`--item-aspect: ${aspect.toFixed(4)}; flex: ${aspect.toFixed(4)} 1 0%;`}
+            >
+              <a
+                class="gallery-link"
+                href={item.lightboxSrc}
+                data-pswp-width={item.lightboxWidth}
+                data-pswp-height={item.lightboxHeight}
+                data-pswp-caption={item.caption ?? ''}
+                data-gallery-index={index}
+                aria-label={`View photo ${index + 1}: ${item.alt}`}
+              >
+                <Picture
+                  src={item.src}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpeg"
+                  widths={[400, 640, 960]}
+                  sizes={sizes}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  quality={78}
+                  style={`aspect-ratio: ${item.width} / ${item.height};`}
+                />
+              </a>
+              {item.caption && (
+                <figcaption class="gallery-caption">{item.caption}</figcaption>
+              )}
+            </figure>
+          );
+        })}
+      </div>
+    );
+  })}
+</div>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+  const galleries = document.querySelectorAll<HTMLElement>('[data-pswp-gallery]');
+
+  for (const galleryEl of galleries) {
+    let openerEl: HTMLElement | null = null;
+    let pushedHistory = false;
+    let closingFromPopstate = false;
+
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: galleryEl,
+      children: 'a.gallery-link',
+      pswpModule: () => import('photoswipe'),
+      bgOpacity: 1,
+      preload: [1, 1],
+      pinchToClose: true,
+      closeOnVerticalDrag: true,
+      returnFocus: true,
+      trapFocus: true,
+      escKey: true,
+      arrowKeys: true,
+      showHideAnimationType: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'none'
+        : 'fade',
+      paddingFn: () => ({
+        top: 56,
+        bottom: 64,
+        left: 16,
+        right: 16,
+      }),
+      closeTitle: 'Close gallery',
+      zoomTitle: 'Zoom photo',
+      arrowPrevTitle: 'Previous photo',
+      arrowNextTitle: 'Next photo',
+    });
+
+    // Optional short editorial caption (only displayed when present on the photo)
+    lightbox.on('uiRegister', () => {
+      lightbox.pswp?.ui?.registerElement({
+        name: 'editorial-caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        html: '',
+        onInit: (el, pswp) => {
+          el.classList.add('pswp__editorial-caption');
+          const updateCaption = () => {
+            const slideEl = pswp.currSlide?.data.element as HTMLAnchorElement | undefined;
+            const caption = slideEl?.dataset.pswpCaption?.trim() ?? '';
+            el.textContent = caption;
+            el.hidden = caption.length === 0;
+          };
+          pswp.on('change', updateCaption);
+          updateCaption();
+        },
+      });
+    });
+
+    const onPopState = () => {
+      if (lightbox.pswp && pushedHistory) {
+        closingFromPopstate = true;
+        pushedHistory = false;
+        lightbox.pswp.close();
+      }
+    };
+
+    lightbox.on('beforeOpen', () => {
+      const active = document.activeElement;
+      openerEl = active instanceof HTMLElement ? active : null;
+      document.documentElement.classList.add('pswp-is-open');
+
+      if (!pushedHistory) {
+        window.history.pushState({ pswpGallery: galleryEl.id }, '');
+        pushedHistory = true;
+      }
+      window.addEventListener('popstate', onPopState);
+    });
+
+    lightbox.on('close', () => {
+      window.removeEventListener('popstate', onPopState);
+      document.documentElement.classList.remove('pswp-is-open');
+
+      if (pushedHistory && !closingFromPopstate) {
+        pushedHistory = false;
+        window.history.back();
+      }
+      closingFromPopstate = false;
+    });
+
+    lightbox.on('destroy', () => {
+      const target = openerEl;
+      openerEl = null;
+      if (target && document.body.contains(target)) {
+        window.setTimeout(() => target.focus(), 0);
+      }
+    });
+
+    // Track exact clicked opener link (useful on touch devices where activeElement stays on body)
+    galleryEl.addEventListener('click', (event) => {
+      const link = (event.target as Element | null)?.closest('a.gallery-link');
+      if (link instanceof HTMLElement) {
+        openerEl = link;
+      }
+    });
+
+    lightbox.init();
+  }
+</script>
+
+<style>
+  .story-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  /* Phones: calm single column preserving full native aspect ratio (zero crop) */
+  .gallery-row {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .gallery-item {
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .gallery-link {
+    display: block;
+    width: 100%;
+    background-color: var(--color-surface);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .gallery-link :global(picture),
+  .gallery-link :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gallery-link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  .gallery-caption {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+    line-height: 1.4;
+    padding-top: 0.125rem;
+  }
+
+  /* Tablet & desktop: justified horizontal rows — exact aspect ratios, identical row heights */
+  @media (min-width: 700px) {
+    .gallery-row {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .gallery-row.is-single-portrait {
+      justify-content: center;
+    }
+
+    .gallery-row.is-single-portrait .gallery-item {
+      flex: 0 1 56% !important;
+      max-width: 560px;
+    }
+
+    .gallery-row.is-partial:not(.is-single-portrait) .gallery-item {
+      max-width: 68%;
+    }
+  }
+
+  /* PhotoSwipe overrides: pure black background, >= 44x44px controls, safe-area insets */
+  :global(.pswp) {
+    --pswp-bg: #000000;
+    --pswp-icon-color: #ffffff;
+    --pswp-icon-color-secondary: #16181b;
+  }
+
+  :global(.pswp__top-bar) {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    height: calc(56px + env(safe-area-inset-top, 0px));
+  }
+
+  :global(.pswp__button) {
+    min-width: 44px;
+    min-height: 44px;
+    opacity: 0.92;
+  }
+
+  :global(.pswp__button--arrow) {
+    width: 52px;
+    height: 64px;
+    opacity: 0.92 !important;
+    background: rgba(0, 0, 0, 0.38);
+  }
+
+  :global(.pswp__button--arrow--prev) {
+    left: env(safe-area-inset-left, 0px);
+  }
+
+  :global(.pswp__button--arrow--next) {
+    right: env(safe-area-inset-right, 0px);
+  }
+
+  :global(.pswp__button:focus-visible) {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+  }
+
+  :global(.pswp__editorial-caption) {
+    position: absolute;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    max-width: min(88vw, 60ch);
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  :global(.pswp__editorial-caption[hidden]) {
+    display: none;
+  }
+
+  /* Ensure mobile sticky bottom bar never sits behind or distracts during lightbox */
+  :global(html.pswp-is-open .mobile-date-bar) {
+    display: none !important;
+  }
+</style>

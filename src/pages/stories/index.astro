@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { getActiveCategories, getPublishedStories } from '../../lib/stories';
+
+const stories = await getPublishedStories();
+const activeCategories = getActiveCategories(stories);
+
+const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narrow-left'> = [
+  'wide-left',
+  'narrow-right',
+  'wide-right',
+  'narrow-left',
+];
+---
+
+<BaseLayout
+  title="Stories"
+  description="Browse family events, birthdays, and house warming stories photographed across Austin, San Antonio, and Central Texas."
+  showMobileBar={true}
+>
+  <section class="stories-page">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-title">Stories</h1>
+        <p class="page-intro">
+          Full sequences preserved at each photograph’s natural proportion. Select a story to read through the gallery.
+        </p>
+      </header>
+
+      <CategoryFilter categories={activeCategories} totalCount={stories.length} />
+
+      <div class="stories-grid" data-stories-list>
+        {stories.map((story, index) => {
+          const placement = storyPlacements[index % storyPlacements.length] ?? 'wide-left';
+          const variant = placement.startsWith('wide') ? 'wide' : 'narrow';
+          return (
+            <div
+              class:list={['story-slot', `slot-${placement}`]}
+              data-story-card
+              data-category={story.data.category}
+            >
+              <StoryCard
+                story={story}
+                href={`/stories/${story.data.slug}/`}
+                variant={variant}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <p class="filter-empty" data-filter-empty hidden>
+        No published stories in this category yet. <a href="/stories/">Show all stories</a>.
+      </p>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBar = document.querySelector<HTMLElement>('[data-filter-bar]');
+  const filterLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter-link]'));
+  const storySlots = Array.from(document.querySelectorAll<HTMLElement>('[data-story-card]'));
+  const emptyMsg = document.querySelector<HTMLElement>('[data-filter-empty]');
+  const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+  const knownCategories = new Set(filterLinks.map((link) => link.dataset.filterLink ?? ''));
+
+  const applyCategory = (rawCategory: string, updateHistory: boolean) => {
+    const category = knownCategories.has(rawCategory) ? rawCategory : '';
+    let visibleCount = 0;
+
+    for (const slot of storySlots) {
+      const slotCategory = slot.dataset.category ?? '';
+      const matches = category === '' || slotCategory === category;
+      slot.hidden = !matches;
+      if (matches) visibleCount += 1;
+    }
+
+    for (const link of filterLinks) {
+      const linkCat = link.dataset.filterLink ?? '';
+      const isActive = linkCat === category;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+
+    if (emptyMsg) {
+      emptyMsg.hidden = visibleCount > 0;
+    }
+
+    if (statusEl) {
+      const label = category === '' ? 'all categories' : category.replace(/-/g, ' ');
+      statusEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'story' : 'stories'} in ${label}.`;
+    }
+
+    if (updateHistory) {
+      const nextUrl = category ? `/stories/?category=${encodeURIComponent(category)}` : '/stories/';
+      if (window.location.pathname + window.location.search !== nextUrl) {
+        window.history.pushState({ category }, '', nextUrl);
+      }
+    }
+  };
+
+  if (filterBar && filterLinks.length > 0) {
+    const readUrlCategory = () => new URLSearchParams(window.location.search).get('category') ?? '';
+
+    // Apply URL filter on initial load (all stories stay visible when JS is off)
+    applyCategory(readUrlCategory(), false);
+
+    for (const link of filterLinks) {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        applyCategory(link.dataset.filterLink ?? '', true);
+      });
+    }
+
+    window.addEventListener('popstate', () => {
+      applyCategory(readUrlCategory(), false);
+    });
+  }
+</script>
+
+<style>
+  .stories-page {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--space-8);
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    max-width: 58ch;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .page-intro {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    line-height: 1.62;
+  }
+
+  .stories-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .story-slot[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 860px) {
+    .stories-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-6);
+      row-gap: clamp(4.5rem, 8vw, 7rem);
+    }
+
+    .slot-wide-left {
+      grid-column: 1 / span 8;
+    }
+
+    .slot-narrow-right {
+      grid-column: 7 / span 6;
+    }
+
+    .slot-wide-right {
+      grid-column: 5 / span 8;
+    }
+
+    .slot-narrow-left {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  .filter-empty {
+    font-size: var(--text-base);
+    color: var(--color-slate);
+    padding-block: var(--space-7);
+  }
+
+  .filter-empty[hidden] {
+    display: none;
+  }
+</style>

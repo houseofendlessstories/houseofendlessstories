@@ -1,0 +1,75 @@
+---
+import type { CategoryInfo } from '../config/site';
+
+interface Props {
+  categories: readonly CategoryInfo[];
+  totalCount: number;
+}
+
+const { categories, totalCount } = Astro.props;
+---
+
+<nav class="filter-bar" aria-label="Filter stories by category" data-filter-bar>
+  <a
+    href="/stories/"
+    class="filter-chip is-active"
+    data-filter-link=""
+    aria-current="true"
+  >
+    All <span class="filter-count">({totalCount})</span>
+  </a>
+
+  {categories.map((category) => (
+    <a
+      href={`/stories/?category=${encodeURIComponent(category.slug)}`}
+      class="filter-chip"
+      data-filter-link={category.slug}
+    >
+      {category.shortLabel}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-rule);
+    margin-bottom: var(--space-7);
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    min-height: var(--tap-min);
+    padding-inline: 1rem;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-slate);
+    text-decoration: none;
+    border: 1px solid var(--color-rule);
+    transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+
+  .filter-chip:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .filter-chip.is-active {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .filter-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+  }
+</style>

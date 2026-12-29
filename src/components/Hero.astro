@@ -115,8 +115,11 @@ const paddedTotal = String(total).padStart(2, '0');
 
               <p class="hero-subtext">{slide.data.subtext}</p>
 
-              <a class="hero-link" href="/#stories">
-                Selected stories
+              <a
+                class="hero-link"
+                href={slide.data.storySlug ? `/stories/${slide.data.storySlug}/` : '/stories/'}
+              >
+                {slide.data.storySlug ? 'View this story' : 'Selected stories'}
               </a>
             </div>
           </article>
