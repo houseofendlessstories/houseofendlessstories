@@ -3,18 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import StoryCard from '../components/StoryCard.astro';
 import TestimonialList from '../components/TestimonialList.astro';
-import InstagramIcon from '../components/InstagramIcon.astro';
 import { CATEGORIES, SITE } from '../config/site';
-import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
 import { getFeaturedStories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
 
 const heroSlides = await getPublishedHeroSlides();
 const publishedStories = await getPublishedStories();
 const featuredStories = (await getFeaturedStories()).slice(0, 6);
-
-const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
-const mailHref = buildMailtoUrl('Photography availability inquiry');
-const telHref = buildTelUrl();
 
 // Alternating wide / narrow editorial placements on desktop (supports up to 6 stories)
 const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narrow-left'> = [
@@ -133,34 +127,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
         <a class="btn-primary" href="/book/">
           Check my date
         </a>
-        <a
-          class="btn-secondary"
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Message on WhatsApp
-        </a>
-        <a class="btn-secondary" href={mailHref}>
-          Email us
-        </a>
       </div>
-
-      <p class="booking-direct">
-        <span>Prefer to call? <a href={telHref}>{SITE.contact.phoneDisplay}</a></span>
-        <span aria-hidden="true"> · </span>
-        <a href={mailHref}>{SITE.contact.email}</a>
-        <span aria-hidden="true"> · </span>
-        <a
-          class="booking-ig-link"
-          href={SITE.contact.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <InstagramIcon />
-          <span>@{SITE.contact.instagramHandle}</span>
-        </a>
-      </p>
     </div>
   </section>
 </BaseLayout>
@@ -379,25 +346,5 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-  }
-
-  .booking-direct {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.5rem;
-    font-size: var(--text-sm);
-    color: var(--color-slate);
-  }
-
-  .booking-direct a {
-    color: var(--color-ink);
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-min);
-  }
-
-  .booking-ig-link {
-    gap: 0.35rem;
   }
 </style>

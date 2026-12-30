@@ -62,6 +62,12 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect((actionsBox?.x ?? 0) + (actionsBox?.width ?? 0)).toBeGreaterThanOrEqual(1440 - 48);
   }
 
+  // Verify full-viewport desktop hero fills initial 900px viewport (no intro band peeking!)
+  if (testInfo.project.name === 'desktop-1440') {
+    const introBox = await page.locator('.editorial-band').boundingBox();
+    expect(introBox?.y ?? 0).toBeGreaterThanOrEqual(899);
+  }
+
   // Verify hero has 6 ordered slides and quiet print header (no gold CTA or service tagline in hero)
   const hero = page.locator('[data-hero-section]');
   await expect(hero).toBeVisible();
@@ -134,7 +140,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   const beforeCounter = (await page.locator('[data-hero-current]').textContent())?.trim() ?? '01';
   const expectedNext = String((Number(beforeCounter) % 6) + 1).padStart(2, '0');
   await page.locator('[data-hero-next]').click();
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(960);
   await expect(page.locator('[data-hero-current]')).toHaveText(expectedNext);
   const railY1 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
   expect(Math.abs(railY1 - railY0)).toBeLessThanOrEqual(1);
@@ -142,7 +148,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   // Jump specifically to Slide 3 (portrait full-bleed cover check) and screenshot it
   while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '03') {
     await page.locator('[data-hero-next]').click();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(960);
   }
   const railY2 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
   expect(Math.abs(railY2 - railY0)).toBeLessThanOrEqual(1);
@@ -163,6 +169,14 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `home-full-${testInfo.project.name}.png`),
     fullPage: true,
+  });
+
+  // Dedicated footer screenshot to verify deduplicated contact block & quote
+  await page.locator('footer.site-footer').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `footer-${testInfo.project.name}.png`),
+    fullPage: false,
   });
 });
 

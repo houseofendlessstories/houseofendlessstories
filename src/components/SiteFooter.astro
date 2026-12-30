@@ -15,7 +15,7 @@ const hasConfirmedInstagram =
   <div class="container footer-inner">
     <div class="footer-brand">
       <p class="footer-name">{SITE.name}</p>
-      <p class="footer-meta">{SITE.tagline}</p>
+      <p class="footer-quote">Quietly keeping the days that shape a family.</p>
       <p class="footer-meta">{SITE.serviceAreas.join(' · ')}</p>
     </div>
 
@@ -69,6 +69,15 @@ const hasConfirmedInstagram =
     font-family: var(--font-display);
     font-size: 1.25rem;
     margin-bottom: var(--space-2);
+  }
+
+  .footer-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--color-ink);
+    line-height: 1.45;
+    margin-bottom: 0.35rem;
   }
 
   .footer-meta {
