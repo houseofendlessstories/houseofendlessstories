@@ -61,15 +61,11 @@ const telHref = buildTelUrl();
   <section class="book-services" aria-labelledby="book-services-heading">
     <div class="container services-wrap">
       <h2 id="book-services-heading" class="services-heading">The occasions we hold onto</h2>
-      <p class="services-intro">
-        From family celebrations to personal milestones, every gathering has a story worth remembering.
-      </p>
 
       <ul class="services-index">
         {CATEGORIES.map((category) => (
           <li class="service-item">
             <h3 class="service-name">{category.label}</h3>
-            <p class="service-desc">{category.bookingDescription}</p>
           </li>
         ))}
       </ul>
@@ -180,12 +176,7 @@ const telHref = buildTelUrl();
     font-weight: 400;
     line-height: 1.12;
     letter-spacing: -0.02em;
-  }
-
-  .services-intro {
-    font-size: var(--text-base);
-    color: var(--color-slate);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .services-index {
@@ -193,39 +184,28 @@ const telHref = buildTelUrl();
     padding: 0;
     margin: 0;
     display: grid;
-    gap: var(--space-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
     border-top: 1px solid var(--color-rule);
-    padding-top: var(--space-5);
-  }
-
-  @media (min-width: 720px) {
-    .services-index {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--space-7);
-    }
   }
 
   @media (min-width: 1080px) {
     .services-index {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--space-7);
     }
   }
 
   .service-item {
     display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
+    align-items: center;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .service-name {
     font-family: var(--font-display);
-    font-size: 1.35rem;
-    line-height: 1.2;
-  }
-
-  .service-desc {
-    font-size: var(--text-sm);
-    color: var(--color-slate);
-    line-height: 1.55;
+    font-size: clamp(1.125rem, 1.8vw, 1.4rem);
+    line-height: 1.25;
   }
 </style>

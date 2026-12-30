@@ -38,7 +38,7 @@ export const SITE = {
     instagramHandle: 'house.of.endless.stories',
     instagramUrl: 'https://www.instagram.com/house.of.endless.stories',
   },
-  aboutHeading: 'Quiet stories. Beautifully remembered.',
+  aboutHeading: 'About the studio',
   aboutSubline:
     'Family milestones and portraits, captured with warmth, honesty, and an editorial eye.',
   aboutBody:

@@ -177,7 +177,7 @@ const paddedTotal = String(total).padStart(2, '0');
 
     const count = slides.length;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const INTERVAL_MS = 2500;
+    const INTERVAL_MS = 3250;
 
     let activeIndex = 0;
     let userPaused = reduceMotion;
@@ -470,7 +470,7 @@ const paddedTotal = String(total).padStart(2, '0');
 
   .full-frame {
     width: 100%;
-    height: clamp(330px, 48svh, 455px);
+    height: clamp(360px, 52svh, 470px);
     overflow: hidden;
     background-color: var(--color-bg);
   }
@@ -500,7 +500,7 @@ const paddedTotal = String(total).padStart(2, '0');
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.25rem;
-    height: clamp(330px, 48svh, 455px);
+    height: clamp(360px, 52svh, 470px);
     background-color: var(--color-bg);
   }
 
@@ -524,9 +524,9 @@ const paddedTotal = String(total).padStart(2, '0');
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: var(--space-3);
-    height: 15.75rem;
-    padding: var(--space-5) var(--gutter) var(--space-3);
+    gap: var(--space-2);
+    height: 14.5rem;
+    padding: var(--space-4) var(--gutter) var(--space-3);
     background-color: var(--color-bg);
   }
 

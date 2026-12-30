@@ -89,15 +89,21 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(320);
   }
 
-  // Verify updated section copy & order: The beauty in between -> A few kind words -> The occasions we hold onto -> About -> Have a date in mind?
+  // Verify updated section copy & order: The beauty in between -> A few kind words -> The occasions we hold onto -> Have a date in mind?
   await expect(page.locator('#stories-heading')).toHaveText('The beauty in between');
   await expect(page.locator('#testimonials-heading')).toHaveText('A few kind words');
   await expect(page.locator('#stories [data-story-card], #stories .story-card')).toHaveCount(6);
   await expect(page.locator('#stories')).toContainText('View all stories (6)');
   await expect(page.locator('footer a[href*="instagram.com/house.of.endless.stories"]')).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('Quiet stories. Beautifully remembered.');
+  await expect(page.locator('body')).not.toContainText('Check my date');
+  await expect(page.locator('#what-we-photograph .service-name')).toHaveCount(6);
+  await expect(page.locator('#what-we-photograph .service-desc')).toHaveCount(0);
+  await expect(page.locator('#book .btn-primary')).toHaveText('Contact us');
+  await expect(page.locator('[data-mobile-bar]')).toHaveCount(0);
 
   const order = await page.evaluate(() => {
-    const ids = ['stories', 'testimonials', 'what-we-photograph', 'about', 'book'];
+    const ids = ['stories', 'testimonials', 'what-we-photograph', 'book'];
     return ids.map((id) => {
       const el = document.getElementById(id);
       return el ? el.getBoundingClientRect().top : -1;
@@ -130,7 +136,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: false,
   });
 
-  // Pause and verify control strip Y stays LOCKED across Slide 1..Slide 3 (zero vertical jump!)
+  // Pause and verify control strip Y stays LOCKED across Slide 1..Slide 6 (zero vertical jump!)
   const pauseBtn = page.locator('[data-hero-toggle]');
   await pauseBtn.click();
   await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
@@ -145,7 +151,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   const railY1 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
   expect(Math.abs(railY1 - railY0)).toBeLessThanOrEqual(1);
 
-  // Jump specifically to Slide 3 (portrait full-bleed cover check) and screenshot it
+  // Jump to Slide 3 (portrait full-bleed cover check) and screenshot it
   while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '03') {
     await page.locator('[data-hero-next]').click();
     await page.waitForTimeout(960);
@@ -157,7 +163,24 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: false,
   });
 
-  // Also capture full-page scrolled homepage
+  // Jump to Slide 6 (longest headline + subtext) and confirm zero clipping & locked rail
+  while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '06') {
+    await page.locator('[data-hero-next]').click();
+    await page.waitForTimeout(960);
+  }
+  const railY5 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
+  expect(Math.abs(railY5 - railY0)).toBeLessThanOrEqual(1);
+  const slide6Fits = await page.locator('[data-hero-slide][data-slide-index="5"] .hero-copy').evaluate((el) => ({
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
+  }));
+  expect(slide6Fits.scrollHeight, `Slide 6 hero-copy clipped (${slide6Fits.scrollHeight} > ${slide6Fits.clientHeight})`).toBeLessThanOrEqual(slide6Fits.clientHeight + 1);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `home-hero-slide6-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
+  // Also capture full-page scrolled homepage and verify floating mobile bar stays absent
   await page.evaluate(async () => {
     for (let y = 0; y <= document.body.scrollHeight; y += 500) {
       window.scrollTo(0, y);
@@ -171,13 +194,32 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: true,
   });
 
-  // Dedicated footer screenshot to verify deduplicated contact block & quote
+  // Dedicated occasions + footer screenshots
+  await page.locator('#what-we-photograph').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `occasions-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
   await page.locator('footer.site-footer').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `footer-${testInfo.project.name}.png`),
     fullPage: false,
   });
+
+  // Verify 3.25s auto-advance interval on desktop (resume from paused on Slide 6, verify still 06 at 2.6s, advances by 3.9s)
+  if (testInfo.project.name === 'desktop-1440') {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await pauseBtn.click(); // resume
+    await page.mouse.move(10, 10);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.waitForTimeout(2600);
+    await expect(page.locator('[data-hero-current]')).toHaveText('06');
+    await page.waitForTimeout(1400);
+    await expect(page.locator('[data-hero-current]')).toHaveText('01');
+  }
 });
 
 test('stories filters sync with URL, back button works, and all stories show without JS', async ({

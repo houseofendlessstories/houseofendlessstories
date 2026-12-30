@@ -24,16 +24,13 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   description={SITE.description}
   ogImage="/og/default.jpg"
   ogImageAlt="Porshia and Tanay smiling closely in front of an illuminated historic red-brick building at night"
-  showMobileBar={true}
+  showMobileBar={false}
 >
   <Hero slides={heroSlides} />
 
   <section class="editorial-band band-stone" aria-label="Studio introduction">
     <div class="container editorial-band-inner">
       <h2 class="editorial-statement">Some moments stay with us.</h2>
-      <p class="editorial-note">
-        A gathering of memories, emotions, and little details worth remembering.
-      </p>
     </div>
   </section>
 
@@ -75,9 +72,6 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     <div class="container split-section">
       <div class="split-lead">
         <h2 id="services-heading" class="section-heading">The occasions we hold onto</h2>
-        <p class="section-intro">
-          From family celebrations to personal milestones, every gathering has a story worth remembering.
-        </p>
       </div>
 
       <div class="services-wrap">
@@ -85,47 +79,26 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
           {CATEGORIES.map((category) => (
             <li class="service-row">
               <h3 class="service-name">{category.label}</h3>
-              <p class="service-desc">{category.bookingDescription}</p>
             </li>
           ))}
         </ul>
 
         <div class="services-cta">
-          <a class="link-quiet" href="/book/">Enquire about your date</a>
+          <a class="link-quiet" href="/book/">Contact us</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="section band-paper" aria-labelledby="about-heading">
-    <div class="container split-section">
-      <div class="split-lead">
-        <h2 id="about-heading" class="section-heading">{SITE.aboutHeading}</h2>
-      </div>
-
-      <div class="about-body">
-        <p class="about-subline">{SITE.aboutSubline}</p>
-        <p class="about-prose">{SITE.aboutBody}</p>
-        <p class="about-areas">{SITE.serviceAreaLine}</p>
-        <div class="about-actions">
-          <a class="link-quiet" href="/about/">Discover the studio</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="book" class="section band-stone booking-band" aria-labelledby="book-heading">
+  <section id="book" class="section band-paper booking-band" aria-labelledby="book-heading">
     <div class="container booking-inner">
       <div class="booking-copy">
         <h2 id="book-heading" class="section-heading">Have a date in mind?</h2>
-        <p class="section-intro">
-          Tell us a little about your occasion and when you're planning it. We'd love to hear your story.
-        </p>
       </div>
 
       <div class="booking-actions">
         <a class="btn-primary" href="/book/">
-          Check my date
+          Contact us
         </a>
       </div>
     </div>
@@ -134,7 +107,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
 <style>
   .section {
-    padding-block: var(--space-9);
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
     border-top: 1px solid var(--color-paper-rule);
   }
 
@@ -151,36 +124,30 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
   }
 
   .editorial-band {
-    padding-block: clamp(3rem, 6vw, 4.75rem);
+    padding-block: clamp(1.85rem, 4.5vw, 3.5rem);
   }
 
   .editorial-band-inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
     max-width: 68ch;
   }
 
   .editorial-statement {
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+    font-size: clamp(1.5rem, 2.7vw, 2.25rem);
     font-weight: 400;
     line-height: 1.14;
     letter-spacing: -0.02em;
     color: var(--color-ink);
   }
 
-  .editorial-note {
-    font-size: var(--text-base);
-    color: var(--color-slate);
-    line-height: 1.62;
-  }
-
   .section-head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    margin-bottom: var(--space-8);
+    gap: var(--space-2);
+    margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
     max-width: 56ch;
   }
 
@@ -192,17 +159,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     letter-spacing: -0.02em;
   }
 
-  .section-intro {
-    font-size: var(--text-base);
-    color: var(--color-slate);
-    line-height: 1.62;
-  }
-
   /* Alternating wide / narrow editorial story layout */
   .stories-editorial {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-8);
+    gap: var(--space-7);
   }
 
   @media (min-width: 860px) {
@@ -255,7 +216,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     gap: var(--space-3);
   }
 
-  /* Services calm hairline index */
+  /* Services compact category index */
   .services-wrap {
     display: flex;
     flex-direction: column;
@@ -265,81 +226,47 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     list-style: none;
     padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
     border-top: 1px solid var(--color-rule);
   }
 
   .service-row {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-block: var(--space-5);
+    align-items: center;
+    padding-block: var(--space-4);
     border-bottom: 1px solid var(--color-rule);
   }
 
   .service-name {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-size: clamp(1.125rem, 1.8vw, 1.4rem);
     font-weight: 400;
-    line-height: 1.2;
-  }
-
-  .service-desc {
-    font-size: var(--text-base);
-    color: var(--color-slate);
-    max-width: 52ch;
+    line-height: 1.25;
   }
 
   .services-cta {
-    padding-top: var(--space-5);
-  }
-
-  /* About */
-  .about-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .about-subline {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.2rem, 1.9vw, 1.45rem);
-    line-height: 1.42;
-    color: var(--color-ink);
-  }
-
-  .about-prose {
-    font-size: var(--text-lg);
-    line-height: 1.64;
-    color: var(--color-ink);
-  }
-
-  .about-areas {
-    font-size: var(--text-base);
-    color: var(--color-slate);
-  }
-
-  .about-actions {
-    padding-top: var(--space-1);
+    padding-top: var(--space-4);
   }
 
   /* Booking CTA */
   .booking-band {
-    padding-bottom: var(--space-8);
+    padding-block: clamp(2.75rem, 5vw, 4.5rem);
   }
 
   .booking-inner {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-5);
+    gap: var(--space-4);
     max-width: 68ch;
   }
 
   .booking-copy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   .booking-actions {

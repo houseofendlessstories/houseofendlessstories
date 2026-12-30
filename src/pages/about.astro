@@ -7,7 +7,7 @@ import { CATEGORIES, SITE } from '../config/site';
 <BaseLayout
   title="About"
   description={SITE.description}
-  showMobileBar={true}
+  showMobileBar={false}
 >
   <section class="about-page">
     <div class="container about-grid">
@@ -21,7 +21,7 @@ import { CATEGORIES, SITE } from '../config/site';
         <p class="about-prose">{SITE.aboutBody}</p>
 
         <div class="about-actions">
-          <a class="btn-primary" href="/book/">Check my date</a>
+          <a class="btn-primary" href="/book/">Contact us</a>
           <a class="link-quiet" href="/stories/">Browse stories</a>
         </div>
       </div>
@@ -34,15 +34,11 @@ import { CATEGORIES, SITE } from '../config/site';
     <div class="container about-grid">
       <div class="about-section-lead">
         <h2 id="about-services" class="section-heading">The occasions we hold onto</h2>
-        <p class="section-note">
-          From family celebrations to personal milestones, every gathering has a story worth remembering.
-        </p>
       </div>
       <ul class="about-services-list">
         {CATEGORIES.map((category) => (
           <li>
             <span class="service-label">{category.label}</span>
-            <span class="service-note">{category.bookingDescription}</span>
           </li>
         ))}
       </ul>
@@ -150,35 +146,26 @@ import { CATEGORIES, SITE } from '../config/site';
     letter-spacing: -0.02em;
   }
 
-  .section-note {
-    font-size: var(--text-base);
-    color: var(--color-slate);
-    max-width: 40ch;
-  }
-
   .about-services-list {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
     border-top: 1px solid var(--color-rule);
   }
 
   .about-services-list li {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    align-items: center;
     padding-block: var(--space-4);
     border-bottom: 1px solid var(--color-rule);
   }
 
   .service-label {
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: clamp(1.125rem, 1.8vw, 1.4rem);
     color: var(--color-ink);
-  }
-
-  .service-note {
-    font-size: var(--text-base);
-    color: var(--color-slate);
   }
 </style>
