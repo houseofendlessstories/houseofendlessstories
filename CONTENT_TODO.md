@@ -3,7 +3,7 @@
 Items remaining before production launch. Remove entries as confirmed.
 
 ## Blocking production build (`npm run build`)
-- [ ] **`SITE_URL`** in `src/config/site.ts` — currently staging placeholder `https://TODO-DOMAIN.houseofendlessstories.workers.dev`. Replace with the live `.workers.dev` URL or custom `.com` domain.
+- [x] **`SITE_URL`** in `src/config/site.ts` — set to `https://houseofendlessstories.houseofendlessstories.workers.dev` (swap to a custom `.com` domain later when ready).
 - [x] **`SITE.contact.instagramHandle`** — `house.of.endless.stories`.
 - [x] **`SITE.contact.instagramUrl`** — `https://www.instagram.com/house.of.endless.stories`.
 

@@ -17,10 +17,10 @@ export interface CategoryInfo {
 
 /**
  * Single source of truth for the public site URL.
- * Replace this staging placeholder with the live domain (e.g. https://houseofendlessstories.com)
- * so moving to a custom domain is a one-line change.
+ * Replace this workers.dev URL with a custom domain (e.g. https://houseofendlessstories.com)
+ * whenever ready so moving to a custom domain is a one-line change.
  */
-export const SITE_URL = 'https://TODO-DOMAIN.houseofendlessstories.workers.dev';
+export const SITE_URL = 'https://houseofendlessstories.houseofendlessstories.workers.dev';
 
 export const SITE = {
   name: 'House of Endless Stories',
