@@ -52,6 +52,11 @@ if (formattedDate) {
     gap: var(--space-4);
     text-decoration: none;
     color: inherit;
+    transition: transform var(--duration-fast) var(--ease-editorial);
+  }
+
+  .story-link:active {
+    transform: scale(0.992);
   }
 
   .story-media {

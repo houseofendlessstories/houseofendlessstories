@@ -18,113 +18,101 @@ const paddedTotal = String(total).padStart(2, '0');
   data-hero-section
   data-slide-count={total}
 >
-  <div class="hero-stage" data-hero-stage>
-    {slides.map((slide, index) => {
-      const isFirst = index === 0;
-      const pos = `${slide.data.focalPoint.x}% ${slide.data.focalPoint.y}%`;
-      const isDiptych = slide.data.layout === 'diptych' && Boolean(slide.data.companionImage);
-      const isPortrait = slide.data.layout === 'portrait';
+  <div class="hero-viewport" data-hero-viewport>
+    <div class="hero-track" data-hero-track>
+      {slides.map((slide, index) => {
+        const isFirst = index === 0;
+        const pos = `${slide.data.focalPoint.x}% ${slide.data.focalPoint.y}%`;
+        const isContain = slide.data.fit === 'contain';
+        const isDiptych = slide.data.layout === 'diptych' && Boolean(slide.data.companionImage);
 
-      return (
-        <article
-          class:list={[
-            'hero-slide',
-            isFirst && 'is-active',
-            isDiptych && 'layout-diptych',
-            isPortrait && 'layout-portrait',
-          ]}
-          data-hero-slide
-          data-slide-index={index}
-          aria-roledescription="slide"
-          aria-label={`${index + 1} of ${total}`}
-          hidden={!isFirst}
-        >
-          <div class="hero-media" data-hero-media>
-            {isDiptych && slide.data.companionImage ? (
-              <div class="diptych-grid">
-                <div class="diptych-frame">
+        return (
+          <article
+            class:list={[
+              'hero-slide',
+              isFirst && 'is-active',
+              isDiptych && 'layout-diptych',
+              isContain && 'fit-contain',
+            ]}
+            data-hero-slide
+            data-slide-index={index}
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${total}`}
+            aria-hidden={!isFirst ? 'true' : undefined}
+            inert={!isFirst}
+          >
+            <div class="hero-media" data-hero-media>
+              {isDiptych && slide.data.companionImage ? (
+                <div class="diptych-grid">
+                  <div class="diptych-frame">
+                    <Picture
+                      src={slide.data.image}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="jpeg"
+                      widths={[400, 640, 960]}
+                      sizes="(max-width: 959px) 50vw, 33vw"
+                      alt={slide.data.alt}
+                      loading={isFirst ? 'eager' : 'lazy'}
+                      decoding={isFirst ? 'sync' : 'async'}
+                      fetchpriority={isFirst ? 'high' : 'low'}
+                      quality={78}
+                    />
+                  </div>
+                  <div class="diptych-frame">
+                    <Picture
+                      src={slide.data.companionImage}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="jpeg"
+                      widths={[400, 640, 960]}
+                      sizes="(max-width: 959px) 50vw, 33vw"
+                      alt={slide.data.companionAlt ?? slide.data.alt}
+                      loading={isFirst ? 'eager' : 'lazy'}
+                      decoding={isFirst ? 'sync' : 'async'}
+                      fetchpriority={isFirst ? 'high' : 'low'}
+                      quality={78}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div class:list={['full-frame', isContain && 'is-contain']}>
                   <Picture
                     src={slide.data.image}
                     formats={['avif', 'webp']}
                     fallbackFormat="jpeg"
-                    widths={[400, 640, 960]}
-                    sizes="(max-width: 959px) 50vw, 33vw"
+                    widths={[400, 640, 960, 1280, 1600]}
+                    sizes="(max-width: 959px) 100vw, 66vw"
                     alt={slide.data.alt}
                     loading={isFirst ? 'eager' : 'lazy'}
                     decoding={isFirst ? 'sync' : 'async'}
                     fetchpriority={isFirst ? 'high' : 'low'}
-                    quality={78}
+                    style={`object-position: ${pos};`}
+                    quality={isFirst ? 76 : 78}
                   />
                 </div>
-                <div class="diptych-frame">
-                  <Picture
-                    src={slide.data.companionImage}
-                    formats={['avif', 'webp']}
-                    fallbackFormat="jpeg"
-                    widths={[400, 640, 960]}
-                    sizes="(max-width: 959px) 50vw, 33vw"
-                    alt={slide.data.companionAlt ?? slide.data.alt}
-                    loading={isFirst ? 'eager' : 'lazy'}
-                    decoding={isFirst ? 'sync' : 'async'}
-                    fetchpriority={isFirst ? 'high' : 'low'}
-                    quality={78}
-                  />
-                </div>
-              </div>
-            ) : isPortrait ? (
-              <div class="portrait-mat">
-                <Picture
-                  src={slide.data.image}
-                  formats={['avif', 'webp']}
-                  fallbackFormat="jpeg"
-                  widths={[400, 640, 960]}
-                  sizes="(max-width: 959px) 78vw, 42vw"
-                  alt={slide.data.alt}
-                  loading={isFirst ? 'eager' : 'lazy'}
-                  decoding={isFirst ? 'sync' : 'async'}
-                  fetchpriority={isFirst ? 'high' : 'low'}
-                  quality={78}
-                />
-              </div>
-            ) : (
-              <div class="full-frame">
-                <Picture
-                  src={slide.data.image}
-                  formats={['avif', 'webp']}
-                  fallbackFormat="jpeg"
-                  widths={[400, 640, 960, 1280, 1600]}
-                  sizes="(max-width: 959px) 100vw, 66vw"
-                  alt={slide.data.alt}
-                  loading={isFirst ? 'eager' : 'lazy'}
-                  decoding={isFirst ? 'sync' : 'async'}
-                  fetchpriority={isFirst ? 'high' : 'low'}
-                  style={`object-position: ${pos};`}
-                  quality={isFirst ? 76 : 78}
-                />
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <div class="hero-copy">
-            {isFirst ? (
-              <h1 class="hero-headline">{slide.data.headline}</h1>
-            ) : (
-              <h2 class="hero-headline">{slide.data.headline}</h2>
-            )}
+            <div class="hero-copy">
+              {isFirst ? (
+                <h1 class="hero-headline">{slide.data.headline}</h1>
+              ) : (
+                <h2 class="hero-headline">{slide.data.headline}</h2>
+              )}
 
-            {slide.data.subtext && (
-              <p class="hero-subtext">{slide.data.subtext}</p>
-            )}
+              {slide.data.subtext && (
+                <p class="hero-subtext">{slide.data.subtext}</p>
+              )}
 
-            {slide.data.storySlug && (
-              <a class="hero-link" href={`/stories/${slide.data.storySlug}/`}>
-                View this story
-              </a>
-            )}
-          </div>
-        </article>
-      );
-    })}
+              {slide.data.storySlug && (
+                <a class="hero-link" href={`/stories/${slide.data.storySlug}/`}>
+                  View this story
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
   </div>
 
   <div class="container hero-controls-wrap">
@@ -177,6 +165,8 @@ const paddedTotal = String(total).padStart(2, '0');
 <script>
   const hero = document.querySelector<HTMLElement>('[data-hero-section]');
   if (hero) {
+    const viewport = hero.querySelector<HTMLElement>('[data-hero-viewport]');
+    const track = hero.querySelector<HTMLElement>('[data-hero-track]');
     const slides = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-slide]'));
     const prevBtn = hero.querySelector<HTMLButtonElement>('[data-hero-prev]');
     const nextBtn = hero.querySelector<HTMLButtonElement>('[data-hero-next]');
@@ -184,7 +174,6 @@ const paddedTotal = String(total).padStart(2, '0');
     const toggleIcon = hero.querySelector<HTMLElement>('[data-hero-toggle-icon]');
     const currentEl = hero.querySelector<HTMLElement>('[data-hero-current]');
     const progressEl = hero.querySelector<HTMLElement>('[data-hero-progress]');
-    const stageEl = hero.querySelector<HTMLElement>('[data-hero-stage]');
 
     const count = slides.length;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,7 +183,31 @@ const paddedTotal = String(total).padStart(2, '0');
     let userPaused = reduceMotion;
     let hoverPaused = false;
     let focusPaused = false;
+    let isDragging = false;
     let timer: number | undefined;
+
+    const preloadNeighbors = (index: number) => {
+      if (count === 0) return;
+      for (const offset of [0, 1, -1]) {
+        const slide = slides[(index + offset + count) % count];
+        if (!slide) continue;
+        const imgs = slide.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
+        for (const img of imgs) {
+          img.loading = 'eager';
+        }
+      }
+    };
+
+    const setTrackTransform = (offsetPx: number, animate: boolean) => {
+      if (!track) return;
+      if (reduceMotion || !animate) {
+        track.classList.add('is-instant');
+      } else {
+        track.classList.remove('is-instant');
+      }
+      const pct = -activeIndex * 100;
+      track.style.transform = `translate3d(calc(${pct}% + ${offsetPx}px), 0, 0)`;
+    };
 
     const updatePauseUi = () => {
       if (!toggleBtn || !toggleIcon) return;
@@ -212,41 +225,33 @@ const paddedTotal = String(total).padStart(2, '0');
 
     const startTimer = () => {
       stopTimer();
-      if (count <= 1 || userPaused || hoverPaused || focusPaused || document.hidden) return;
+      if (count <= 1 || userPaused || hoverPaused || focusPaused || isDragging || document.hidden) {
+        return;
+      }
       timer = window.setInterval(() => {
-        showSlide(activeIndex + 1, false);
+        goToSlide(activeIndex + 1, false);
       }, INTERVAL_MS);
     };
 
-    const preloadImageAt = (index: number) => {
-      const slide = slides[(index + count) % count];
-      if (!slide) return;
-      const imgs = slide.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
-      for (const img of imgs) {
-        img.loading = 'eager';
-      }
-    };
-
-    const showSlide = (nextIndex: number, isManual: boolean) => {
+    const goToSlide = (nextIndex: number, isManual: boolean) => {
       if (count === 0) return;
       const normalized = ((nextIndex % count) + count) % count;
-      if (normalized === activeIndex && !slides[normalized]?.hidden) return;
 
-      const outgoing = slides[activeIndex];
-      const incoming = slides[normalized];
-      if (!incoming) return;
-
-      if (outgoing) {
-        outgoing.classList.remove('is-active');
-        outgoing.hidden = true;
-      }
-
-      incoming.hidden = false;
-      preloadImageAt(normalized);
-      void incoming.offsetWidth;
-      incoming.classList.add('is-active');
+      slides.forEach((slide, idx) => {
+        const active = idx === normalized;
+        slide.classList.toggle('is-active', active);
+        if (active) {
+          slide.removeAttribute('aria-hidden');
+          slide.inert = false;
+        } else {
+          slide.setAttribute('aria-hidden', 'true');
+          slide.inert = true;
+        }
+      });
 
       activeIndex = normalized;
+      setTrackTransform(0, true);
+      preloadNeighbors(activeIndex);
 
       if (currentEl) {
         currentEl.textContent = String(activeIndex + 1).padStart(2, '0');
@@ -260,8 +265,8 @@ const paddedTotal = String(total).padStart(2, '0');
       }
     };
 
-    prevBtn?.addEventListener('click', () => showSlide(activeIndex - 1, true));
-    nextBtn?.addEventListener('click', () => showSlide(activeIndex + 1, true));
+    prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1, true));
+    nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1, true));
 
     toggleBtn?.addEventListener('click', () => {
       userPaused = !userPaused;
@@ -290,56 +295,95 @@ const paddedTotal = String(total).padStart(2, '0');
       }
     });
 
-    if (stageEl) {
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let swiped = false;
+    // Finger-following horizontal pointer drag (keeps vertical scroll native via touch-action: pan-y)
+    if (viewport && track) {
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let activePointerId: number | null = null;
+      let lockedAxis: 'none' | 'x' | 'y' = 'none';
+      let didDrag = false;
 
-      stageEl.addEventListener(
-        'touchstart',
-        (event) => {
-          const touch = event.changedTouches[0];
-          if (!touch) return;
-          touchStartX = touch.clientX;
-          touchStartY = touch.clientY;
-          swiped = false;
-        },
-        { passive: true },
-      );
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        // Do not hijack link clicks
+        if ((event.target as Element | null)?.closest('a, button')) return;
+        activePointerId = event.pointerId;
+        startX = event.clientX;
+        startY = event.clientY;
+        deltaX = 0;
+        lockedAxis = 'none';
+        didDrag = false;
+        isDragging = true;
+        stopTimer();
+      });
 
-      stageEl.addEventListener(
-        'touchend',
-        (event) => {
-          const touch = event.changedTouches[0];
-          if (!touch) return;
-          const dx = touch.clientX - touchStartX;
-          const dy = touch.clientY - touchStartY;
-          if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-            swiped = true;
-            showSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1, true);
+      viewport.addEventListener('pointermove', (event) => {
+        if (activePointerId !== event.pointerId) return;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+
+        if (lockedAxis === 'none') {
+          if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+            lockedAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+            if (lockedAxis === 'x') {
+              viewport.setPointerCapture?.(event.pointerId);
+            }
           }
-        },
-        { passive: true },
-      );
+        }
 
-      const mediaContainers = hero.querySelectorAll<HTMLElement>('[data-hero-media]');
-      for (const media of mediaContainers) {
-        media.addEventListener('click', () => {
-          if (swiped) return;
-          userPaused = !userPaused;
-          updatePauseUi();
+        if (lockedAxis === 'x') {
+          didDrag = true;
+          deltaX = dx;
+          // Gentle edge resistance on first/last slide
+          const atStart = activeIndex === 0 && dx > 0;
+          const atEnd = activeIndex === count - 1 && dx < 0;
+          const damped = atStart || atEnd ? dx * 0.28 : dx;
+          setTrackTransform(damped, false);
+        }
+      });
+
+      const endDrag = (event: PointerEvent) => {
+        if (activePointerId !== event.pointerId) return;
+        if (viewport.hasPointerCapture?.(event.pointerId)) {
+          viewport.releasePointerCapture(event.pointerId);
+        }
+        activePointerId = null;
+        isDragging = false;
+
+        if (lockedAxis === 'x' && didDrag) {
+          const width = viewport.getBoundingClientRect().width || 390;
+          const threshold = Math.min(72, width * 0.14);
+          if (deltaX <= -threshold) {
+            goToSlide(activeIndex + 1, true);
+          } else if (deltaX >= threshold) {
+            goToSlide(activeIndex - 1, true);
+          } else {
+            setTrackTransform(0, true);
+            startTimer();
+          }
+        } else {
+          // Tap/click on photo frame toggles pause/play
+          if ((event.target as Element | null)?.closest('[data-hero-media]')) {
+            userPaused = !userPaused;
+            updatePauseUi();
+          }
           startTimer();
-        });
-      }
+        }
+        lockedAxis = 'none';
+      };
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
     }
 
     hero.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        showSlide(activeIndex - 1, true);
+        goToSlide(activeIndex - 1, true);
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        showSlide(activeIndex + 1, true);
+        goToSlide(activeIndex + 1, true);
       }
     });
 
@@ -352,6 +396,7 @@ const paddedTotal = String(total).padStart(2, '0');
     });
 
     updatePauseUi();
+    setTrackTransform(0, false);
     if (count > 1 && !userPaused) {
       startTimer();
     }
@@ -360,49 +405,62 @@ const paddedTotal = String(total).padStart(2, '0');
 
 <style>
   .hero {
-    padding-top: 0;
-    padding-bottom: 0;
-    border-bottom: 1px solid var(--color-rule);
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-paper-rule);
+    overflow-x: clip;
   }
 
-  .hero-stage {
-    position: relative;
+  .hero-viewport {
     width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
-  .hero-slide {
-    display: grid;
-    gap: 0;
-    opacity: 0;
-    transition: opacity var(--duration-med) var(--ease-editorial);
+  .hero-track {
+    display: flex;
+    width: 100%;
+    will-change: transform;
+    transition: transform 620ms var(--ease-editorial);
+    transform: translate3d(0%, 0, 0);
   }
 
-  .hero-slide[hidden] {
-    display: none;
-  }
-
-  .hero-slide.is-active {
-    opacity: 1;
+  .hero-track.is-instant {
+    transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-slide {
-      transition: none;
+    .hero-track {
+      transition: none !important;
     }
   }
 
-  /* Edge-to-edge full-bleed photo frame */
-  .hero-media {
+  .hero-slide {
+    flex: 0 0 100%;
     width: 100%;
-    cursor: pointer;
-    background-color: var(--color-surface);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0;
   }
 
-  /* Mobile: full-bleed 100% viewport width, taller commanding editorial height */
+  /* True full-bleed photo frame — NO beige pillarbox sidebars */
+  .hero-media {
+    width: 100%;
+    cursor: grab;
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .hero-media:active {
+    cursor: grabbing;
+  }
+
   .full-frame {
     width: 100%;
-    height: clamp(320px, 50svh, 460px);
+    height: clamp(330px, 48svh, 455px);
     overflow: hidden;
+    background-color: var(--color-bg);
   }
 
   .full-frame :global(picture),
@@ -410,93 +468,70 @@ const paddedTotal = String(total).padStart(2, '0');
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Opt-in contain fallback strictly when fit: 'contain' is set */
+  .full-frame.is-contain {
+    background-color: var(--color-paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .full-frame.is-contain :global(img) {
+    object-fit: contain;
   }
 
   .diptych-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.375rem;
-    height: clamp(320px, 50svh, 460px);
-    padding: 0.375rem;
-    background-color: var(--color-surface);
-    align-items: center;
+    gap: 0.25rem;
+    height: clamp(330px, 48svh, 455px);
+    background-color: var(--color-bg);
   }
 
   .diptych-frame {
     width: 100%;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
   }
 
-  .diptych-frame :global(picture) {
-    height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
+  .diptych-frame :global(picture),
   .diptych-frame :global(img) {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .portrait-mat {
     width: 100%;
-    height: clamp(340px, 52svh, 480px);
-    padding: 0.5rem;
-    background-color: var(--color-surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  .portrait-mat :global(picture) {
     height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    object-fit: cover;
+    pointer-events: none;
   }
 
-  .portrait-mat :global(img) {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  /* Quiet editorial print copy — inset cleanly beneath full-bleed mobile photo */
+  /* Locked copy band height on mobile so control rail stays at the EXACT same Y coordinate */
   .hero-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-start;
     gap: var(--space-3);
-    padding: var(--space-5) var(--gutter) var(--space-4);
+    height: 15.75rem;
+    padding: var(--space-5) var(--gutter) var(--space-3);
+    background-color: var(--color-bg);
   }
 
   .hero-headline {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 7.6vw, 2.35rem);
+    font-size: clamp(1.85rem, 7.2vw, 2.3rem);
     font-weight: 400;
     font-optical-sizing: auto;
-    line-height: 1.05;
+    line-height: 1.06;
     letter-spacing: -0.024em;
-    max-width: 15ch;
+    max-width: 16ch;
   }
 
   .hero-subtext {
     font-family: var(--font-body);
     font-size: var(--text-base);
-    line-height: 1.6;
+    line-height: 1.56;
     color: var(--color-slate);
     max-width: 40ch;
   }
@@ -505,6 +540,7 @@ const paddedTotal = String(total).padStart(2, '0');
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-min);
+    margin-top: auto;
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 400;
@@ -513,14 +549,18 @@ const paddedTotal = String(total).padStart(2, '0');
     text-decoration-thickness: 1px;
     text-decoration-color: var(--color-rule);
     text-underline-offset: 0.3em;
-    transition: text-decoration-color var(--duration-fast) ease;
+    transition: text-decoration-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
   }
 
   .hero-link:hover {
     text-decoration-color: var(--color-ink);
   }
 
-  /* Minimal bottom control strip */
+  .hero-link:active {
+    opacity: 0.65;
+  }
+
+  /* Locked minimal bottom control rail */
   .hero-controls-wrap {
     padding-top: 0;
     padding-bottom: var(--space-3);
@@ -530,7 +570,7 @@ const paddedTotal = String(total).padStart(2, '0');
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding-top: var(--space-3);
+    padding-top: var(--space-2);
     border-top: 1px solid var(--color-rule);
   }
 
@@ -543,11 +583,15 @@ const paddedTotal = String(total).padStart(2, '0');
     color: var(--color-ink);
     font-size: 1.0625rem;
     line-height: 1;
-    transition: opacity var(--duration-fast) ease;
+    transition: opacity var(--duration-fast) ease, transform var(--duration-fast) var(--ease-editorial);
   }
 
   .ctrl-btn:hover {
     opacity: 0.62;
+  }
+
+  .ctrl-btn:active {
+    transform: scale(0.92);
   }
 
   .ctrl-pause {
@@ -568,7 +612,7 @@ const paddedTotal = String(total).padStart(2, '0');
     width: 100%;
     background-color: var(--color-ink);
     transform-origin: left center;
-    transition: transform 360ms var(--ease-editorial);
+    transition: transform 520ms var(--ease-editorial);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -590,40 +634,54 @@ const paddedTotal = String(total).padStart(2, '0');
     color: var(--color-slate);
   }
 
-  /* Desktop / laptop: photo bleeds flush to the left & top edge beneath header */
+  /* Desktop / laptop: true full-bleed left pane, fixed uniform height across ALL 6 slides */
   @media (min-width: 960px) {
     .hero-slide {
-      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
-      gap: 0;
+      grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+      grid-template-rows: 1fr;
+      height: clamp(520px, 74vh, 740px);
       align-items: stretch;
     }
 
     .full-frame,
-    .diptych-grid,
-    .portrait-mat {
-      height: clamp(500px, 72vh, 720px);
+    .diptych-grid {
+      height: 100%;
     }
 
     .hero-copy {
+      height: 100%;
       justify-content: flex-end;
       gap: var(--space-4);
-      padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4.5vw, 4.5rem);
+      padding: clamp(2.5rem, 5vw, 4.25rem) clamp(2rem, 4vw, 4.25rem);
     }
 
     .hero-headline {
-      font-size: clamp(2.25rem, 3.6vw, 3.35rem);
-      max-width: 13ch;
+      font-size: clamp(2.3rem, 3.6vw, 3.4rem);
+      max-width: 14ch;
+    }
+
+    .hero-link {
+      margin-top: var(--space-2);
     }
 
     .hero-controls-wrap {
       padding-top: var(--space-3);
       padding-bottom: var(--space-4);
+      max-width: none;
+      padding-inline: clamp(1.25rem, 3vw, 2.5rem);
     }
 
     .hero-controls {
       border-top: 0;
       padding-top: 0;
       gap: var(--space-3);
+    }
+  }
+
+  /* Extra comfort on 320px narrow phones */
+  @media (max-width: 359px) {
+    .hero-copy {
+      height: 16.5rem;
     }
   }
 </style>

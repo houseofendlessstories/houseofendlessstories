@@ -145,12 +145,19 @@ button {
   letter-spacing: 0.005em;
   text-decoration: none;
   border: 1px solid var(--color-marigold);
-  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
 }
 
 .btn-primary:hover {
   background-color: var(--color-marigold-hover);
   border-color: var(--color-marigold-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.975);
 }
 
 .btn-secondary {
@@ -166,12 +173,50 @@ button {
   font-weight: 500;
   text-decoration: none;
   border: 1px solid var(--color-ink);
-  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
 }
 
 .btn-secondary:hover {
   background-color: var(--color-ink);
   color: var(--color-bg);
+}
+
+.btn-secondary:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary {
+    transition: none;
+  }
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none;
+  }
+}
+
+/* Calm, non-blocking GPU scroll glide (always stays visible at high opacity — never hides cards!) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-card {
+      animation: card-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+@keyframes card-settle {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .link-quiet {

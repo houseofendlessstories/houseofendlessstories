@@ -72,6 +72,7 @@ const hero = defineCollection({
       companionImage: image().optional(),
       companionAlt: z.string().trim().min(1).optional(),
       layout: z.enum(['full', 'diptych', 'portrait']).default('full'),
+      fit: z.enum(['cover', 'contain']).default('cover'),
       alt: z.string().trim().min(1, 'Slide alt text is required.'),
       focalPoint: z
         .object({

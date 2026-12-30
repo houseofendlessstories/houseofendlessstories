@@ -69,8 +69,10 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   await expect(hero.locator('.btn-primary')).toHaveCount(0);
   await expect(hero).not.toContainText('San Antonio and Austin');
   await expect(hero.locator('[data-hero-slide][data-slide-index="0"] .hero-headline')).toHaveText('When forever begins.');
+  // Verify Slide 2 copy edit ("Our next little chapter.") and Slide 3 subtext ("In the arms she'll always know.")
+  await expect(hero.locator('[data-hero-slide][data-slide-index="1"] .hero-headline')).toHaveText('Our next little chapter.');
   await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-headline')).toHaveText('Her very own superhero');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-subtext')).toHaveCount(0);
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-subtext')).toHaveText("In the arms she'll always know.");
   await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-link')).toHaveCount(0);
 
   // Verify full-bleed edge-to-edge hero image on mobile (zero side margins) and flush-left on desktop
@@ -122,12 +124,34 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: false,
   });
 
-  // Pause before asserting manual navigation and taking full-page screenshot (2.5s auto-advance!)
+  // Pause and verify control strip Y stays LOCKED across Slide 1..Slide 3 (zero vertical jump!)
   const pauseBtn = page.locator('[data-hero-toggle]');
   await pauseBtn.click();
   await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
-  const beforeCounter = (await page.locator('[data-hero-current]').textContent())?.trim() ?? '01';
+  const railY0 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
 
+  // Manual next advances counter by 1 (wrapping 06 -> 01)
+  const beforeCounter = (await page.locator('[data-hero-current]').textContent())?.trim() ?? '01';
+  const expectedNext = String((Number(beforeCounter) % 6) + 1).padStart(2, '0');
+  await page.locator('[data-hero-next]').click();
+  await page.waitForTimeout(700);
+  await expect(page.locator('[data-hero-current]')).toHaveText(expectedNext);
+  const railY1 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
+  expect(Math.abs(railY1 - railY0)).toBeLessThanOrEqual(1);
+
+  // Jump specifically to Slide 3 (portrait full-bleed cover check) and screenshot it
+  while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '03') {
+    await page.locator('[data-hero-next]').click();
+    await page.waitForTimeout(700);
+  }
+  const railY2 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
+  expect(Math.abs(railY2 - railY0)).toBeLessThanOrEqual(1);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `home-hero-slide3-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
+  // Also capture full-page scrolled homepage
   await page.evaluate(async () => {
     for (let y = 0; y <= document.body.scrollHeight; y += 500) {
       window.scrollTo(0, y);
@@ -140,11 +164,6 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     path: path.join(SCREENSHOT_DIR, `home-full-${testInfo.project.name}.png`),
     fullPage: true,
   });
-
-  // Manual next advances counter by 1 (wrapping 06 -> 01)
-  const expectedNext = String((Number(beforeCounter) % 6) + 1).padStart(2, '0');
-  await page.locator('[data-hero-next]').click();
-  await expect(page.locator('[data-hero-current]')).toHaveText(expectedNext);
 });
 
 test('stories filters sync with URL, back button works, and all stories show without JS', async ({

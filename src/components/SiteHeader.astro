@@ -192,7 +192,7 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
     }
   }
 
-  /* Native modal dialog slide-over menu */
+  /* Native modal dialog slide-over menu with smooth Apple-like slide transition */
   .menu-dialog {
     padding: 0;
     border: 0;
@@ -203,10 +203,46 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
     max-height: 100dvh;
     background-color: var(--color-bg);
     color: var(--color-ink);
+    transform: translate3d(100%, 0, 0);
+    transition:
+      transform 380ms var(--ease-editorial),
+      display 380ms allow-discrete,
+      overlay 380ms allow-discrete;
+  }
+
+  .menu-dialog[open] {
+    transform: translate3d(0, 0, 0);
+  }
+
+  @starting-style {
+    .menu-dialog[open] {
+      transform: translate3d(100%, 0, 0);
+    }
   }
 
   .menu-dialog::backdrop {
-    background-color: rgba(22, 24, 27, 0.36);
+    background-color: rgba(22, 24, 27, 0);
+    transition:
+      background-color 320ms ease,
+      display 320ms allow-discrete,
+      overlay 320ms allow-discrete;
+  }
+
+  .menu-dialog[open]::backdrop {
+    background-color: rgba(22, 24, 27, 0.34);
+  }
+
+  @starting-style {
+    .menu-dialog[open]::backdrop {
+      background-color: rgba(22, 24, 27, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-dialog,
+    .menu-dialog::backdrop {
+      transition: none;
+    }
   }
 
   .menu-panel {
