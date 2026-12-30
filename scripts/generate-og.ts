@@ -79,11 +79,31 @@ async function main(): Promise<void> {
   const outDir = path.join(repoRoot, 'public', 'og');
   await mkdir(outDir, { recursive: true });
 
-  // Default OG share image from Hero Slide 1
-  const defaultSrc = path.join(repoRoot, 'src', 'assets', 'hero', 'landing-01.jpg');
+  // Default OG share image from Hero Slide 1 (prefer src/assets/hero/01.jpg or first ordered hero markdown)
+  const heroDir = path.join(repoRoot, 'src', 'content', 'hero');
+  let defaultSrc = path.join(repoRoot, 'src', 'assets', 'hero', '01.jpg');
+  let defaultFx = 50;
+  let defaultFy = 44;
+  if (existsSync(heroDir)) {
+    const heroFiles = (await readdir(heroDir)).filter((f) => f.endsWith('.md')).sort();
+    const firstHero = heroFiles[0];
+    if (firstHero) {
+      const heroPath = path.join(heroDir, firstHero);
+      const heroContent = await readFile(heroPath, 'utf8');
+      const heroFm = heroContent.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+      const imgMatch = heroFm.match(/^image:\s*["']?([^"'\r\n]+)["']?/m)?.[1]?.trim();
+      const fx = Number(heroFm.match(/^[ \t]+x:\s*([0-9.]+)/m)?.[1] ?? 50);
+      const fy = Number(heroFm.match(/^[ \t]+y:\s*([0-9.]+)/m)?.[1] ?? 44);
+      if (imgMatch) {
+        defaultSrc = path.resolve(path.dirname(heroPath), imgMatch);
+      }
+      if (Number.isFinite(fx)) defaultFx = Math.min(100, Math.max(0, fx));
+      if (Number.isFinite(fy)) defaultFy = Math.min(100, Math.max(0, fy));
+    }
+  }
   if (existsSync(defaultSrc)) {
     const outPath = path.join(outDir, 'default.jpg');
-    const bytes = await generateOgJpeg(defaultSrc, outPath, 50, 44);
+    const bytes = await generateOgJpeg(defaultSrc, outPath, defaultFx, defaultFy);
     console.log(`  [ok] public/og/default.jpg (${(bytes / 1024).toFixed(1)} KB)`);
   }
 

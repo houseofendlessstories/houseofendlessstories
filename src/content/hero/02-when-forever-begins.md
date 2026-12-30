@@ -1,13 +1,14 @@
 ---
 headline: When forever begins.
 subtext: One unforgettable evening, one beautiful beginning.
-image: ../../assets/hero/landing-01.jpg
-alt: Porshia and Tanay smiling closely in front of an illuminated historic red-brick building at night
+image: ../../assets/hero/02.jpg
+alt: Vertical night portrait of Porshia and Tanay embracing in front of a glowing illuminated holiday tree
 focalPoint:
   x: 50
   y: 44
 layout: full
+fit: cover
 storySlug: porshia-tanay-proposal
-order: 1
+order: 2
 published: true
 ---

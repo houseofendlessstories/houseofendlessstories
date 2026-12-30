@@ -74,19 +74,18 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   await expect(hero.locator('[data-hero-slide]')).toHaveCount(6);
   await expect(hero.locator('.btn-primary')).toHaveCount(0);
   await expect(hero).not.toContainText('San Antonio and Austin');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="0"] .hero-headline')).toHaveText('When forever begins.');
-  // Verify Slide 2 copy edit ("Our next little chapter.") and Slide 3 subtext ("In the arms she'll always know.")
-  await expect(hero.locator('[data-hero-slide][data-slide-index="1"] .hero-headline')).toHaveText('Our next little chapter.');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-headline')).toHaveText('Her very own superhero');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-subtext')).toHaveText("In the arms she'll always know.");
-  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-link')).toHaveCount(0);
+  await expect(hero.locator('[data-hero-slide][data-slide-index="0"] .hero-headline')).toHaveText('Our next little chapter.');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="1"] .hero-headline')).toHaveText('When forever begins.');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-headline')).toHaveText('New beginnings, old traditions.');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="4"] .hero-headline')).toHaveText('Her very own superhero');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="4"] .hero-subtext')).toHaveText("In the arms she'll always know.");
 
-  // Verify full-bleed edge-to-edge hero image on mobile (zero side margins) and flush-left on desktop
+  // Verify full-bleed edge-to-edge hero image on mobile (~70-80% tall viewport presence) and flush-left on desktop
   const mediaBox = await hero.locator('[data-hero-slide][data-slide-index="0"] .hero-media').boundingBox();
   expect(mediaBox?.x ?? 999).toBeLessThanOrEqual(1);
   if (testInfo.project.name === 'mobile-390') {
     expect(Math.round(mediaBox?.width ?? 0)).toBeGreaterThanOrEqual(389);
-    expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(320);
+    expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(550);
   }
 
   // Verify updated section copy & order: The beauty in between -> A few kind words -> The occasions we hold onto -> Have a date in mind?
@@ -151,13 +150,18 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   const railY1 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
   expect(Math.abs(railY1 - railY0)).toBeLessThanOrEqual(1);
 
-  // Jump to Slide 3 (portrait full-bleed cover check) and screenshot it
+  // Jump to Slide 3 (landscape house warming crop + longest copy check) and screenshot it
   while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '03') {
     await page.locator('[data-hero-next]').click();
     await page.waitForTimeout(960);
   }
   const railY2 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
   expect(Math.abs(railY2 - railY0)).toBeLessThanOrEqual(1);
+  const slide3Fits = await page.locator('[data-hero-slide][data-slide-index="2"] .hero-copy').evaluate((el) => ({
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
+  }));
+  expect(slide3Fits.scrollHeight, `Slide 3 hero-copy clipped (${slide3Fits.scrollHeight} > ${slide3Fits.clientHeight})`).toBeLessThanOrEqual(slide3Fits.clientHeight + 1);
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `home-hero-slide3-${testInfo.project.name}.png`),
     fullPage: false,
@@ -229,13 +233,13 @@ test('stories filters sync with URL, back button works, and all stories show wit
   await page.goto('/stories/', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-story-card]:visible')).toHaveCount(6);
 
-  // Confirm exact story sequence 1..6 and active category filters
+  // Confirm exact refreshed story sequence 1..6 and active category filters
   const storyTitles = await page.locator('[data-story-card] .story-title').allTextContents();
   expect(storyTitles.map((t) => t.trim())).toEqual([
+    'Navya & Sandeep',
+    "Porshia & Tanay's Proposal",
     'A new home, blessed together',
     "Yashna's family celebration",
-    "Porshia & Tanay's Proposal",
-    'Navya & Sandeep',
     "Shridhi's Birthday",
     "Harini & Pradeep's Gender Reveal",
   ]);

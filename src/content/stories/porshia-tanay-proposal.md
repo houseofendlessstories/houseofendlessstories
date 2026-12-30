@@ -6,12 +6,16 @@ city: San Antonio, TX
 hook: Warm limestone walls, evening string lights, and the quiet moment she said yes.
 cover:
   src: ../../assets/stories/porshia-tanay-proposal/cover.jpg
-  alt: Black-and-white riverside portrait of Porshia and Tanay wearing matching hats at dusk
+  alt: Porshia and Tanay embracing warmly in front of an illuminated historic red-brick building at night
   focalPoint:
-    x: 50
-    y: 44
+    x: 48
+    y: 40
 photos:
   - src: ../../assets/stories/porshia-tanay-proposal/cover.jpg
+    alt: Porshia and Tanay embracing warmly in front of an illuminated historic red-brick building at night
+    caption: After yes.
+    presentation: letterbox
+  - src: ../../assets/stories/porshia-tanay-proposal/pt.jpg
     alt: Black-and-white riverside portrait of Porshia and Tanay wearing matching hats at dusk
   - src: ../../assets/stories/porshia-tanay-proposal/pt-02.jpg
     alt: Black-and-white vertical frame of Tanay spinning Porshia beneath night lights
@@ -33,16 +37,12 @@ photos:
     alt: Vertical candid of Porshia and Tanay sharing a quiet look beside the historic entrance
   - src: ../../assets/stories/porshia-tanay-proposal/pt-10.jpg
     alt: Vertical wide frame of Tanay kneeling once more before a grand red-brick illuminated building
-  - src: ../../assets/stories/porshia-tanay-proposal/pt-11.jpg
-    alt: Horizontal portrait of Tanay kissing Porshia's forehead in front of the glowing red-brick facade
-    caption: After yes.
-    presentation: letterbox
   - src: ../../assets/stories/porshia-tanay-proposal/pt-12.jpg
     alt: Black-and-white portrait of Porshia and Tanay embracing before the lit brick facade
   - src: ../../assets/stories/porshia-tanay-proposal/pt-13.jpg
     alt: Porshia and Tanay smiling closely in front of an illuminated historic red-brick building at night
   - src: ../../assets/stories/porshia-tanay-proposal/pt-14.jpg
-    alt: Vertical night portrait of Porshia and Tanay holding hands in front of a tall illuminated holiday tree
+    alt: Vertical night portrait of Porshia and Tanay embracing in front of a tall illuminated holiday tree
   - src: ../../assets/stories/porshia-tanay-proposal/pt-15.jpg
     alt: Close-up of Porshia's hand wearing the engagement ring resting on a wooden fence with glowing lights behind
   - src: ../../assets/stories/porshia-tanay-proposal/pt-16.jpg
@@ -60,6 +60,6 @@ photos:
   - src: ../../assets/stories/porshia-tanay-proposal/pt-22.jpg
     alt: Black-and-white horizontal profile of Porshia and Tanay looking into each other's eyes
 featured: true
-order: 3
+order: 2
 published: true
 ---

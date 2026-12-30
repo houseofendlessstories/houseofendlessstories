@@ -52,6 +52,6 @@ photos:
   - src: ../../assets/stories/house-warming-story/shw-16.jpg
     alt: Vertical portrait of a father lifting his toddler daughter inside the doorway framed by floral garlands
 featured: true
-order: 1
+order: 3
 published: true
 ---

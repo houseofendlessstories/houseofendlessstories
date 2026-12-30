@@ -16,6 +16,12 @@ const JPEG_QUALITY = 85;
  * Any unlisted top-level folder is slugified under src/assets/stories/<slug>.
  */
 const FOLDER_MAP = new Map<string, string>([
+  ['1.navya & sandeep', 'stories/navya-sandeep'],
+  ['2.porshia & tanay\'s proposal', 'stories/porshia-tanay-proposal'],
+  ['3.sagarhouse warming', 'stories/house-warming-story'],
+  ['4.yashna\'s family celebration', 'stories/birthday-story-two'],
+  ['5.shridhi\'s birthday', 'stories/birthday-story-one'],
+  ['6.harini & pradeep\'s gender reveal', 'stories/harini-pradeep-gender-reveal'],
   ['sagarhouse warming', 'stories/house-warming-story'],
   ["yashna's family celebration", 'stories/birthday-story-two'],
   ["porshia & tanay's proposal", 'stories/porshia-tanay-proposal'],

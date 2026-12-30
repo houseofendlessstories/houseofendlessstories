@@ -470,7 +470,7 @@ const paddedTotal = String(total).padStart(2, '0');
 
   .full-frame {
     width: 100%;
-    height: clamp(360px, 52svh, 470px);
+    height: clamp(340px, calc(100svh - var(--header-height) - 8.5rem - 56px), 680px);
     overflow: hidden;
     background-color: var(--color-bg);
   }
@@ -500,7 +500,7 @@ const paddedTotal = String(total).padStart(2, '0');
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.25rem;
-    height: clamp(360px, 52svh, 470px);
+    height: clamp(340px, calc(100svh - var(--header-height) - 8.5rem - 56px), 680px);
     background-color: var(--color-bg);
   }
 
@@ -518,34 +518,34 @@ const paddedTotal = String(total).padStart(2, '0');
     pointer-events: none;
   }
 
-  /* Locked copy band height on mobile so control rail stays at the EXACT same Y coordinate */
+  /* Locked compact quote strip on mobile so photo stage fills ~75-80% of hero area and controls never jump */
   .hero-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: var(--space-2);
-    height: 14.5rem;
-    padding: var(--space-4) var(--gutter) var(--space-3);
+    gap: 0.25rem;
+    height: 8.5rem;
+    padding: 0.75rem var(--gutter) 0.125rem;
     background-color: var(--color-bg);
   }
 
   .hero-headline {
     font-family: var(--font-display);
-    font-size: clamp(1.85rem, 7.2vw, 2.3rem);
+    font-size: clamp(1.42rem, 5.6vw, 1.85rem);
     font-weight: 400;
     font-optical-sizing: auto;
-    line-height: 1.06;
-    letter-spacing: -0.024em;
-    max-width: 16ch;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    max-width: 24ch;
   }
 
   .hero-subtext {
     font-family: var(--font-body);
-    font-size: var(--text-base);
-    line-height: 1.56;
+    font-size: 0.9375rem;
+    line-height: 1.38;
     color: var(--color-slate);
-    max-width: 40ch;
+    max-width: 44ch;
   }
 
   .hero-link {
@@ -664,7 +664,7 @@ const paddedTotal = String(total).padStart(2, '0');
     }
 
     .hero-slide {
-      grid-template-columns: minmax(0, 1.82fr) minmax(360px, 1fr);
+      grid-template-columns: minmax(0, 1.38fr) minmax(380px, 1fr);
       grid-template-rows: 1fr;
       height: calc(100svh - var(--header-height) - 68px);
       min-height: 520px;
@@ -718,8 +718,13 @@ const paddedTotal = String(total).padStart(2, '0');
 
   /* Extra comfort on 320px narrow phones */
   @media (max-width: 359px) {
+    .full-frame,
+    .diptych-grid {
+      height: clamp(320px, calc(100svh - var(--header-height) - 9.75rem - 56px), 640px);
+    }
+
     .hero-copy {
-      height: 16.5rem;
+      height: 9.75rem;
     }
   }
 </style>

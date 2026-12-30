@@ -1,12 +1,13 @@
 ---
 headline: A surprise worth celebrating.
 subtext: The joy of discovering who joins the family next.
-image: ../../assets/hero/landing-04.jpg
-alt: Harini and Pradeep laughing behind the cake table as two giant inflatable baby costumes hug playfully
+image: ../../assets/hero/04.jpg
+alt: Vertical portrait of Harini in pink and Pradeep in white smiling inside a warm wood-lined hallway
 focalPoint:
-  x: 45
-  y: 42
+  x: 50
+  y: 30
 layout: full
+fit: cover
 storySlug: harini-pradeep-gender-reveal
 order: 4
 published: true

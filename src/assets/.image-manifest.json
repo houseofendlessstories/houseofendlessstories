@@ -3,278 +3,18 @@
   "maxLongEdge": 2400,
   "jpegQuality": 85,
   "entries": {
-    "stories/harini-pradeep-gender-reveal/cover.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/Cover.jpg",
-      "sourceBytes": 9245617,
-      "sourceSha256": "69c75b1627cef0a07b7fab1af9a5aa8c55f03d768686b30923d2ff5d59f3deca",
-      "outputRel": "stories/harini-pradeep-gender-reveal/cover.jpg",
-      "outputBytes": 524976,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-02.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (2).jpg",
-      "sourceBytes": 9213448,
-      "sourceSha256": "fde2f317a8bfd9d77ebc716616c6567a8bcd9d9392b15035e1968fd3ed17dc45",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-02.jpg",
-      "outputBytes": 460972,
-      "width": 1592,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-03.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (3).jpg",
-      "sourceBytes": 7316839,
-      "sourceSha256": "c0e2856424de2227c001f1c65fb7593d2cdafe701ba4dcd849e7305d56cab2a9",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-03.jpg",
-      "outputBytes": 434572,
-      "width": 1590,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-04.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (4).jpg",
-      "sourceBytes": 7918511,
-      "sourceSha256": "42076b9c60cb71d3ab7a5c9b9efa470e886e1f816a17ce3726209fa1d098f7ab",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-04.jpg",
-      "outputBytes": 373755,
-      "width": 1470,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-06.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (6).jpg",
-      "sourceBytes": 8494894,
-      "sourceSha256": "44cbe1cd313b09c0df42c7e0a0aa84c3da85129202a7cfe4d532524ddd7763f7",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-06.jpg",
-      "outputBytes": 446207,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-08.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (8).jpg",
-      "sourceBytes": 7762116,
-      "sourceSha256": "e243b44adf76c827ce804226aede4034d9a89a714b43859c8149c7991564c14c",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-08.jpg",
-      "outputBytes": 704736,
-      "width": 2400,
-      "height": 1612,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-09.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (9).jpg",
-      "sourceBytes": 7792669,
-      "sourceSha256": "9367e75d5d29695bd25289970a60f0a91903def9a596cf5682009dd5016bed9f",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-09.jpg",
-      "outputBytes": 606601,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-10.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (10).jpg",
-      "sourceBytes": 9599628,
-      "sourceSha256": "4d18da406a5700a76af3effe154bfb7f7dedc9da2bdf005b6d05d2b3fbca794d",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-10.jpg",
-      "outputBytes": 218299,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-11.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (11).jpg",
-      "sourceBytes": 7511801,
-      "sourceSha256": "0d1234c8d8c6cc991216c6ab7eb78eb27518ae829447e533081fafec3785096b",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-11.jpg",
-      "outputBytes": 543985,
-      "width": 1918,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-12.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (12).jpg",
-      "sourceBytes": 7229439,
-      "sourceSha256": "95288c64b6c629612004543013704fe61e5403cc2c8c500545ed52579d71fc19",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-12.jpg",
-      "outputBytes": 516813,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-13.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (13).jpg",
-      "sourceBytes": 8809334,
-      "sourceSha256": "b327a9b60a89d792f1c82bfa7ab4f6b66676aad0d3de8c828cdf1b70ba070e5d",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-13.jpg",
-      "outputBytes": 653112,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-14.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (14).jpg",
-      "sourceBytes": 7781311,
-      "sourceSha256": "29b2e38e77fa9861212ca0de0f47840d1a08d1a4fa2120e8cf4df1e93d1682d6",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-14.jpg",
-      "outputBytes": 571409,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-15.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (15).jpg",
-      "sourceBytes": 8283780,
-      "sourceSha256": "eb8c22e83864702ed5adabb9d5c734c7c8d0d9ee86cd91e93d174e51bfce759c",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-15.jpg",
-      "outputBytes": 394816,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-16.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (16).jpg",
-      "sourceBytes": 9749533,
-      "sourceSha256": "db9791eda1cc5bb9971834d89fae7c48185f4be0adb3e98ef17889b9b0ee89a8",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-16.jpg",
-      "outputBytes": 372463,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-17.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (17).jpg",
-      "sourceBytes": 7738140,
-      "sourceSha256": "cf43a40f48090cd73d8b5a9baa5f9930a860c1857506bc61f5e9a424f817b14f",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-17.jpg",
-      "outputBytes": 554977,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-18.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (18).jpg",
-      "sourceBytes": 7770901,
-      "sourceSha256": "b3dc72a65bae9536fe91306a4cbdd454977aabce923feaa60761f6b432950dec",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-18.jpg",
-      "outputBytes": 560655,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-19.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (19).jpg",
-      "sourceBytes": 9008558,
-      "sourceSha256": "cc39dcc2d07d442b382e59927adc3743fce72fe441767ebd4b57fc92d06afd85",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-19.jpg",
-      "outputBytes": 566666,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-20.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (20).jpg",
-      "sourceBytes": 7252278,
-      "sourceSha256": "559cd106ffa630d05b11dbf59b6bfe4fe66d709653ea898805f3f3c847c243ad",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-20.jpg",
-      "outputBytes": 700053,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-22.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (22).jpg",
-      "sourceBytes": 10124201,
-      "sourceSha256": "17613da73e5db1fa8b18f8d383cf16a3fc1a0e2e91433109a6c5a244c480a1d6",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-22.jpg",
-      "outputBytes": 887818,
-      "width": 2400,
-      "height": 1676,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-23.jpg": {
-      "sourceRel": "Harini & Pradeep's Gender Reveal/HP (23).jpg",
-      "sourceBytes": 8403825,
-      "sourceSha256": "ddc02fb485ee87b72c4fde9e7f432ff9d9c8581812740cc22d253e3bd808c69d",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-23.jpg",
-      "outputBytes": 461149,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "hero/landing-01.jpg": {
-      "sourceRel": "LandingPage/Landing (1).jpg",
-      "sourceBytes": 7639761,
-      "sourceSha256": "4ef8549865af75c3c9e53e81bb128c70739ff3ba419107377d501707ae4f44bf",
-      "outputRel": "hero/landing-01.jpg",
-      "outputBytes": 410384,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "hero/landing-02.jpg": {
-      "sourceRel": "LandingPage/Landing (2).jpg",
+    "stories/navya-sandeep/cover.jpg": {
+      "sourceRel": "1.Navya & Sandeep/Cover.jpg",
       "sourceBytes": 12287812,
       "sourceSha256": "4d3b2d1fcb18c6e39521cbbbdacfd120538d37ae3038c7c145a1c37d05d72ecd",
-      "outputRel": "hero/landing-02.jpg",
+      "outputRel": "stories/navya-sandeep/cover.jpg",
       "outputBytes": 391505,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "hero/landing-03.jpg": {
-      "sourceRel": "LandingPage/Landing (3).jpg",
-      "sourceBytes": 4967766,
-      "sourceSha256": "37fa3e7566fb5fd1c0b9fdff8a53213ce0788478630b9b3067bf57dd04acb1ed",
-      "outputRel": "hero/landing-03.jpg",
-      "outputBytes": 279945,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "hero/landing-04.jpg": {
-      "sourceRel": "LandingPage/Landing (4).jpg",
-      "sourceBytes": 8809334,
-      "sourceSha256": "b327a9b60a89d792f1c82bfa7ab4f6b66676aad0d3de8c828cdf1b70ba070e5d",
-      "outputRel": "hero/landing-04.jpg",
-      "outputBytes": 653112,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "hero/landing-05.jpg": {
-      "sourceRel": "LandingPage/Landing (5).jpg",
-      "sourceBytes": 10666000,
-      "sourceSha256": "6a221cec7ae756fb87c68089e62dc463d44a67ae35d213cd4fa54ce4b5c060c8",
-      "outputRel": "hero/landing-05.jpg",
-      "outputBytes": 391324,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "hero/landing-06.jpg": {
-      "sourceRel": "LandingPage/Landing (6).jpg",
-      "sourceBytes": 11134171,
-      "sourceSha256": "9415487676ca954933ef757df2c47571f2b11507e476e2347e7896b6a7022396",
-      "outputRel": "hero/landing-06.jpg",
-      "outputBytes": 338453,
-      "width": 2400,
-      "height": 1351,
-      "orientation": "landscape"
-    },
-    "stories/navya-sandeep/cover.jpg": {
-      "sourceRel": "Navya & Sandeep/Cover.jpg",
-      "sourceBytes": 7387675,
-      "sourceSha256": "b0d1f6abf1823fa00621e45060b0df35d9eed5d40f760c30e692868caa66488c",
-      "outputRel": "stories/navya-sandeep/cover.jpg",
-      "outputBytes": 337789,
-      "width": 1350,
-      "height": 2400,
-      "orientation": "portrait"
-    },
     "stories/navya-sandeep/ns-01.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (1).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (1).jpg",
       "sourceBytes": 16661062,
       "sourceSha256": "7ccc275bd299205d0eb614882c5ca0fd0ab36057e9f0be8a6f12492273591c7c",
       "outputRel": "stories/navya-sandeep/ns-01.jpg",
@@ -284,7 +24,7 @@
       "orientation": "portrait"
     },
     "stories/navya-sandeep/ns-02.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (2).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (2).jpg",
       "sourceBytes": 15577760,
       "sourceSha256": "19ed8c402e63cce7cd27baeb535eb70db475f97b2ff2e6cffe3d5065f599a637",
       "outputRel": "stories/navya-sandeep/ns-02.jpg",
@@ -293,18 +33,8 @@
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/navya-sandeep/ns-03.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (3).jpg",
-      "sourceBytes": 12287812,
-      "sourceSha256": "4d3b2d1fcb18c6e39521cbbbdacfd120538d37ae3038c7c145a1c37d05d72ecd",
-      "outputRel": "stories/navya-sandeep/ns-03.jpg",
-      "outputBytes": 391505,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
     "stories/navya-sandeep/ns-04.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (4).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (4).jpg",
       "sourceBytes": 15073920,
       "sourceSha256": "67cf977d33e9e8f39a0694461044ad646ffe79fa21b95bfe90bfd940edda9831",
       "outputRel": "stories/navya-sandeep/ns-04.jpg",
@@ -314,7 +44,7 @@
       "orientation": "portrait"
     },
     "stories/navya-sandeep/ns-05.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (5).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (5).jpg",
       "sourceBytes": 15115292,
       "sourceSha256": "750565435d723ccfbbda39c43f25016647943b3123cd48ce65c277e506289f7a",
       "outputRel": "stories/navya-sandeep/ns-05.jpg",
@@ -324,7 +54,7 @@
       "orientation": "portrait"
     },
     "stories/navya-sandeep/ns-06.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (6).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (6).jpg",
       "sourceBytes": 14054563,
       "sourceSha256": "21ae0f8e8d0136b45c07d409448b226a66ef520b1d3d3f72ddcb2c11ad34c31f",
       "outputRel": "stories/navya-sandeep/ns-06.jpg",
@@ -334,7 +64,7 @@
       "orientation": "portrait"
     },
     "stories/navya-sandeep/ns-07.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (7).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (7).jpg",
       "sourceBytes": 15800821,
       "sourceSha256": "84f3d81618b91a081c4006f2e9d50f2fcf66ab9cf20383187007a28bd1c292f7",
       "outputRel": "stories/navya-sandeep/ns-07.jpg",
@@ -344,7 +74,7 @@
       "orientation": "portrait"
     },
     "stories/navya-sandeep/ns-08.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (8).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (8).jpg",
       "sourceBytes": 13567279,
       "sourceSha256": "e3f201038a1f923834a7d0c715f7f30c86432b63588969eea8709494b27116bf",
       "outputRel": "stories/navya-sandeep/ns-08.jpg",
@@ -354,7 +84,7 @@
       "orientation": "portrait"
     },
     "stories/navya-sandeep/ns-09.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (9).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (9).jpg",
       "sourceBytes": 15372043,
       "sourceSha256": "489364dce5d7327c89cb06556e3994c9367c42dce5275499bd7b1d0e6640a52a",
       "outputRel": "stories/navya-sandeep/ns-09.jpg",
@@ -364,7 +94,7 @@
       "orientation": "landscape"
     },
     "stories/navya-sandeep/ns-10.jpg": {
-      "sourceRel": "Navya & Sandeep/NS (10).jpg",
+      "sourceRel": "1.Navya & Sandeep/NS (10).jpg",
       "sourceBytes": 15942035,
       "sourceSha256": "cec691ea7978e8bbd2f55e13d19a6a90f29da2694d12f4f1d7760e11cf1eb826",
       "outputRel": "stories/navya-sandeep/ns-10.jpg",
@@ -373,18 +103,28 @@
       "height": 2400,
       "orientation": "portrait"
     },
+    "stories/navya-sandeep/ns.jpg": {
+      "sourceRel": "1.Navya & Sandeep/NS.jpg",
+      "sourceBytes": 7387675,
+      "sourceSha256": "b0d1f6abf1823fa00621e45060b0df35d9eed5d40f760c30e692868caa66488c",
+      "outputRel": "stories/navya-sandeep/ns.jpg",
+      "outputBytes": 337789,
+      "width": 1350,
+      "height": 2400,
+      "orientation": "portrait"
+    },
     "stories/porshia-tanay-proposal/cover.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/cover.jpg",
-      "sourceBytes": 8875750,
-      "sourceSha256": "049884ec089b883e67f4272fc50c46c54b49f74ba49682655d6bcfe6030a331e",
+      "sourceRel": "2.Porshia & Tanay's Proposal/Cover.jpg",
+      "sourceBytes": 6822598,
+      "sourceSha256": "1a49a62fc2b1cfd45dd7871f15e8427294ae41cab26f975db2c6bede14e75909",
       "outputRel": "stories/porshia-tanay-proposal/cover.jpg",
-      "outputBytes": 394559,
+      "outputBytes": 456130,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-02.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (2).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (2).jpg",
       "sourceBytes": 6285646,
       "sourceSha256": "e3b41fb440e8a11eb8a07c160a15eb3c550f5f531be88e6ea9ee18fb61f168ed",
       "outputRel": "stories/porshia-tanay-proposal/pt-02.jpg",
@@ -394,7 +134,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-03.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (3).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (3).jpg",
       "sourceBytes": 8511103,
       "sourceSha256": "b7693f8e1d7395960517271b58bc195db08b038053f568b69589b81714458d55",
       "outputRel": "stories/porshia-tanay-proposal/pt-03.jpg",
@@ -404,7 +144,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-04.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (4).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (4).jpg",
       "sourceBytes": 7557256,
       "sourceSha256": "ee4e264e90ed246e7f7bfb0bfabec500e11421e01e42783518d084b1c3c9b356",
       "outputRel": "stories/porshia-tanay-proposal/pt-04.jpg",
@@ -414,7 +154,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-05.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (5).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (5).jpg",
       "sourceBytes": 7301527,
       "sourceSha256": "89b0390d7924cba0ee888757395cc1955077192fb186252d1b433fa816a9d9d5",
       "outputRel": "stories/porshia-tanay-proposal/pt-05.jpg",
@@ -424,7 +164,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-06.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (6).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (6).jpg",
       "sourceBytes": 8408748,
       "sourceSha256": "1cef24fb1a5ba9ce9722e7a21adf76c529b40b5588c5769c56dcd3a4bc600ec8",
       "outputRel": "stories/porshia-tanay-proposal/pt-06.jpg",
@@ -434,7 +174,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-07.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (7).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (7).jpg",
       "sourceBytes": 5772779,
       "sourceSha256": "4a98a189460075e3a68f33df460c7d5a29becb2f37436ebbf8b46168a53fa3ec",
       "outputRel": "stories/porshia-tanay-proposal/pt-07.jpg",
@@ -444,7 +184,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-08.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (8).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (8).jpg",
       "sourceBytes": 9447982,
       "sourceSha256": "75a8d0bc76112ba1a1b2a235ed99d0cbb5932ff9e38d6c39d33f9ca131598d07",
       "outputRel": "stories/porshia-tanay-proposal/pt-08.jpg",
@@ -454,7 +194,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-09.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (9).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (9).jpg",
       "sourceBytes": 9399564,
       "sourceSha256": "59c52eaa2535b88e2f96a71b063d10a04a3289491ff03445244f2cada213f6c1",
       "outputRel": "stories/porshia-tanay-proposal/pt-09.jpg",
@@ -464,7 +204,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-10.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (10).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (10).jpg",
       "sourceBytes": 10001243,
       "sourceSha256": "7c9f68bac30edece68e413e2389fcedc507244edafad6f1c97db617fbb4d8828",
       "outputRel": "stories/porshia-tanay-proposal/pt-10.jpg",
@@ -473,18 +213,8 @@
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pt-11.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (11).jpg",
-      "sourceBytes": 6822598,
-      "sourceSha256": "1a49a62fc2b1cfd45dd7871f15e8427294ae41cab26f975db2c6bede14e75909",
-      "outputRel": "stories/porshia-tanay-proposal/pt-11.jpg",
-      "outputBytes": 456130,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
     "stories/porshia-tanay-proposal/pt-12.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (12).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (12).jpg",
       "sourceBytes": 8567433,
       "sourceSha256": "d84123e77e5b33bf68cba661e3066801027019658394e42bec385698b24ccd1d",
       "outputRel": "stories/porshia-tanay-proposal/pt-12.jpg",
@@ -494,7 +224,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-13.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (13).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (13).jpg",
       "sourceBytes": 7639761,
       "sourceSha256": "4ef8549865af75c3c9e53e81bb128c70739ff3ba419107377d501707ae4f44bf",
       "outputRel": "stories/porshia-tanay-proposal/pt-13.jpg",
@@ -504,7 +234,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-14.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (14).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (14).jpg",
       "sourceBytes": 7795933,
       "sourceSha256": "a3c01ee6c18cbad6f14cab46a2a08312a0e995dbdbc6a14c21e6dc70ea5abbae",
       "outputRel": "stories/porshia-tanay-proposal/pt-14.jpg",
@@ -514,7 +244,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-15.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (15).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (15).jpg",
       "sourceBytes": 7381378,
       "sourceSha256": "95d5a38c52ab2f29a9b5bc984f1c3c7a5164b476f54a70dcde3486756ceafbc5",
       "outputRel": "stories/porshia-tanay-proposal/pt-15.jpg",
@@ -524,7 +254,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-16.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (16).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (16).jpg",
       "sourceBytes": 7707936,
       "sourceSha256": "23bfe88e0c092a706b200a511edd83bd722a795e184fcd943192d4213cd2a3fa",
       "outputRel": "stories/porshia-tanay-proposal/pt-16.jpg",
@@ -534,7 +264,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-17.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (17).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (17).jpg",
       "sourceBytes": 5516030,
       "sourceSha256": "157ddf4b2411941cfce03006aab14cdd7704ff4cabe35900673d2c838a060a9e",
       "outputRel": "stories/porshia-tanay-proposal/pt-17.jpg",
@@ -544,7 +274,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-18.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (18).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (18).jpg",
       "sourceBytes": 6375703,
       "sourceSha256": "b11e6c80932d9eff636d24b8bc2c9c9dc0c30b8d842f16fcd2d97834002d1c38",
       "outputRel": "stories/porshia-tanay-proposal/pt-18.jpg",
@@ -554,7 +284,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-19.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (19).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (19).jpg",
       "sourceBytes": 6992722,
       "sourceSha256": "b1c671ed9a10d14939534341816ffa5bb494235ae656fe263106083606a37638",
       "outputRel": "stories/porshia-tanay-proposal/pt-19.jpg",
@@ -564,7 +294,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-20.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (20).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (20).jpg",
       "sourceBytes": 7265741,
       "sourceSha256": "d7cfc2af0294b6f0ba8df250f3ce887ef4858711d595e5a2b3b6f2ac8e4a433d",
       "outputRel": "stories/porshia-tanay-proposal/pt-20.jpg",
@@ -574,7 +304,7 @@
       "orientation": "landscape"
     },
     "stories/porshia-tanay-proposal/pt-21.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (21).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (21).jpg",
       "sourceBytes": 7309113,
       "sourceSha256": "e7b3b6d73e82d4435d546696bfc21cdc86df4eeb307adfdb840e7da0d14e0991",
       "outputRel": "stories/porshia-tanay-proposal/pt-21.jpg",
@@ -584,7 +314,7 @@
       "orientation": "portrait"
     },
     "stories/porshia-tanay-proposal/pt-22.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PT (22).jpg",
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT (22).jpg",
       "sourceBytes": 4156175,
       "sourceSha256": "cf2e19459398400462fbd2efce11c669a4850c8da8f535741ad30dd762ba040f",
       "outputRel": "stories/porshia-tanay-proposal/pt-22.jpg",
@@ -593,8 +323,18 @@
       "height": 1600,
       "orientation": "landscape"
     },
+    "stories/porshia-tanay-proposal/pt.jpg": {
+      "sourceRel": "2.Porshia & Tanay's Proposal/PT.jpg",
+      "sourceBytes": 8875750,
+      "sourceSha256": "049884ec089b883e67f4272fc50c46c54b49f74ba49682655d6bcfe6030a331e",
+      "outputRel": "stories/porshia-tanay-proposal/pt.jpg",
+      "outputBytes": 394559,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
     "stories/house-warming-story/cover.jpg": {
-      "sourceRel": "SagarHouse Warming/Cover.jpg",
+      "sourceRel": "3.SagarHouse Warming/Cover.jpg",
       "sourceBytes": 3592873,
       "sourceSha256": "75944da6cfe2ec74bd0be6892941be1a01780a879b1abf204b40e0dd79b20e1b",
       "outputRel": "stories/house-warming-story/cover.jpg",
@@ -604,7 +344,7 @@
       "orientation": "square"
     },
     "stories/house-warming-story/shw-01.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (1).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (1).jpg",
       "sourceBytes": 11134171,
       "sourceSha256": "9415487676ca954933ef757df2c47571f2b11507e476e2347e7896b6a7022396",
       "outputRel": "stories/house-warming-story/shw-01.jpg",
@@ -614,7 +354,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-02.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (2).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (2).jpg",
       "sourceBytes": 26999892,
       "sourceSha256": "a90f73dbdc40bd7336af118e3c7cf3b5626d5d9802632e9fe3482c1925e331e2",
       "outputRel": "stories/house-warming-story/shw-02.jpg",
@@ -624,7 +364,7 @@
       "orientation": "portrait"
     },
     "stories/house-warming-story/shw-03.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (3).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (3).jpg",
       "sourceBytes": 19988265,
       "sourceSha256": "6fb41fd54b94e0a02c81abea07e8dac432aa5589df5b30f572f930e6b9f38d6e",
       "outputRel": "stories/house-warming-story/shw-03.jpg",
@@ -634,7 +374,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-04.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (4).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (4).jpg",
       "sourceBytes": 6441297,
       "sourceSha256": "7327d8ca4bab735b305220818aaf7c17f2819dd6e3a57b649e43667589687f67",
       "outputRel": "stories/house-warming-story/shw-04.jpg",
@@ -644,7 +384,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-05.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (5).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (5).jpg",
       "sourceBytes": 14590095,
       "sourceSha256": "054b21418b4f28b98605b6ff8ba2d3944768c8ee886b100d0acf6a128d7cf034",
       "outputRel": "stories/house-warming-story/shw-05.jpg",
@@ -654,7 +394,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-06.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (6).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (6).jpg",
       "sourceBytes": 15459192,
       "sourceSha256": "831516322a03ba3bc1c9de5fba0598a809f3fcffff3cfd135e469a0cd1df3b77",
       "outputRel": "stories/house-warming-story/shw-06.jpg",
@@ -664,7 +404,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-07.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (7).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (7).jpg",
       "sourceBytes": 12876272,
       "sourceSha256": "94f2ebeef2464225a2545ecef06b1431e9ef35329d24a06dc60f7cfec224598b",
       "outputRel": "stories/house-warming-story/shw-07.jpg",
@@ -674,7 +414,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-08.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (8).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (8).jpg",
       "sourceBytes": 20267800,
       "sourceSha256": "ee32bf34593e920dc914273bf8d336de9e645fd725eb24f170f896512f4d8182",
       "outputRel": "stories/house-warming-story/shw-08.jpg",
@@ -684,7 +424,7 @@
       "orientation": "portrait"
     },
     "stories/house-warming-story/shw-09.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (9).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (9).jpg",
       "sourceBytes": 8481216,
       "sourceSha256": "e2a43e5645ac260cc7a2251f789600e9e4cf8eb80ca35cee4acad66ae46de3ad",
       "outputRel": "stories/house-warming-story/shw-09.jpg",
@@ -694,7 +434,7 @@
       "orientation": "portrait"
     },
     "stories/house-warming-story/shw-10.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (10).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (10).jpg",
       "sourceBytes": 10701126,
       "sourceSha256": "bd4cc04195e410faddbe81093f5dd862c1b190781e03f01710507f41c7df32d1",
       "outputRel": "stories/house-warming-story/shw-10.jpg",
@@ -704,7 +444,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-11.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (11).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (11).jpg",
       "sourceBytes": 4954475,
       "sourceSha256": "93545c3604792412c25df0b695249fdf8be1809dfced01f653526eba533f264d",
       "outputRel": "stories/house-warming-story/shw-11.jpg",
@@ -714,7 +454,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-12.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (12).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (12).jpg",
       "sourceBytes": 7471888,
       "sourceSha256": "800fa1333881ae07f2dc33e326eea41be2914239d96efb88e9fa82c2e2befd6b",
       "outputRel": "stories/house-warming-story/shw-12.jpg",
@@ -724,7 +464,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-13.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (13).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (13).jpg",
       "sourceBytes": 8596955,
       "sourceSha256": "dd3b826b97bf8bc5cea97097724b565e4186ea0d2259e157e5e6c404959da8fc",
       "outputRel": "stories/house-warming-story/shw-13.jpg",
@@ -734,7 +474,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-14.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (14).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (14).jpg",
       "sourceBytes": 6112161,
       "sourceSha256": "ab1f7d3c6592e556016fe36ef1b73cdbe4e610b1b4cd1b404b354723afddd8aa",
       "outputRel": "stories/house-warming-story/shw-14.jpg",
@@ -744,7 +484,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-15.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (15).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (15).jpg",
       "sourceBytes": 5965133,
       "sourceSha256": "babd4e6926b69f599cfc29efb0022b0ec5a20dc37aaa79e0a694a3ce9a4f12d6",
       "outputRel": "stories/house-warming-story/shw-15.jpg",
@@ -754,7 +494,7 @@
       "orientation": "landscape"
     },
     "stories/house-warming-story/shw-16.jpg": {
-      "sourceRel": "SagarHouse Warming/SHW (16).jpg",
+      "sourceRel": "3.SagarHouse Warming/SHW (16).jpg",
       "sourceBytes": 2982332,
       "sourceSha256": "8dcd61efe0395b0891dde7857d39faa2b75e913f5761dde0186904e118284e72",
       "outputRel": "stories/house-warming-story/shw-16.jpg",
@@ -763,168 +503,8 @@
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/birthday-story-one/birthday-01.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (1).jpg",
-      "sourceBytes": 14924659,
-      "sourceSha256": "70ac4411aec1a12cde9d1439576f3ebd14a5935ff5c013cb4fa968f0ca5e7632",
-      "outputRel": "stories/birthday-story-one/birthday-01.jpg",
-      "outputBytes": 306885,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-02.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (2).jpg",
-      "sourceBytes": 10666000,
-      "sourceSha256": "6a221cec7ae756fb87c68089e62dc463d44a67ae35d213cd4fa54ce4b5c060c8",
-      "outputRel": "stories/birthday-story-one/birthday-02.jpg",
-      "outputBytes": 391324,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-13.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (13).jpg",
-      "sourceBytes": 9458664,
-      "sourceSha256": "5ad567f781941bf5a32a4aa330ec14704cc5565e9cda1e5886544edab86f98f5",
-      "outputRel": "stories/birthday-story-one/birthday-13.jpg",
-      "outputBytes": 420885,
-      "width": 2400,
-      "height": 1601,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-15.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (15).jpg",
-      "sourceBytes": 14318081,
-      "sourceSha256": "3e03ae723778477d54f26b0b36aa5fea22ebf3d80cdee04e6a54c682f410b0b3",
-      "outputRel": "stories/birthday-story-one/birthday-15.jpg",
-      "outputBytes": 413711,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-16.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (16).jpg",
-      "sourceBytes": 15151534,
-      "sourceSha256": "51513b0ab2e636885c7d9a110dab39766d71056b664505125c9f0268f3694235",
-      "outputRel": "stories/birthday-story-one/birthday-16.jpg",
-      "outputBytes": 469594,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-17.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (17).jpg",
-      "sourceBytes": 13856000,
-      "sourceSha256": "33b949d8d201e31728610fc86cc880564473f30542f39882c0c255b334ab0bd5",
-      "outputRel": "stories/birthday-story-one/birthday-17.jpg",
-      "outputBytes": 404796,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/birthday-story-one/birthday-18.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (18).jpg",
-      "sourceBytes": 3601013,
-      "sourceSha256": "5d40ee35f128d4d1243d287c3762388b80bfd659643fa11864ee9e9f6deb3b09",
-      "outputRel": "stories/birthday-story-one/birthday-18.jpg",
-      "outputBytes": 295732,
-      "width": 2240,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/birthday-story-one/birthday-19.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (19).jpg",
-      "sourceBytes": 15104891,
-      "sourceSha256": "412328f0943e193edb18b8e6cc1eac257129e78983937272e7adf8ce1cfe7824",
-      "outputRel": "stories/birthday-story-one/birthday-19.jpg",
-      "outputBytes": 336141,
-      "width": 2400,
-      "height": 1533,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-20.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (20).jpg",
-      "sourceBytes": 13388267,
-      "sourceSha256": "5685f442c5e8d8c504d1d3e4f5f677a11941d5f22512f2f48102d32681a9b10c",
-      "outputRel": "stories/birthday-story-one/birthday-20.jpg",
-      "outputBytes": 352288,
-      "width": 2400,
-      "height": 1676,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-21.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (21).jpg",
-      "sourceBytes": 18043670,
-      "sourceSha256": "e28ea3917926d85dad5dce41f130bc7f5c9f2a3f04151adba43b00652b59efd1",
-      "outputRel": "stories/birthday-story-one/birthday-21.jpg",
-      "outputBytes": 442784,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/birthday-story-one/birthday-22.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (22).jpg",
-      "sourceBytes": 10843294,
-      "sourceSha256": "257c4ce3dbe9823b2bdc35de2f0cb8472531fe66894c1f03f7e929938f63fa1d",
-      "outputRel": "stories/birthday-story-one/birthday-22.jpg",
-      "outputBytes": 319663,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/birthday-story-one/birthday-23.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (23).jpg",
-      "sourceBytes": 10759837,
-      "sourceSha256": "b8d2916e5371f76223c63b61645d58b7fd052d8b8f1c33d2f50a9843792218ca",
-      "outputRel": "stories/birthday-story-one/birthday-23.jpg",
-      "outputBytes": 426240,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-24.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (24).jpg",
-      "sourceBytes": 11426498,
-      "sourceSha256": "eb199cc98c1be1b87dcb23ce5fcaf5b4ada1cc35714805f9d109976f215e69c7",
-      "outputRel": "stories/birthday-story-one/birthday-24.jpg",
-      "outputBytes": 346398,
-      "width": 2400,
-      "height": 1700,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-25.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (25).jpg",
-      "sourceBytes": 8824309,
-      "sourceSha256": "730fb8357d0163defbb049885f01a6e37a5871006bb051125905049977482dfb",
-      "outputRel": "stories/birthday-story-one/birthday-25.jpg",
-      "outputBytes": 258058,
-      "width": 2400,
-      "height": 1350,
-      "orientation": "landscape"
-    },
-    "stories/birthday-story-one/birthday-26.jpg": {
-      "sourceRel": "Shridhi's Birthday/birthday (26).jpg",
-      "sourceBytes": 13356490,
-      "sourceSha256": "ce6dd4f32ae8fea4d6030b5c9decc245cca6ba332d6b921a79c394e94cf1b282",
-      "outputRel": "stories/birthday-story-one/birthday-26.jpg",
-      "outputBytes": 264390,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/birthday-story-one/cover.jpg": {
-      "sourceRel": "Shridhi's Birthday/Cover.jpg",
-      "sourceBytes": 6582324,
-      "sourceSha256": "daea076a311e6a05b91e5119bc89122ce4a789139d92760dfa5a2ff6f155d188",
-      "outputRel": "stories/birthday-story-one/cover.jpg",
-      "outputBytes": 314970,
-      "width": 2400,
-      "height": 1672,
-      "orientation": "landscape"
-    },
     "stories/birthday-story-two/birthday-01.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (1).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (1).jpg",
       "sourceBytes": 4967766,
       "sourceSha256": "37fa3e7566fb5fd1c0b9fdff8a53213ce0788478630b9b3067bf57dd04acb1ed",
       "outputRel": "stories/birthday-story-two/birthday-01.jpg",
@@ -934,7 +514,7 @@
       "orientation": "portrait"
     },
     "stories/birthday-story-two/birthday-02.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (2).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (2).jpg",
       "sourceBytes": 14776949,
       "sourceSha256": "c32747ada47a20e3da078be26f97b2703f220182532a5f54dc20eb5c43afba66",
       "outputRel": "stories/birthday-story-two/birthday-02.jpg",
@@ -944,7 +524,7 @@
       "orientation": "landscape"
     },
     "stories/birthday-story-two/birthday-03.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (3).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (3).jpg",
       "sourceBytes": 7968418,
       "sourceSha256": "71d6b8ba66cc604c100c0aba00e2ef10f59bc927332b9c17d88b8e8f7383934b",
       "outputRel": "stories/birthday-story-two/birthday-03.jpg",
@@ -954,7 +534,7 @@
       "orientation": "portrait"
     },
     "stories/birthday-story-two/birthday-04.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (4).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (4).jpg",
       "sourceBytes": 5405898,
       "sourceSha256": "d4ce0e2b6984e160979b1ef661f6a24068bd7d8be432fe48299c1df001d21c9e",
       "outputRel": "stories/birthday-story-two/birthday-04.jpg",
@@ -964,7 +544,7 @@
       "orientation": "portrait"
     },
     "stories/birthday-story-two/birthday-05.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (5).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (5).jpg",
       "sourceBytes": 4138084,
       "sourceSha256": "53065c9a6c3db7b1abfd996faac12b910ccbc0fd18860eab71301aceb564e0f8",
       "outputRel": "stories/birthday-story-two/birthday-05.jpg",
@@ -974,7 +554,7 @@
       "orientation": "portrait"
     },
     "stories/birthday-story-two/birthday-06.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (6).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (6).jpg",
       "sourceBytes": 7474469,
       "sourceSha256": "da36f311e367c746663c30a4e0d2fc7ec89f7df3f24cadc70ee674f55ab8d46b",
       "outputRel": "stories/birthday-story-two/birthday-06.jpg",
@@ -984,7 +564,7 @@
       "orientation": "landscape"
     },
     "stories/birthday-story-two/birthday-07.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (7).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (7).jpg",
       "sourceBytes": 6857216,
       "sourceSha256": "7ea9a83a2df6a35c373379ae732b85358a3cedd140641f86a496fe4ec8450fc3",
       "outputRel": "stories/birthday-story-two/birthday-07.jpg",
@@ -994,7 +574,7 @@
       "orientation": "landscape"
     },
     "stories/birthday-story-two/birthday-08.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (8).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (8).jpg",
       "sourceBytes": 7622901,
       "sourceSha256": "83462f401f689d2b7f71601b6904af15ef765a13810148208657907f6ab1048c",
       "outputRel": "stories/birthday-story-two/birthday-08.jpg",
@@ -1004,7 +584,7 @@
       "orientation": "landscape"
     },
     "stories/birthday-story-two/birthday-09.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (9).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (9).jpg",
       "sourceBytes": 7350845,
       "sourceSha256": "e40c59272bdc546a9d2324738b9550453d2161d0edaf83477d248c6b7ecc805a",
       "outputRel": "stories/birthday-story-two/birthday-09.jpg",
@@ -1014,7 +594,7 @@
       "orientation": "landscape"
     },
     "stories/birthday-story-two/birthday-10.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (10).jpg",
+      "sourceRel": "4.Yashna's family celebration/Birthday (10).jpg",
       "sourceBytes": 6844920,
       "sourceSha256": "5669f699fadda91b2e73ac44038e45e8174030bc8ba22414323ff62d2972c0e1",
       "outputRel": "stories/birthday-story-two/birthday-10.jpg",
@@ -1023,22 +603,442 @@
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/birthday-story-two/birthday-11.jpg": {
-      "sourceRel": "Yashna's family celebration/Birthday (11).jpg",
+    "stories/birthday-story-two/birthday.jpg": {
+      "sourceRel": "4.Yashna's family celebration/Birthday.jpg",
       "sourceBytes": 4838252,
       "sourceSha256": "d752ac0c29006aa03add1f16f722ea20494b82ca6872b540344b1252130668dd",
-      "outputRel": "stories/birthday-story-two/birthday-11.jpg",
+      "outputRel": "stories/birthday-story-two/birthday.jpg",
       "outputBytes": 262957,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
     "stories/birthday-story-two/cover.jpg": {
-      "sourceRel": "Yashna's family celebration/Cover.jpg",
+      "sourceRel": "4.Yashna's family celebration/Cover.jpg",
       "sourceBytes": 8728404,
       "sourceSha256": "220d3b91e2f526e73a7230d463e36b73605c122fe65fd06ee7dac6328bd5214d",
       "outputRel": "stories/birthday-story-two/cover.jpg",
       "outputBytes": 216360,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-01.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (1).jpg",
+      "sourceBytes": 14924659,
+      "sourceSha256": "70ac4411aec1a12cde9d1439576f3ebd14a5935ff5c013cb4fa968f0ca5e7632",
+      "outputRel": "stories/birthday-story-one/birthday-01.jpg",
+      "outputBytes": 306885,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-02.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (2).jpg",
+      "sourceBytes": 10666000,
+      "sourceSha256": "6a221cec7ae756fb87c68089e62dc463d44a67ae35d213cd4fa54ce4b5c060c8",
+      "outputRel": "stories/birthday-story-one/birthday-02.jpg",
+      "outputBytes": 391324,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-13.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (13).jpg",
+      "sourceBytes": 9458664,
+      "sourceSha256": "5ad567f781941bf5a32a4aa330ec14704cc5565e9cda1e5886544edab86f98f5",
+      "outputRel": "stories/birthday-story-one/birthday-13.jpg",
+      "outputBytes": 420885,
+      "width": 2400,
+      "height": 1601,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-15.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (15).jpg",
+      "sourceBytes": 14318081,
+      "sourceSha256": "3e03ae723778477d54f26b0b36aa5fea22ebf3d80cdee04e6a54c682f410b0b3",
+      "outputRel": "stories/birthday-story-one/birthday-15.jpg",
+      "outputBytes": 413711,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-16.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (16).jpg",
+      "sourceBytes": 15151534,
+      "sourceSha256": "51513b0ab2e636885c7d9a110dab39766d71056b664505125c9f0268f3694235",
+      "outputRel": "stories/birthday-story-one/birthday-16.jpg",
+      "outputBytes": 469594,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-17.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (17).jpg",
+      "sourceBytes": 13856000,
+      "sourceSha256": "33b949d8d201e31728610fc86cc880564473f30542f39882c0c255b334ab0bd5",
+      "outputRel": "stories/birthday-story-one/birthday-17.jpg",
+      "outputBytes": 404796,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-18.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (18).jpg",
+      "sourceBytes": 3601013,
+      "sourceSha256": "5d40ee35f128d4d1243d287c3762388b80bfd659643fa11864ee9e9f6deb3b09",
+      "outputRel": "stories/birthday-story-one/birthday-18.jpg",
+      "outputBytes": 295732,
+      "width": 2240,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-19.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (19).jpg",
+      "sourceBytes": 15104891,
+      "sourceSha256": "412328f0943e193edb18b8e6cc1eac257129e78983937272e7adf8ce1cfe7824",
+      "outputRel": "stories/birthday-story-one/birthday-19.jpg",
+      "outputBytes": 336141,
+      "width": 2400,
+      "height": 1533,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-20.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (20).jpg",
+      "sourceBytes": 13388267,
+      "sourceSha256": "5685f442c5e8d8c504d1d3e4f5f677a11941d5f22512f2f48102d32681a9b10c",
+      "outputRel": "stories/birthday-story-one/birthday-20.jpg",
+      "outputBytes": 352288,
+      "width": 2400,
+      "height": 1676,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-21.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (21).jpg",
+      "sourceBytes": 18043670,
+      "sourceSha256": "e28ea3917926d85dad5dce41f130bc7f5c9f2a3f04151adba43b00652b59efd1",
+      "outputRel": "stories/birthday-story-one/birthday-21.jpg",
+      "outputBytes": 442784,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-22.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (22).jpg",
+      "sourceBytes": 10843294,
+      "sourceSha256": "257c4ce3dbe9823b2bdc35de2f0cb8472531fe66894c1f03f7e929938f63fa1d",
+      "outputRel": "stories/birthday-story-one/birthday-22.jpg",
+      "outputBytes": 319663,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/birthday-23.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (23).jpg",
+      "sourceBytes": 10759837,
+      "sourceSha256": "b8d2916e5371f76223c63b61645d58b7fd052d8b8f1c33d2f50a9843792218ca",
+      "outputRel": "stories/birthday-story-one/birthday-23.jpg",
+      "outputBytes": 426240,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-24.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (24).jpg",
+      "sourceBytes": 11426498,
+      "sourceSha256": "eb199cc98c1be1b87dcb23ce5fcaf5b4ada1cc35714805f9d109976f215e69c7",
+      "outputRel": "stories/birthday-story-one/birthday-24.jpg",
+      "outputBytes": 346398,
+      "width": 2400,
+      "height": 1700,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-25.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (25).jpg",
+      "sourceBytes": 8824309,
+      "sourceSha256": "730fb8357d0163defbb049885f01a6e37a5871006bb051125905049977482dfb",
+      "outputRel": "stories/birthday-story-one/birthday-25.jpg",
+      "outputBytes": 258058,
+      "width": 2400,
+      "height": 1350,
+      "orientation": "landscape"
+    },
+    "stories/birthday-story-one/birthday-26.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/birthday (26).jpg",
+      "sourceBytes": 13356490,
+      "sourceSha256": "ce6dd4f32ae8fea4d6030b5c9decc245cca6ba332d6b921a79c394e94cf1b282",
+      "outputRel": "stories/birthday-story-one/birthday-26.jpg",
+      "outputBytes": 264390,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/birthday-story-one/cover.jpg": {
+      "sourceRel": "5.Shridhi's Birthday/Cover.jpg",
+      "sourceBytes": 6582324,
+      "sourceSha256": "daea076a311e6a05b91e5119bc89122ce4a789139d92760dfa5a2ff6f155d188",
+      "outputRel": "stories/birthday-story-one/cover.jpg",
+      "outputBytes": 314970,
+      "width": 2400,
+      "height": 1672,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/cover.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/Cover.jpg",
+      "sourceBytes": 7316839,
+      "sourceSha256": "c0e2856424de2227c001f1c65fb7593d2cdafe701ba4dcd849e7305d56cab2a9",
+      "outputRel": "stories/harini-pradeep-gender-reveal/cover.jpg",
+      "outputBytes": 434572,
+      "width": 1590,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-02.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (2).jpg",
+      "sourceBytes": 9213448,
+      "sourceSha256": "fde2f317a8bfd9d77ebc716616c6567a8bcd9d9392b15035e1968fd3ed17dc45",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-02.jpg",
+      "outputBytes": 460972,
+      "width": 1592,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-04.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (4).jpg",
+      "sourceBytes": 7918511,
+      "sourceSha256": "42076b9c60cb71d3ab7a5c9b9efa470e886e1f816a17ce3726209fa1d098f7ab",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-04.jpg",
+      "outputBytes": 373755,
+      "width": 1470,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-06.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (6).jpg",
+      "sourceBytes": 8494894,
+      "sourceSha256": "44cbe1cd313b09c0df42c7e0a0aa84c3da85129202a7cfe4d532524ddd7763f7",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-06.jpg",
+      "outputBytes": 446207,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-08.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (8).jpg",
+      "sourceBytes": 7762116,
+      "sourceSha256": "e243b44adf76c827ce804226aede4034d9a89a714b43859c8149c7991564c14c",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-08.jpg",
+      "outputBytes": 704736,
+      "width": 2400,
+      "height": 1612,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-09.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (9).jpg",
+      "sourceBytes": 7792669,
+      "sourceSha256": "9367e75d5d29695bd25289970a60f0a91903def9a596cf5682009dd5016bed9f",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-09.jpg",
+      "outputBytes": 606601,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-10.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (10).jpg",
+      "sourceBytes": 9599628,
+      "sourceSha256": "4d18da406a5700a76af3effe154bfb7f7dedc9da2bdf005b6d05d2b3fbca794d",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-10.jpg",
+      "outputBytes": 218299,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-11.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (11).jpg",
+      "sourceBytes": 7511801,
+      "sourceSha256": "0d1234c8d8c6cc991216c6ab7eb78eb27518ae829447e533081fafec3785096b",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-11.jpg",
+      "outputBytes": 543985,
+      "width": 1918,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-12.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (12).jpg",
+      "sourceBytes": 7229439,
+      "sourceSha256": "95288c64b6c629612004543013704fe61e5403cc2c8c500545ed52579d71fc19",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-12.jpg",
+      "outputBytes": 516813,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-13.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (13).jpg",
+      "sourceBytes": 8809334,
+      "sourceSha256": "b327a9b60a89d792f1c82bfa7ab4f6b66676aad0d3de8c828cdf1b70ba070e5d",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-13.jpg",
+      "outputBytes": 653112,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-14.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (14).jpg",
+      "sourceBytes": 7781311,
+      "sourceSha256": "29b2e38e77fa9861212ca0de0f47840d1a08d1a4fa2120e8cf4df1e93d1682d6",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-14.jpg",
+      "outputBytes": 571409,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-15.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (15).jpg",
+      "sourceBytes": 8283780,
+      "sourceSha256": "eb8c22e83864702ed5adabb9d5c734c7c8d0d9ee86cd91e93d174e51bfce759c",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-15.jpg",
+      "outputBytes": 394816,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-16.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (16).jpg",
+      "sourceBytes": 9749533,
+      "sourceSha256": "db9791eda1cc5bb9971834d89fae7c48185f4be0adb3e98ef17889b9b0ee89a8",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-16.jpg",
+      "outputBytes": 372463,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-17.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (17).jpg",
+      "sourceBytes": 7738140,
+      "sourceSha256": "cf43a40f48090cd73d8b5a9baa5f9930a860c1857506bc61f5e9a424f817b14f",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-17.jpg",
+      "outputBytes": 554977,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-18.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (18).jpg",
+      "sourceBytes": 7770901,
+      "sourceSha256": "b3dc72a65bae9536fe91306a4cbdd454977aabce923feaa60761f6b432950dec",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-18.jpg",
+      "outputBytes": 560655,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-19.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (19).jpg",
+      "sourceBytes": 9008558,
+      "sourceSha256": "cc39dcc2d07d442b382e59927adc3743fce72fe441767ebd4b57fc92d06afd85",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-19.jpg",
+      "outputBytes": 566666,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-20.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (20).jpg",
+      "sourceBytes": 7252278,
+      "sourceSha256": "559cd106ffa630d05b11dbf59b6bfe4fe66d709653ea898805f3f3c847c243ad",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-20.jpg",
+      "outputBytes": 700053,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-22.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (22).jpg",
+      "sourceBytes": 10124201,
+      "sourceSha256": "17613da73e5db1fa8b18f8d383cf16a3fc1a0e2e91433109a6c5a244c480a1d6",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-22.jpg",
+      "outputBytes": 887818,
+      "width": 2400,
+      "height": 1676,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-23.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (23).jpg",
+      "sourceBytes": 8403825,
+      "sourceSha256": "ddc02fb485ee87b72c4fde9e7f432ff9d9c8581812740cc22d253e3bd808c69d",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-23.jpg",
+      "outputBytes": 461149,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/harini-pradeep-gender-reveal/hp.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP.jpg",
+      "sourceBytes": 9245617,
+      "sourceSha256": "69c75b1627cef0a07b7fab1af9a5aa8c55f03d768686b30923d2ff5d59f3deca",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp.jpg",
+      "outputBytes": 524976,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "hero/01.jpg": {
+      "sourceRel": "LandingPage/1.jpg",
+      "sourceBytes": 7387675,
+      "sourceSha256": "b0d1f6abf1823fa00621e45060b0df35d9eed5d40f760c30e692868caa66488c",
+      "outputRel": "hero/01.jpg",
+      "outputBytes": 337789,
+      "width": 1350,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "hero/02.jpg": {
+      "sourceRel": "LandingPage/2.jpg",
+      "sourceBytes": 7795933,
+      "sourceSha256": "a3c01ee6c18cbad6f14cab46a2a08312a0e995dbdbc6a14c21e6dc70ea5abbae",
+      "outputRel": "hero/02.jpg",
+      "outputBytes": 442001,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "hero/03.jpg": {
+      "sourceRel": "LandingPage/3.jpg",
+      "sourceBytes": 6441297,
+      "sourceSha256": "7327d8ca4bab735b305220818aaf7c17f2819dd6e3a57b649e43667589687f67",
+      "outputRel": "hero/03.jpg",
+      "outputBytes": 414860,
+      "width": 2400,
+      "height": 1485,
+      "orientation": "landscape"
+    },
+    "hero/04.jpg": {
+      "sourceRel": "LandingPage/4.jpg",
+      "sourceBytes": 9213448,
+      "sourceSha256": "fde2f317a8bfd9d77ebc716616c6567a8bcd9d9392b15035e1968fd3ed17dc45",
+      "outputRel": "hero/04.jpg",
+      "outputBytes": 460972,
+      "width": 1592,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "hero/05.jpg": {
+      "sourceRel": "LandingPage/5.jpg",
+      "sourceBytes": 4838252,
+      "sourceSha256": "d752ac0c29006aa03add1f16f722ea20494b82ca6872b540344b1252130668dd",
+      "outputRel": "hero/05.jpg",
+      "outputBytes": 262957,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "hero/06.jpg": {
+      "sourceRel": "LandingPage/6.jpg",
+      "sourceBytes": 10666000,
+      "sourceSha256": "6a221cec7ae756fb87c68089e62dc463d44a67ae35d213cd4fa54ce4b5c060c8",
+      "outputRel": "hero/06.jpg",
+      "outputBytes": 391324,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"

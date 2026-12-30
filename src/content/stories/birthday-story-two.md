@@ -6,7 +6,7 @@ city: Central TX
 hook: Quiet monochrome portraits, soft laughter, and a first birthday held close by family.
 cover:
   src: ../../assets/stories/birthday-story-two/cover.jpg
-  alt: Black-and-white candid portrait of a father holding his smiling toddler daughter near bright windows
+  alt: Black-and-white candid portrait of a father holding his laughing toddler daughter near bright windows
   focalPoint:
     x: 42
     y: 40
@@ -33,13 +33,13 @@ photos:
     alt: Parents and the birthday toddler photographed with friends beside the butterfly backdrop
   - src: ../../assets/stories/birthday-story-two/birthday-10.jpg
     alt: Extended group portrait of parents, friends, and children gathered at the birthday celebration
-  - src: ../../assets/stories/birthday-story-two/birthday-11.jpg
+  - src: ../../assets/stories/birthday-story-two/birthday.jpg
     alt: Vertical golden-hour portrait of a father smiling warmly while holding his toddler daughter outdoors
   - src: ../../assets/stories/birthday-story-two/cover.jpg
     alt: Black-and-white candid portrait of a father holding his laughing toddler daughter by bright windows
     caption: The laughter.
     presentation: letterbox
 featured: true
-order: 2
+order: 4
 published: true
 ---

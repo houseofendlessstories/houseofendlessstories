@@ -6,20 +6,20 @@ city: San Antonio, TX
 hook: Joy that can't stay inside the lines — a room full of laughter, blue smoke, and people cheering for who arrives next.
 cover:
   src: ../../assets/stories/harini-pradeep-gender-reveal/cover.jpg
-  alt: Harini and Pradeep releasing a burst of blue smoke beside the moon-and-star backdrop during the gender reveal
+  alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
   focalPoint:
-    x: 52
-    y: 42
+    x: 50
+    y: 34
 photos:
   - src: ../../assets/stories/harini-pradeep-gender-reveal/cover.jpg
+    alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
+    caption: Side by side.
+  - src: ../../assets/stories/harini-pradeep-gender-reveal/hp.jpg
     alt: Harini and Pradeep releasing a cloud of blue smoke in front of the backdrop to reveal a baby boy
     caption: The reveal.
     presentation: feature
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-02.jpg
-    alt: Vertical portrait of Harini in red and Pradeep in white standing together inside a warm wood-lined entryway
-  - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-03.jpg
-    alt: Harini and Pradeep walking down a bright hallway while sharing a candid glance and smile
-    caption: Side by side.
+    alt: Vertical portrait of Harini in pink and Pradeep in white standing together inside a warm wood-lined entryway
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-04.jpg
     alt: Vertical portrait of Harini and Pradeep smiling warmly in the hallway together
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-06.jpg

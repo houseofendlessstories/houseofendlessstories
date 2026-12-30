@@ -6,21 +6,21 @@ city: Central TX
 hook: Stone bridges, garden waterfalls, and quiet anticipation in the afternoon light.
 cover:
   src: ../../assets/stories/navya-sandeep/cover.jpg
-  alt: Close vertical portrait of Sandeep embracing Navya with both hands resting gently over her baby bump
+  alt: Sandeep kneeling on a sunlit stone garden bridge gently holding Navya's baby bump against soft evening sky
   focalPoint:
-    x: 50
-    y: 42
+    x: 48
+    y: 40
 photos:
   - src: ../../assets/stories/navya-sandeep/cover.jpg
-    alt: Close vertical portrait of Sandeep embracing Navya with both hands resting gently over her baby bump
+    alt: Sandeep kneeling on a sunlit stone garden bridge gently holding Navya's baby bump against soft evening sky
     caption: Quiet anticipation.
+    presentation: feature
+  - src: ../../assets/stories/navya-sandeep/ns.jpg
+    alt: Close vertical portrait of Sandeep embracing Navya framed by bright pink garden blossoms
   - src: ../../assets/stories/navya-sandeep/ns-01.jpg
     alt: Vertical portrait of Navya and Sandeep seated together on a rustic garden bench beneath weeping trees
   - src: ../../assets/stories/navya-sandeep/ns-02.jpg
     alt: Vertical portrait of Navya and Sandeep smiling on a curved stone bridge overlooking garden water and reeds
-  - src: ../../assets/stories/navya-sandeep/ns-03.jpg
-    alt: Sandeep kneeling on the sunlit stone bridge gently holding Navya's baby bump against soft evening sky
-    presentation: feature
   - src: ../../assets/stories/navya-sandeep/ns-04.jpg
     alt: Vertical portrait of Navya and Sandeep standing hand in hand in front of the garden waterfall
   - src: ../../assets/stories/navya-sandeep/ns-05.jpg
@@ -37,6 +37,6 @@ photos:
   - src: ../../assets/stories/navya-sandeep/ns-10.jpg
     alt: Vertical solo maternity portrait of Navya standing on a garden path beneath a shaded pavilion
 featured: true
-order: 4
+order: 1
 published: true
 ---
