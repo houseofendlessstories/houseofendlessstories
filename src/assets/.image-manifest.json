@@ -1042,6 +1042,36 @@
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
+    },
+    "grid/grid-00.jpg": {
+      "sourceRel": "GRID 0.jpg",
+      "sourceBytes": 24047199,
+      "sourceSha256": "e977832fac8cd22b78050e6b36a8384129ff04fc692f9dd08db79b475bad3537",
+      "outputRel": "grid/grid-00.jpg",
+      "outputBytes": 466737,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "grid/grid-15.jpg": {
+      "sourceRel": "GRID 15.jpg",
+      "sourceBytes": 17265921,
+      "sourceSha256": "c4a2a1e649cf0f252c5896ea7f902295da32df9dd12aba797e62a419685e6e27",
+      "outputRel": "grid/grid-15.jpg",
+      "outputBytes": 776204,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "grid/grid-16.jpg": {
+      "sourceRel": "GRID 16.jpg",
+      "sourceBytes": 12481861,
+      "sourceSha256": "8137dd53eeba25632935b2c15ea6daad167f0f5a7e49f35401f5c554e7ad3a6e",
+      "outputRel": "grid/grid-16.jpg",
+      "outputBytes": 285911,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
     }
   }
 }

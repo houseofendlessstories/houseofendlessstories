@@ -15,23 +15,30 @@ const hasConfirmedInstagram =
   <div class="container footer-inner">
     <div class="footer-brand">
       <p class="footer-name">{SITE.name}</p>
-      <p class="footer-quote">Quietly keeping the days that shape a family.</p>
+      <p class="footer-quote">{SITE.footerQuote}</p>
       <p class="footer-meta">{SITE.serviceAreas.join(' · ')}</p>
     </div>
 
     <div class="footer-links" aria-label="Direct contact">
-      <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a href={mailHref}>{SITE.contact.email}</a>
-      <a href={telHref}>{SITE.contact.phoneDisplay}</a>
+      <a class="footer-action-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+        <span>WhatsApp</span>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="footer-plain-link" href={mailHref}>{SITE.contact.email}</a>
+      <a class="footer-action-link" href={telHref}>
+        <span>{SITE.contact.phoneDisplay}</span>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
       {hasConfirmedInstagram && (
         <a
-          class="footer-ig-link"
+          class="footer-action-link footer-ig-link"
           href={SITE.contact.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
           <InstagramIcon />
           <span>@{SITE.contact.instagramHandle}</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
         </a>
       )}
     </div>
@@ -100,15 +107,54 @@ const hasConfirmedInstagram =
     color: var(--color-ink);
     text-decoration: none;
     word-break: break-word;
+    transition: opacity var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease;
   }
 
-  .footer-links a:hover {
+  .footer-links a.footer-action-link {
+    gap: 0.35rem;
     text-decoration: underline;
-    text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+
+  .footer-links a.footer-action-link:hover,
+  .footer-links a.footer-action-link:focus-visible {
+    text-decoration-color: var(--color-ink);
+  }
+
+  .footer-links a.footer-plain-link:hover,
+  .footer-links a.footer-plain-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
   }
 
   .footer-ig-link {
-    gap: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  .link-arrow {
+    font-size: 0.85em;
+    color: var(--color-slate);
+    line-height: 1;
+    transition: transform var(--duration-fast) var(--ease-editorial), color var(--duration-fast) ease;
+  }
+
+  .footer-action-link:hover .link-arrow,
+  .footer-action-link:focus-visible .link-arrow {
+    color: var(--color-ink);
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-links a,
+    .link-arrow {
+      transition: none;
+    }
+    .footer-action-link:hover .link-arrow,
+    .footer-action-link:focus-visible .link-arrow {
+      transform: none;
+    }
   }
 
   .footer-copy {

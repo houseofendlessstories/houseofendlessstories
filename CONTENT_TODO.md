@@ -17,6 +17,10 @@ All stale repo images and manifests from earlier passes were cleared and freshly
   4. `4.Yashna's family celebration` (`birthday-story-two`, `order: 4`) — `cover.jpg` (`2400×1600` B&W father & toddler laugh) + `birthday.jpg`, `birthday-01`..`birthday-10`.
   5. `5.Shridhi's Birthday` (`birthday-story-one`, `order: 5`) — `cover.jpg` (`2400×1672` cake table) + `birthday-01`, `birthday-02`, `birthday-13`, `birthday-15`..`birthday-26`.
   6. `6.Harini & Pradeep's Gender Reveal` (`harini-pradeep-gender-reveal`, `order: 6`) — `cover.jpg` (`1590×2400` hallway portrait) + `hp.jpg`, `hp-02`, `hp-04`, `hp-06`, `hp-08`..`hp-20`, `hp-22`, `hp-23`.
+- [x] **Curated homepage grid (`Selected Grid` → `src/content/grid/`, 17 frames):**
+  - 14 frames reuse existing story masters via SHA-256 deduplication in `scripts/prepare-images.ts` (`--grid`), avoiding duplicate image bloat.
+  - 3 unique standalone frames (`grid-00.jpg`, `grid-15.jpg`, `grid-16.jpg`) live in `src/assets/grid/`. Note: `grid-15.jpg` and `grid-16.jpg` are from `7.Satyav/` (not yet imported as a story album — 17 files waiting if you want to add Story 7 later).
+  - [ ] `13-grid.md` reuses `src/assets/stories/house-warming-story/shw-14.jpg`, which shows house number **`248`** — updating/excluding `shw-14.jpg` updates both the story and homepage grid.
 - [ ] **House Warming privacy review (`src/assets/stories/house-warming-story/`):**
   - [ ] `shw-14.jpg` (formerly `housewarming-17.jpg`) shows house number **`248`** on the brick next to the garage — crop, retouch, or exclude if preferred.
   - [ ] `shw-06.jpg` (formerly `housewarming-08.jpg`) shows the exterior front of the house with a white SUV.
@@ -33,4 +37,6 @@ All stale repo images and manifests from earlier passes were cleared and freshly
 - [x] Slide 6 (`06.jpg`, landscape) — **A day all about you.** → `birthday-story-one`
 
 ## Testimonials & copy
-- [x] Updated in `src/config/site.ts` and page components with clean approved copy (zero `"placeholder"` / `"temporary"` / `"draft"` labels, zero personal names).
+- [x] Testimonials (**A few kind words**) moved off the homepage onto `/about/` only so the homepage stays photo-led.
+- [x] Section heading configurable in `src/config/site.ts`: `framesHeading` = `'Frames we love'`, `servicesHeading` = `'What we photograph?'`, `footerQuote` = `'Moments worth coming back to.'`.
+- [x] Zero `"placeholder"` / `"temporary"` / `"draft"` labels, zero personal names.

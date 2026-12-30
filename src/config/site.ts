@@ -39,6 +39,9 @@ export const SITE = {
     instagramUrl: 'https://www.instagram.com/house.of.endless.stories',
   },
   aboutHeading: 'About the studio',
+  framesHeading: 'Frames we love',
+  servicesHeading: 'What we photograph?',
+  footerQuote: 'Moments worth coming back to.',
   aboutSubline:
     'Family milestones and portraits, captured with warmth, honesty, and an editorial eye.',
   aboutBody:

@@ -664,7 +664,7 @@ const paddedTotal = String(total).padStart(2, '0');
     }
 
     .hero-slide {
-      grid-template-columns: minmax(0, 1.38fr) minmax(380px, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
       grid-template-rows: 1fr;
       height: calc(100svh - var(--header-height) - 68px);
       min-height: 520px;
@@ -678,21 +678,23 @@ const paddedTotal = String(total).padStart(2, '0');
 
     .hero-copy {
       height: 100%;
-      justify-content: flex-end;
+      justify-content: center;
       gap: var(--space-4);
-      padding: clamp(2.75rem, 5.5vw, 4.75rem) clamp(2.25rem, 4.5vw, 4.5rem);
+      padding: clamp(2.5rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3.5rem);
+      background-color: var(--color-paper);
+      border-left: 1px solid var(--color-paper-rule);
     }
 
     .hero-headline {
-      font-size: clamp(2.6rem, 4.1vw, 3.85rem);
-      line-height: 1.04;
-      max-width: 13ch;
+      font-size: clamp(2.35rem, 3.4vw, 3.35rem);
+      line-height: 1.06;
+      max-width: 12ch;
     }
 
     .hero-subtext {
-      font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
-      line-height: 1.58;
-      max-width: 34ch;
+      font-size: clamp(1rem, 1.15vw, 1.125rem);
+      line-height: 1.56;
+      max-width: 30ch;
     }
 
     .hero-link {
@@ -706,6 +708,8 @@ const paddedTotal = String(total).padStart(2, '0');
       padding-block: 0;
       max-width: none;
       padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+      border-top: 1px solid var(--color-paper-rule);
+      background-color: var(--color-bg);
     }
 
     .hero-controls {

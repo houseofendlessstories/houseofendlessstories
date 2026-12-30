@@ -87,4 +87,22 @@ const hero = defineCollection({
     }),
 });
 
-export const collections = { stories, hero };
+const grid = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/grid' }),
+  schema: ({ image }) =>
+    z.object({
+      image: image(),
+      alt: z.string().trim().min(1, 'Grid frame alt text is required.'),
+      focalPoint: z
+        .object({
+          x: z.number().min(0).max(100),
+          y: z.number().min(0).max(100),
+        })
+        .default({ x: 50, y: 40 }),
+      storySlug: slugSchema.optional(),
+      order: z.number().int().default(0),
+      published: z.boolean().default(true),
+    }),
+});
+
+export const collections = { stories, hero, grid };

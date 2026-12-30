@@ -31,6 +31,9 @@ const FOLDER_MAP = new Map<string, string>([
   ['landingpage', 'hero'],
   ['slide show', 'hero'],
   ['hero', 'hero'],
+  ['selected grid', 'grid'],
+  ['selectedgrid', 'grid'],
+  ['grid', 'grid'],
 ]);
 
 const DEFAULT_EXCLUDED_DIRS = new Set(['uncompressed']);
@@ -64,10 +67,12 @@ function parseArgs(argv: string[]): {
   force: boolean;
   excluded: Set<string>;
   targetHero: boolean;
+  targetGrid: boolean;
 } {
   let sourceDir = process.env.ORIGINALS_DIR;
   let force = false;
   let targetHero = false;
+  let targetGrid = false;
   const excluded = new Set(DEFAULT_EXCLUDED_DIRS);
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -79,6 +84,10 @@ function parseArgs(argv: string[]): {
       sourceDir = argv[i + 1];
       targetHero = true;
       i += 1;
+    } else if (arg === '--grid' && argv[i + 1]) {
+      sourceDir = argv[i + 1];
+      targetGrid = true;
+      i += 1;
     } else if (arg === '--force') {
       force = true;
     } else if (arg === '--exclude' && argv[i + 1]) {
@@ -87,7 +96,7 @@ function parseArgs(argv: string[]): {
     }
   }
 
-  return { sourceDir, force, excluded, targetHero };
+  return { sourceDir, force, excluded, targetHero, targetGrid };
 }
 
 function slugifySegment(raw: string): string {
@@ -195,7 +204,7 @@ async function loadManifest(manifestPath: string): Promise<ManifestFile> {
 }
 
 async function main(): Promise<void> {
-  const { sourceDir, force, excluded, targetHero } = parseArgs(process.argv.slice(2));
+  const { sourceDir, force, excluded, targetHero, targetGrid } = parseArgs(process.argv.slice(2));
   if (!sourceDir) {
     console.error(
       'Missing originals directory. Pass --source "<path>" or set ORIGINALS_DIR env var.\n' +
@@ -216,7 +225,14 @@ async function main(): Promise<void> {
   await mkdir(assetsRoot, { recursive: true });
 
   const previousManifest = await loadManifest(manifestPath);
-  const nextEntries: Record<string, ManifestEntry> = {};
+  const nextEntries: Record<string, ManifestEntry> =
+    targetHero || targetGrid ? { ...previousManifest.entries } : {};
+  const existingBySha = new Map<string, ManifestEntry>();
+  for (const existing of Object.values(previousManifest.entries)) {
+    if (existing.outputRel.startsWith('stories/') && existsSync(path.join(assetsRoot, ...existing.outputRel.split('/')))) {
+      existingBySha.set(existing.sourceSha256, existing);
+    }
+  }
 
   console.log(`Scanning read-only originals: ${resolvedSource}`);
   const ignoredDirsCount = { count: 0 };
@@ -252,7 +268,7 @@ async function main(): Promise<void> {
     }
 
     const relDir = path.dirname(sourceRel) === '.' ? '' : path.dirname(sourceRel);
-    const targetFolder = targetHero ? 'hero' : mapTargetFolder(relDir);
+    const targetFolder = targetHero ? 'hero' : targetGrid ? 'grid' : mapTargetFolder(relDir);
     let cleanName = toCleanFilename(path.basename(fullPath));
     let outputRel = path.posix.join(targetFolder, cleanName);
 
@@ -271,6 +287,20 @@ async function main(): Promise<void> {
     const outputAbs = path.join(assetsRoot, ...outputRel.split('/'));
     const inputBuffer = await readFile(fullPath);
     const digest = sha256(inputBuffer);
+
+    // For curated grid imports, reuse matching story masters by SHA-256 to avoid duplicate bloat
+    if (targetFolder === 'grid') {
+      const match = existingBySha.get(digest);
+      if (match) {
+        console.log(`  [reuse] ${sourceRel} -> src/assets/${match.outputRel} (${match.width}x${match.height})`);
+        unchangedCount += 1;
+        bytesBefore += fileStat.size;
+        bytesAfter += match.outputBytes;
+        orientationCounts[match.orientation] += 1;
+        folderCounts.set('reused-stories', (folderCounts.get('reused-stories') ?? 0) + 1);
+        continue;
+      }
+    }
 
     const prev = previousManifest.entries[outputRel];
     if (

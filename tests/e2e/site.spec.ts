@@ -62,10 +62,10 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect((actionsBox?.x ?? 0) + (actionsBox?.width ?? 0)).toBeGreaterThanOrEqual(1440 - 48);
   }
 
-  // Verify full-viewport desktop hero fills initial 900px viewport (no intro band peeking!)
+  // Verify full-viewport desktop hero fills initial 900px viewport (no #frames section peeking!)
   if (testInfo.project.name === 'desktop-1440') {
-    const introBox = await page.locator('.editorial-band').boundingBox();
-    expect(introBox?.y ?? 0).toBeGreaterThanOrEqual(899);
+    const framesBox = await page.locator('#frames').boundingBox();
+    expect(framesBox?.y ?? 0).toBeGreaterThanOrEqual(899);
   }
 
   // Verify hero has 6 ordered slides and quiet print header (no gold CTA or service tagline in hero)
@@ -88,21 +88,25 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect(Math.round(mediaBox?.height ?? 0)).toBeGreaterThanOrEqual(550);
   }
 
-  // Verify updated section copy & order: The beauty in between -> A few kind words -> The occasions we hold onto -> Have a date in mind?
-  await expect(page.locator('#stories-heading')).toHaveText('The beauty in between');
-  await expect(page.locator('#testimonials-heading')).toHaveText('A few kind words');
-  await expect(page.locator('#stories [data-story-card], #stories .story-card')).toHaveCount(6);
-  await expect(page.locator('#stories')).toContainText('View all stories (6)');
-  await expect(page.locator('footer a[href*="instagram.com/house.of.endless.stories"]')).toBeVisible();
+  // Verify updated section copy & order: Frames we love -> View all stories (6) -> What we photograph? -> Have a date in mind?
+  await expect(page.locator('#frames-heading')).toHaveText('Frames we love');
+  await expect(page.locator('[data-grid-frame]')).toHaveCount(17);
+  await expect(page.locator('#frames')).toContainText('View all stories (6)');
+  await expect(page.locator('#what-we-photograph .section-heading')).toHaveText('What we photograph?');
+  await expect(page.locator('body')).not.toContainText('Some moments stay with us.');
+  await expect(page.locator('body')).not.toContainText('A few kind words');
   await expect(page.locator('body')).not.toContainText('Quiet stories. Beautifully remembered.');
   await expect(page.locator('body')).not.toContainText('Check my date');
   await expect(page.locator('#what-we-photograph .service-name')).toHaveCount(6);
   await expect(page.locator('#what-we-photograph .service-desc')).toHaveCount(0);
   await expect(page.locator('#book .btn-primary')).toHaveText('Contact us');
   await expect(page.locator('[data-mobile-bar]')).toHaveCount(0);
+  await expect(page.locator('.footer-quote')).toHaveText('Moments worth coming back to.');
+  await expect(page.locator('footer .footer-action-link .link-arrow')).toHaveCount(3);
+  await expect(page.locator('footer a[href*="instagram.com/house.of.endless.stories"]')).toBeVisible();
 
   const order = await page.evaluate(() => {
-    const ids = ['stories', 'testimonials', 'what-we-photograph', 'book'];
+    const ids = ['frames', 'what-we-photograph', 'book'];
     return ids.map((id) => {
       const el = document.getElementById(id);
       return el ? el.getBoundingClientRect().top : -1;
@@ -184,12 +188,24 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: false,
   });
 
-  // Also capture full-page scrolled homepage and verify floating mobile bar stays absent
+  // Scroll thoroughly so all lazy grid images load before full-page screenshot
   await page.evaluate(async () => {
-    for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+    for (let y = 0; y <= document.body.scrollHeight; y += 350) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 60));
+      await new Promise((r) => setTimeout(r, 120));
     }
+    const imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(
+      imgs.map((img) => {
+        img.loading = 'eager';
+        if (img.complete) return Promise.resolve();
+        return new Promise((res) => {
+          img.addEventListener('load', res, { once: true });
+          img.addEventListener('error', res, { once: true });
+          setTimeout(res, 2500);
+        });
+      }),
+    );
     window.scrollTo(0, 0);
   });
   await page.waitForLoadState('networkidle');
@@ -198,7 +214,14 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: true,
   });
 
-  // Dedicated occasions + footer screenshots
+  // Dedicated grid, occasions, and footer screenshots
+  await page.locator('#frames').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `home-grid-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+
   await page.locator('#what-we-photograph').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
   await page.screenshot({
@@ -224,6 +247,15 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     await page.waitForTimeout(1400);
     await expect(page.locator('[data-hero-current]')).toHaveText('01');
   }
+
+  // Confirm testimonials live on /about/ and capture /about/ screenshot
+  await page.goto('/about/', { waitUntil: 'networkidle' });
+  await expect(page.locator('#about-words')).toHaveText('A few kind words');
+  await expect(page.locator('#about-services')).toHaveText('What we photograph?');
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `about-${testInfo.project.name}.png`),
+    fullPage: true,
+  });
 });
 
 test('stories filters sync with URL, back button works, and all stories show without JS', async ({

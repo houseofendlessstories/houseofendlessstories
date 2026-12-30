@@ -3,6 +3,7 @@ import { ALL_CATEGORIES, type CategoryInfo, type CategorySlug } from '../config/
 
 export type StoryEntry = CollectionEntry<'stories'>;
 export type HeroSlideEntry = CollectionEntry<'hero'>;
+export type GridFrameEntry = CollectionEntry<'grid'>;
 
 /**
  * Checks uniqueness of story slugs across ALL stories (including unpublished drafts)
@@ -54,6 +55,13 @@ export async function getPublishedHeroSlides(): Promise<HeroSlideEntry[]> {
   const slides = await getCollection('hero');
   return slides
     .filter((slide) => slide.data.published)
+    .sort((a, b) => a.data.order - b.data.order);
+}
+
+export async function getPublishedGridFrames(): Promise<GridFrameEntry[]> {
+  const frames = await getCollection('grid');
+  return frames
+    .filter((frame) => frame.data.published)
     .sort((a, b) => a.data.order - b.data.order);
 }
 

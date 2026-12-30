@@ -1,0 +1,168 @@
+---
+import { Picture } from 'astro:assets';
+import type { GridFrameEntry } from '../lib/stories';
+
+interface Props {
+  frames: GridFrameEntry[];
+}
+
+interface PackedFrame {
+  frame: GridFrameEntry;
+  aspect: number;
+  focalPos: string;
+}
+
+const { frames } = Astro.props;
+
+// Group frames into balanced 2–3 column rows preserving exact DOM order (01..N).
+// Portrait clusters pair 3-up; wide landscape pairs sit 2-up; minimal dead space.
+const rows: Array<PackedFrame[]> = [];
+let current: PackedFrame[] = [];
+let currentSum = 0;
+
+for (let i = 0; i < frames.length; i += 1) {
+  const frame = frames[i]!;
+  const w = frame.data.image.width || 3;
+  const h = frame.data.image.height || 2;
+  const aspect = w / h;
+  const focalPos = `${frame.data.focalPoint.x}% ${frame.data.focalPoint.y}%`;
+
+  current.push({ frame, aspect, focalPos });
+  currentSum += aspect;
+
+  const isLast = i === frames.length - 1;
+  const flushTwo = current.length === 2 && currentSum >= 2.55;
+  const flushThree = current.length >= 3;
+
+  if (flushTwo || flushThree || isLast) {
+    rows.push(current);
+    current = [];
+    currentSum = 0;
+  }
+}
+---
+
+<div class="frames-grid" data-frames-grid>
+  {rows.map((row) => (
+    <div class:list={['frames-row', `cols-${row.length}`]}>
+      {row.map(({ frame, aspect, focalPos }) => {
+        const sizes =
+          row.length === 3
+            ? '(max-width: 719px) 100vw, (max-width: 1023px) 50vw, 33vw'
+            : '(max-width: 719px) 100vw, 50vw';
+
+        const media = (
+          <Picture
+            src={frame.data.image}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            widths={[400, 640, 960, 1280]}
+            sizes={sizes}
+            alt={frame.data.alt}
+            loading="lazy"
+            decoding="async"
+            style={`object-position: ${focalPos};`}
+            quality={78}
+          />
+        );
+
+        return frame.data.storySlug ? (
+          <a
+            class="frame-tile frame-link"
+            href={`/stories/${frame.data.storySlug}/`}
+            style={`--aspect: ${aspect.toFixed(4)}; flex-grow: ${aspect.toFixed(4)};`}
+            data-grid-frame
+          >
+            {media}
+          </a>
+        ) : (
+          <div
+            class="frame-tile"
+            style={`--aspect: ${aspect.toFixed(4)}; flex-grow: ${aspect.toFixed(4)};`}
+            data-grid-frame
+          >
+            {media}
+          </div>
+        );
+      })}
+    </div>
+  ))}
+</div>
+
+<style>
+  .frames-grid {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2.4vw, 1rem);
+  }
+
+  .frames-row {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2.4vw, 1rem);
+  }
+
+  /* Mobile (<720px): 1 photo per row at its natural aspect ratio (zero cropping) */
+  .frame-tile {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    position: relative;
+  }
+
+  .frame-tile :global(picture),
+  .frame-tile :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 550ms var(--ease-editorial);
+  }
+
+  .frame-link:hover :global(img) {
+    transform: scale(1.02);
+  }
+
+  .frame-link:active {
+    transform: scale(0.992);
+  }
+
+  .frame-link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame-tile :global(img),
+    .frame-link {
+      transition: none;
+    }
+    .frame-link:hover :global(img),
+    .frame-link:active {
+      transform: none;
+    }
+  }
+
+  /* Tablet & Desktop (>=720px): flush multi-column justified rows (2–3 columns) */
+  @media (min-width: 720px) {
+    .frames-row {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0.875rem;
+    }
+
+    .frame-tile {
+      flex: 1 1 0%;
+      width: auto;
+      min-width: 0;
+      aspect-ratio: var(--aspect);
+    }
+
+    .frame-tile :global(picture),
+    .frame-tile :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>

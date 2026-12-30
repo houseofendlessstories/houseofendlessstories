@@ -1,22 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import StoryCard from '../components/StoryCard.astro';
-import TestimonialList from '../components/TestimonialList.astro';
+import FramesGrid from '../components/FramesGrid.astro';
 import { CATEGORIES, SITE } from '../config/site';
-import { getFeaturedStories, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
+import { getPublishedGridFrames, getPublishedHeroSlides, getPublishedStories } from '../lib/stories';
 
 const heroSlides = await getPublishedHeroSlides();
+const gridFrames = await getPublishedGridFrames();
 const publishedStories = await getPublishedStories();
-const featuredStories = (await getFeaturedStories()).slice(0, 6);
-
-// Alternating wide / narrow editorial placements on desktop (supports up to 6 stories)
-const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narrow-left'> = [
-  'wide-left',
-  'narrow-right',
-  'wide-right',
-  'narrow-left',
-];
 ---
 
 <BaseLayout
@@ -28,50 +19,24 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 >
   <Hero slides={heroSlides} />
 
-  <section class="editorial-band band-stone" aria-label="Studio introduction">
-    <div class="container editorial-band-inner">
-      <h2 class="editorial-statement">Some moments stay with us.</h2>
-    </div>
-  </section>
-
-  <section id="stories" class="section band-paper" aria-labelledby="stories-heading">
+  <section id="frames" class="section band-paper frames-section" aria-labelledby="frames-heading">
     <div class="container">
       <div class="section-head">
-        <h2 id="stories-heading" class="section-heading">The beauty in between</h2>
+        <h2 id="frames-heading" class="section-heading">{SITE.framesHeading}</h2>
       </div>
 
-      <div class="stories-editorial">
-        {featuredStories.map((story, index) => {
-          const placement = storyPlacements[index % storyPlacements.length] ?? 'wide-left';
-          const variant = placement.startsWith('wide') ? 'wide' : 'narrow';
-          return (
-            <div class:list={['story-slot', `slot-${placement}`]} id={`story-${story.data.slug}`}>
-              <StoryCard story={story} href={`/stories/${story.data.slug}/`} variant={variant} />
-            </div>
-          );
-        })}
-      </div>
+      <FramesGrid frames={gridFrames} />
 
-      <div class="stories-all-link">
+      <div class="frames-all-link">
         <a class="link-quiet" href="/stories/">View all stories ({publishedStories.length})</a>
       </div>
-    </div>
-  </section>
-
-  <section id="testimonials" class="section band-stone" aria-labelledby="testimonials-heading">
-    <div class="container split-section">
-      <div class="split-lead">
-        <h2 id="testimonials-heading" class="section-heading">A few kind words</h2>
-      </div>
-
-      <TestimonialList items={SITE.testimonials} />
     </div>
   </section>
 
   <section id="what-we-photograph" class="section band-white" aria-labelledby="services-heading">
     <div class="container split-section">
       <div class="split-lead">
-        <h2 id="services-heading" class="section-heading">The occasions we hold onto</h2>
+        <h2 id="services-heading" class="section-heading">{SITE.servicesHeading}</h2>
       </div>
 
       <div class="services-wrap">
@@ -90,7 +55,7 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     </div>
   </section>
 
-  <section id="book" class="section band-paper booking-band" aria-labelledby="book-heading">
+  <section id="book" class="section band-stone booking-band" aria-labelledby="book-heading">
     <div class="container booking-inner">
       <div class="booking-copy">
         <h2 id="book-heading" class="section-heading">Have a date in mind?</h2>
@@ -107,8 +72,12 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
 
 <style>
   .section {
-    padding-block: clamp(2.75rem, 6vw, 5.5rem);
+    padding-block: clamp(2.75rem, 6vw, 5.25rem);
     border-top: 1px solid var(--color-paper-rule);
+  }
+
+  .frames-section {
+    padding-top: clamp(2.25rem, 5vw, 4rem);
   }
 
   .band-white {
@@ -123,31 +92,11 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     background-color: var(--color-stone);
   }
 
-  .editorial-band {
-    padding-block: clamp(1.85rem, 4.5vw, 3.5rem);
-  }
-
-  .editorial-band-inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    max-width: 68ch;
-  }
-
-  .editorial-statement {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.7vw, 2.25rem);
-    font-weight: 400;
-    line-height: 1.14;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
-  }
-
   .section-head {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem);
     max-width: 56ch;
   }
 
@@ -159,41 +108,12 @@ const storyPlacements: Array<'wide-left' | 'narrow-right' | 'wide-right' | 'narr
     letter-spacing: -0.02em;
   }
 
-  /* Alternating wide / narrow editorial story layout */
-  .stories-editorial {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-7);
-  }
-
-  @media (min-width: 860px) {
-    .stories-editorial {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--space-6);
-      row-gap: clamp(4.5rem, 8vw, 7rem);
-    }
-
-    .slot-wide-left {
-      grid-column: 1 / span 8;
-    }
-
-    .slot-narrow-right {
-      grid-column: 7 / span 6;
-    }
-
-    .slot-wide-right {
-      grid-column: 5 / span 8;
-    }
-
-    .slot-narrow-left {
-      grid-column: 1 / span 6;
-    }
-  }
-
-  .stories-all-link {
-    margin-top: var(--space-8);
+  .frames-all-link {
+    margin-top: clamp(2rem, 4vw, 3rem);
     padding-top: var(--space-5);
     border-top: 1px solid var(--color-paper-rule);
+    display: flex;
+    justify-content: flex-start;
   }
 
   /* Shared editorial 2-column split */
