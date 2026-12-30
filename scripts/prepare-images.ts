@@ -22,6 +22,8 @@ const FOLDER_MAP = new Map<string, string>([
   ['4.yashna\'s family celebration', 'stories/birthday-story-two'],
   ['5.shridhi\'s birthday', 'stories/birthday-story-one'],
   ['6.harini & pradeep\'s gender reveal', 'stories/harini-pradeep-gender-reveal'],
+  ['7.satyav', 'stories/satyav-birthday'],
+  ['satyav', 'stories/satyav-birthday'],
   ['sagarhouse warming', 'stories/house-warming-story'],
   ["yashna's family celebration", 'stories/birthday-story-two'],
   ["porshia & tanay's proposal", 'stories/porshia-tanay-proposal'],
@@ -378,6 +380,9 @@ async function main(): Promise<void> {
     };
 
     nextEntries[outputRel] = entry;
+    if (targetFolder.startsWith('stories/')) {
+      existingBySha.set(digest, entry);
+    }
     processedCount += 1;
     bytesBefore += entry.sourceBytes;
     bytesAfter += entry.outputBytes;

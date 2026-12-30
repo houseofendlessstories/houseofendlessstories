@@ -7,20 +7,22 @@ Items remaining before custom-domain launch. Remove entries as confirmed.
 - [x] **`SITE.contact.instagramHandle`** — `house.of.endless.stories`.
 - [x] **`SITE.contact.instagramUrl`** — `https://www.instagram.com/house.of.endless.stories`.
 
-## Re-imported asset notes (current library: 104 web masters)
-All stale repo images and manifests from earlier passes were cleared and freshly re-imported from the 7 refreshed source folders (`LandingPage` + `1.` through `6.` story folders):
+## Re-imported asset notes (current library: 122 web masters)
+All stale repo images and manifests from earlier passes were cleared and freshly re-imported from the 8 source folders (`LandingPage`, `Selected Grid`, and `1.` through `7.` story folders):
 
-- [x] **All 6 story covers matched explicitly to each folder's refreshed `Cover.jpg`:**
+- [x] **All 7 story covers matched explicitly to each folder's `Cover.jpg`:**
   1. `1.Navya & Sandeep` (`navya-sandeep-maternity`, `order: 1`) — `cover.jpg` (`2400×1600` stone bridge maternity shot) + `ns.jpg`, `ns-01`..`ns-10` (missing `03`).
   2. `2.Porshia & Tanay's Proposal` (`porshia-tanay-proposal`, `order: 2`) — `cover.jpg` (`2400×1600` illuminated red-brick embrace) + `pt.jpg`, `pt-02`..`pt-22` (missing `11`).
   3. `3.SagarHouse Warming` (`house-warming-story`, `order: 3`) — `cover.jpg` (`2400×2400` B&W embrace) + `shw-01`..`shw-16`.
   4. `4.Yashna's family celebration` (`birthday-story-two`, `order: 4`) — `cover.jpg` (`2400×1600` B&W father & toddler laugh) + `birthday.jpg`, `birthday-01`..`birthday-10`.
   5. `5.Shridhi's Birthday` (`birthday-story-one`, `order: 5`) — `cover.jpg` (`2400×1672` cake table) + `birthday-01`, `birthday-02`, `birthday-13`, `birthday-15`..`birthday-26`.
   6. `6.Harini & Pradeep's Gender Reveal` (`harini-pradeep-gender-reveal`, `order: 6`) — `cover.jpg` (`1590×2400` hallway portrait) + `hp.jpg`, `hp-02`, `hp-04`, `hp-06`, `hp-08`..`hp-20`, `hp-22`, `hp-23`.
+  7. `7.Satyav` (`satyav-birthday`, `category: birthday`, `order: 7`) — `cover.jpg` (`2400×1600` boy in cream kurta) + `sat-01`..`sat-16`.
 - [x] **Curated homepage grid (`Selected Grid` → `src/content/grid/`, 17 frames):**
-  - 14 frames reuse existing story masters via SHA-256 deduplication in `scripts/prepare-images.ts` (`--grid`), avoiding duplicate image bloat.
-  - 3 unique standalone frames (`grid-00.jpg`, `grid-15.jpg`, `grid-16.jpg`) live in `src/assets/grid/`. Note: `grid-15.jpg` and `grid-16.jpg` are from `7.Satyav/` (not yet imported as a story album — 17 files waiting if you want to add Story 7 later).
+  - 16 frames reuse existing story masters via SHA-256 deduplication in `scripts/prepare-images.ts` (including `16-grid.md` → `sat-04.jpg` and `17-grid.md` → `satyav-birthday/cover.jpg`), avoiding duplicate image bloat.
+  - 1 unique standalone frame (`grid-00.jpg`) lives in `src/assets/grid/`.
   - [ ] `13-grid.md` reuses `src/assets/stories/house-warming-story/shw-14.jpg`, which shows house number **`248`** — updating/excluding `shw-14.jpg` updates both the story and homepage grid.
+- [ ] **Story 7 confirmation (`src/content/stories/satyav-birthday.md`):** Confirm whether the title should stay *"Satyav's 5th Birthday"* (matching folder `7.Satyav`) or use the backdrop spelling, and confirm city (currently `Central TX`).
 - [ ] **House Warming privacy review (`src/assets/stories/house-warming-story/`):**
   - [ ] `shw-14.jpg` (formerly `housewarming-17.jpg`) shows house number **`248`** on the brick next to the garage — crop, retouch, or exclude if preferred.
   - [ ] `shw-06.jpg` (formerly `housewarming-08.jpg`) shows the exterior front of the house with a white SUV.

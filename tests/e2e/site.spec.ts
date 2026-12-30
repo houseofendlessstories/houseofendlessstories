@@ -14,6 +14,7 @@ const ROUTES = [
   '/stories/harini-pradeep-gender-reveal/',
   '/stories/navya-sandeep-maternity/',
   '/stories/porshia-tanay-proposal/',
+  '/stories/satyav-birthday/',
   '/book/',
   '/about/',
 ];
@@ -91,7 +92,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   // Verify updated section copy & order: Frames we love -> View all stories (6) -> What we photograph? -> Have a date in mind?
   await expect(page.locator('#frames-heading')).toHaveText('Frames we love');
   await expect(page.locator('[data-grid-frame]')).toHaveCount(17);
-  await expect(page.locator('#frames')).toContainText('View all stories (6)');
+  await expect(page.locator('#frames')).toContainText('View all stories (7)');
   await expect(page.locator('#what-we-photograph .section-heading')).toHaveText('What we photograph?');
   await expect(page.locator('body')).not.toContainText('Some moments stay with us.');
   await expect(page.locator('body')).not.toContainText('A few kind words');
@@ -248,6 +249,17 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     await expect(page.locator('[data-hero-current]')).toHaveText('01');
   }
 
+  // Confirm menu drawer mirrors footer arrow cues (WhatsApp, phone, Instagram)
+  await page.locator('[data-menu-open]').click();
+  await expect(page.locator('#site-menu-dialog')).toBeVisible();
+  await expect(page.locator('#site-menu-dialog .menu-action-link .link-arrow')).toHaveCount(3);
+  await page.waitForTimeout(420);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `menu-${testInfo.project.name}.png`),
+    fullPage: false,
+  });
+  await page.locator('[data-menu-close]').click();
+
   // Confirm testimonials live on /about/ and capture /about/ screenshot
   await page.goto('/about/', { waitUntil: 'networkidle' });
   await expect(page.locator('#about-words')).toHaveText('A few kind words');
@@ -263,9 +275,9 @@ test('stories filters sync with URL, back button works, and all stories show wit
   browser,
 }, testInfo) => {
   await page.goto('/stories/', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-story-card]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(7);
 
-  // Confirm exact refreshed story sequence 1..6 and active category filters
+  // Confirm exact refreshed story sequence 1..7 and active category filters
   const storyTitles = await page.locator('[data-story-card] .story-title').allTextContents();
   expect(storyTitles.map((t) => t.trim())).toEqual([
     'Navya & Sandeep',
@@ -274,11 +286,12 @@ test('stories filters sync with URL, back button works, and all stories show wit
     "Yashna's family celebration",
     "Shridhi's Birthday",
     "Harini & Pradeep's Gender Reveal",
+    "Satyav's 5th Birthday",
   ]);
 
   const filterLabels = await page.locator('[data-filter-link]').allTextContents();
   expect(filterLabels.map((t) => t.replace(/\s+/g, ' ').trim())).toEqual([
-    'All (6)',
+    'All (7)',
     'Birthdays',
     'House warmings',
     'Gender reveals',
@@ -292,7 +305,7 @@ test('stories filters sync with URL, back button works, and all stories show wit
 
   await page.goBack();
   await expect(page).toHaveURL(/\/stories\/$/);
-  await expect(page.locator('[data-story-card]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-story-card]:visible')).toHaveCount(7);
 
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `stories-${testInfo.project.name}.png`),
@@ -303,7 +316,7 @@ test('stories filters sync with URL, back button works, and all stories show wit
   const noJsCtx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const noJsPage = await noJsCtx.newPage();
   await noJsPage.goto('http://127.0.0.1:4321/stories/', { waitUntil: 'load' });
-  await expect(noJsPage.locator('[data-story-card]')).toHaveCount(6);
+  await expect(noJsPage.locator('[data-story-card]')).toHaveCount(7);
   for (const card of await noJsPage.locator('[data-story-card]').all()) {
     await expect(card).toBeVisible();
   }

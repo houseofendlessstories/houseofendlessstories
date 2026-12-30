@@ -983,6 +983,176 @@
       "height": 1600,
       "orientation": "landscape"
     },
+    "stories/satyav-birthday/cover.jpg": {
+      "sourceRel": "7.Satyav/Cover.jpg",
+      "sourceBytes": 12481861,
+      "sourceSha256": "8137dd53eeba25632935b2c15ea6daad167f0f5a7e49f35401f5c554e7ad3a6e",
+      "outputRel": "stories/satyav-birthday/cover.jpg",
+      "outputBytes": 285911,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-01.jpg": {
+      "sourceRel": "7.Satyav/SAT (1).jpg",
+      "sourceBytes": 14637384,
+      "sourceSha256": "117356219cdcb30cd4867626b8ee17d35b92939f5a6f66976e7348e78afe3004",
+      "outputRel": "stories/satyav-birthday/sat-01.jpg",
+      "outputBytes": 528360,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-02.jpg": {
+      "sourceRel": "7.Satyav/SAT (2).jpg",
+      "sourceBytes": 17473030,
+      "sourceSha256": "2fee13b256a37e34be8e7b938ae79f33cd43354319be9a625edd9380b50f3ff2",
+      "outputRel": "stories/satyav-birthday/sat-02.jpg",
+      "outputBytes": 575436,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-03.jpg": {
+      "sourceRel": "7.Satyav/SAT (3).jpg",
+      "sourceBytes": 18294576,
+      "sourceSha256": "5e9d009899259fb6011781980770822a545a6b7c15b32079720879f0a6385799",
+      "outputRel": "stories/satyav-birthday/sat-03.jpg",
+      "outputBytes": 487791,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-04.jpg": {
+      "sourceRel": "7.Satyav/SAT (4).jpg",
+      "sourceBytes": 17265921,
+      "sourceSha256": "c4a2a1e649cf0f252c5896ea7f902295da32df9dd12aba797e62a419685e6e27",
+      "outputRel": "stories/satyav-birthday/sat-04.jpg",
+      "outputBytes": 776204,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/satyav-birthday/sat-05.jpg": {
+      "sourceRel": "7.Satyav/SAT (5).jpg",
+      "sourceBytes": 17917361,
+      "sourceSha256": "b921a41f459b5213edaab7eb5a46d4191337709a7402544111a2d4ebb30839d8",
+      "outputRel": "stories/satyav-birthday/sat-05.jpg",
+      "outputBytes": 683270,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/satyav-birthday/sat-06.jpg": {
+      "sourceRel": "7.Satyav/SAT (6).jpg",
+      "sourceBytes": 13001065,
+      "sourceSha256": "b01e251f3923b9a2e9d8ec19d4d8063a29d8862264c0db6046ca118e5dfe7804",
+      "outputRel": "stories/satyav-birthday/sat-06.jpg",
+      "outputBytes": 534534,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/satyav-birthday/sat-07.jpg": {
+      "sourceRel": "7.Satyav/SAT (7).jpg",
+      "sourceBytes": 9987787,
+      "sourceSha256": "f74708d543d7ccaa5ba9c3630be20836e6453fca77d36969adcdd53bd80bec8f",
+      "outputRel": "stories/satyav-birthday/sat-07.jpg",
+      "outputBytes": 486906,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/satyav-birthday/sat-08.jpg": {
+      "sourceRel": "7.Satyav/SAT (8).jpg",
+      "sourceBytes": 18131189,
+      "sourceSha256": "594e6f09787f63c45484fb70d29ad64269e5082f0d7ce2be214b57fe4160a11d",
+      "outputRel": "stories/satyav-birthday/sat-08.jpg",
+      "outputBytes": 493076,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-09.jpg": {
+      "sourceRel": "7.Satyav/SAT (9).jpg",
+      "sourceBytes": 19974922,
+      "sourceSha256": "986a50f440797ee40d760499b00aae5238cdfca1e48538659d2ea483071a327d",
+      "outputRel": "stories/satyav-birthday/sat-09.jpg",
+      "outputBytes": 681704,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/satyav-birthday/sat-10.jpg": {
+      "sourceRel": "7.Satyav/SAT (10).jpg",
+      "sourceBytes": 7964626,
+      "sourceSha256": "dda92fe263f65c9efc6e89e650f3c53bfee9eff48fa6ef7b1ef15eef821a5ab4",
+      "outputRel": "stories/satyav-birthday/sat-10.jpg",
+      "outputBytes": 205959,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/satyav-birthday/sat-11.jpg": {
+      "sourceRel": "7.Satyav/SAT (11).jpg",
+      "sourceBytes": 15550332,
+      "sourceSha256": "962d8f12344914c2c0e06c6e6b42a3dd02a3f56275b0227d04d81c703987855d",
+      "outputRel": "stories/satyav-birthday/sat-11.jpg",
+      "outputBytes": 365082,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-12.jpg": {
+      "sourceRel": "7.Satyav/SAT (12).jpg",
+      "sourceBytes": 10049309,
+      "sourceSha256": "e3ae0a1d613bff2e69e01d9921da767f4bf6a0272836bafa20dc8e460aef9115",
+      "outputRel": "stories/satyav-birthday/sat-12.jpg",
+      "outputBytes": 293691,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-13.jpg": {
+      "sourceRel": "7.Satyav/SAT (13).jpg",
+      "sourceBytes": 19355168,
+      "sourceSha256": "23ef888cedf597120d1aedae2ed0a47104c2f3065be4819388e1e30c1ba521c2",
+      "outputRel": "stories/satyav-birthday/sat-13.jpg",
+      "outputBytes": 490432,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-14.jpg": {
+      "sourceRel": "7.Satyav/SAT (14).jpg",
+      "sourceBytes": 18871093,
+      "sourceSha256": "49ba427511e0642dea88259a43166a3a7b7b9c2410aa32191f4735726d8e1cfe",
+      "outputRel": "stories/satyav-birthday/sat-14.jpg",
+      "outputBytes": 519952,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-15.jpg": {
+      "sourceRel": "7.Satyav/SAT (15).jpg",
+      "sourceBytes": 20810128,
+      "sourceSha256": "b08a6bb7f831fd06d2a7a40c1315f6e7573fa7d97a7c3746f6b42f1ceddbbc91",
+      "outputRel": "stories/satyav-birthday/sat-15.jpg",
+      "outputBytes": 801157,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/satyav-birthday/sat-16.jpg": {
+      "sourceRel": "7.Satyav/SAT (16).jpg",
+      "sourceBytes": 10971534,
+      "sourceSha256": "81e69ae6291811295451549c70db1f60fbc09e27334b12e08612e1acae9a644c",
+      "outputRel": "stories/satyav-birthday/sat-16.jpg",
+      "outputBytes": 256653,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
     "hero/01.jpg": {
       "sourceRel": "LandingPage/1.jpg",
       "sourceBytes": 7387675,
@@ -1044,7 +1214,7 @@
       "orientation": "landscape"
     },
     "grid/grid-00.jpg": {
-      "sourceRel": "GRID 0.jpg",
+      "sourceRel": "Selected Grid/GRID 0.jpg",
       "sourceBytes": 24047199,
       "sourceSha256": "e977832fac8cd22b78050e6b36a8384129ff04fc692f9dd08db79b475bad3537",
       "outputRel": "grid/grid-00.jpg",
@@ -1052,26 +1222,6 @@
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
-    },
-    "grid/grid-15.jpg": {
-      "sourceRel": "GRID 15.jpg",
-      "sourceBytes": 17265921,
-      "sourceSha256": "c4a2a1e649cf0f252c5896ea7f902295da32df9dd12aba797e62a419685e6e27",
-      "outputRel": "grid/grid-15.jpg",
-      "outputBytes": 776204,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "grid/grid-16.jpg": {
-      "sourceRel": "GRID 16.jpg",
-      "sourceBytes": 12481861,
-      "sourceSha256": "8137dd53eeba25632935b2c15ea6daad167f0f5a7e49f35401f5c554e7ad3a6e",
-      "outputRel": "grid/grid-16.jpg",
-      "outputBytes": 285911,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
     }
   }
 }

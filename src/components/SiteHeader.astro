@@ -46,17 +46,24 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
     <div class="menu-contact">
       <p class="menu-area">{SITE.serviceAreas.join(' · ')}</p>
       <div class="menu-contact-links">
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href={mailHref}>{SITE.contact.email}</a>
-        <a href={telHref}>{SITE.contact.phoneDisplay}</a>
+        <a class="menu-action-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="menu-plain-link" href={mailHref}>{SITE.contact.email}</a>
+        <a class="menu-action-link" href={telHref}>
+          <span>{SITE.contact.phoneDisplay}</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
         <a
-          class="menu-ig-link"
+          class="menu-action-link menu-ig-link"
           href={SITE.contact.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
           <InstagramIcon />
           <span>@{SITE.contact.instagramHandle}</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -325,14 +332,53 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
     font-size: var(--text-sm);
     text-decoration: none;
     word-break: break-word;
+    transition: opacity var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease;
   }
 
-  .menu-contact-links a:hover {
+  .menu-contact-links a.menu-action-link {
+    gap: 0.35rem;
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+
+  .menu-contact-links a.menu-action-link:hover,
+  .menu-contact-links a.menu-action-link:focus-visible {
+    text-decoration-color: var(--color-ink);
+  }
+
+  .menu-contact-links a.menu-plain-link:hover,
+  .menu-contact-links a.menu-plain-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
   }
 
   .menu-ig-link {
-    gap: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  .link-arrow {
+    font-size: 0.85em;
+    color: var(--color-slate);
+    line-height: 1;
+    transition: transform var(--duration-fast) var(--ease-editorial), color var(--duration-fast) ease;
+  }
+
+  .menu-contact-links a.menu-action-link:hover .link-arrow,
+  .menu-contact-links a.menu-action-link:focus-visible .link-arrow {
+    color: var(--color-ink);
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-contact-links a,
+    .link-arrow {
+      transition: none;
+    }
+    .menu-contact-links a.menu-action-link:hover .link-arrow,
+    .menu-contact-links a.menu-action-link:focus-visible .link-arrow {
+      transform: none;
+    }
   }
 </style>
