@@ -22,7 +22,7 @@ All stale repo images and manifests from earlier passes were cleared and freshly
   - 16 frames reuse existing story masters via SHA-256 deduplication in `scripts/prepare-images.ts` (including `16-grid.md` → `sat-04.jpg` and `17-grid.md` → `satyav-birthday/cover.jpg`), avoiding duplicate image bloat.
   - 1 unique standalone frame (`grid-00.jpg`) lives in `src/assets/grid/`.
   - [ ] `13-grid.md` reuses `src/assets/stories/house-warming-story/shw-14.jpg`, which shows house number **`248`** — updating/excluding `shw-14.jpg` updates both the story and homepage grid.
-- [ ] **Story 7 confirmation (`src/content/stories/satyav-birthday.md`):** Confirm whether the title should stay *"Satyav's 5th Birthday"* (matching folder `7.Satyav`) or use the backdrop spelling, and confirm city (currently `Central TX`).
+- [ ] **Story 7 city confirmation (`src/content/stories/satyav-birthday.md`):** Title confirmed as *"Satyav's Birthday"*; confirm metro area (currently `Central TX`).
 - [ ] **House Warming privacy review (`src/assets/stories/house-warming-story/`):**
   - [ ] `shw-14.jpg` (formerly `housewarming-17.jpg`) shows house number **`248`** on the brick next to the garage — crop, retouch, or exclude if preferred.
   - [ ] `shw-06.jpg` (formerly `housewarming-08.jpg`) shows the exterior front of the house with a white SUV.

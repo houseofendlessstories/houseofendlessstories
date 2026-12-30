@@ -1,5 +1,5 @@
 ---
-title: Satyav's 5th Birthday
+title: Satyav's Birthday
 slug: satyav-birthday
 category: birthday
 city: Central TX

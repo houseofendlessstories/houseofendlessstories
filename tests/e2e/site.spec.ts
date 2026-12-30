@@ -286,7 +286,7 @@ test('stories filters sync with URL, back button works, and all stories show wit
     "Yashna's family celebration",
     "Shridhi's Birthday",
     "Harini & Pradeep's Gender Reveal",
-    "Satyav's 5th Birthday",
+    "Satyav's Birthday",
   ]);
 
   const filterLabels = await page.locator('[data-filter-link]').allTextContents();
