@@ -373,225 +373,225 @@
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00001.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00001.jpg",
-      "sourceBytes": 6992722,
-      "sourceSha256": "b1c671ed9a10d14939534341816ffa5bb494235ae656fe263106083606a37638",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00001.jpg",
-      "outputBytes": 455365,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/porshia-tanay-proposal/pbn00031.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00031.jpg",
-      "sourceBytes": 7265741,
-      "sourceSha256": "d7cfc2af0294b6f0ba8df250f3ce887ef4858711d595e5a2b3b6f2ac8e4a433d",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00031.jpg",
-      "outputBytes": 673423,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/porshia-tanay-proposal/pbn00093.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00093.jpg",
-      "sourceBytes": 7309113,
-      "sourceSha256": "e7b3b6d73e82d4435d546696bfc21cdc86df4eeb307adfdb840e7da0d14e0991",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00093.jpg",
-      "outputBytes": 474095,
-      "width": 1626,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/porshia-tanay-proposal/pbn00130.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00130.jpg",
-      "sourceBytes": 4156175,
-      "sourceSha256": "cf2e19459398400462fbd2efce11c669a4850c8da8f535741ad30dd762ba040f",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00130.jpg",
-      "outputBytes": 547499,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/porshia-tanay-proposal/pbn00213.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00213.jpg",
+    "stories/porshia-tanay-proposal/cover.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/cover.jpg",
       "sourceBytes": 8875750,
       "sourceSha256": "049884ec089b883e67f4272fc50c46c54b49f74ba49682655d6bcfe6030a331e",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00213.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/cover.jpg",
       "outputBytes": 394559,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00304.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00304.jpg",
+    "stories/porshia-tanay-proposal/pt-02.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (2).jpg",
       "sourceBytes": 6285646,
       "sourceSha256": "e3b41fb440e8a11eb8a07c160a15eb3c550f5f531be88e6ea9ee18fb61f168ed",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00304.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-02.jpg",
       "outputBytes": 344324,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00316.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00316.jpg",
+    "stories/porshia-tanay-proposal/pt-03.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (3).jpg",
       "sourceBytes": 8511103,
       "sourceSha256": "b7693f8e1d7395960517271b58bc195db08b038053f568b69589b81714458d55",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00316.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-03.jpg",
       "outputBytes": 342439,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00336.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00336.jpg",
+    "stories/porshia-tanay-proposal/pt-04.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (4).jpg",
       "sourceBytes": 7557256,
       "sourceSha256": "ee4e264e90ed246e7f7bfb0bfabec500e11421e01e42783518d084b1c3c9b356",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00336.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-04.jpg",
       "outputBytes": 310967,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00377.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00377.jpg",
+    "stories/porshia-tanay-proposal/pt-05.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (5).jpg",
       "sourceBytes": 7301527,
       "sourceSha256": "89b0390d7924cba0ee888757395cc1955077192fb186252d1b433fa816a9d9d5",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00377.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-05.jpg",
       "outputBytes": 400708,
       "width": 2400,
       "height": 1609,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00402.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00402.jpg",
+    "stories/porshia-tanay-proposal/pt-06.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (6).jpg",
       "sourceBytes": 8408748,
       "sourceSha256": "1cef24fb1a5ba9ce9722e7a21adf76c529b40b5588c5769c56dcd3a4bc600ec8",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00402.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-06.jpg",
       "outputBytes": 330054,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00480.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00480.jpg",
+    "stories/porshia-tanay-proposal/pt-07.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (7).jpg",
       "sourceBytes": 5772779,
       "sourceSha256": "4a98a189460075e3a68f33df460c7d5a29becb2f37436ebbf8b46168a53fa3ec",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00480.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-07.jpg",
       "outputBytes": 254953,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00517.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00517.jpg",
+    "stories/porshia-tanay-proposal/pt-08.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (8).jpg",
       "sourceBytes": 9447982,
       "sourceSha256": "75a8d0bc76112ba1a1b2a235ed99d0cbb5932ff9e38d6c39d33f9ca131598d07",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00517.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-08.jpg",
       "outputBytes": 489406,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00566.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00566.jpg",
+    "stories/porshia-tanay-proposal/pt-09.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (9).jpg",
       "sourceBytes": 9399564,
       "sourceSha256": "59c52eaa2535b88e2f96a71b063d10a04a3289491ff03445244f2cada213f6c1",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00566.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-09.jpg",
       "outputBytes": 411147,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00583.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00583.jpg",
+    "stories/porshia-tanay-proposal/pt-10.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (10).jpg",
       "sourceBytes": 10001243,
       "sourceSha256": "7c9f68bac30edece68e413e2389fcedc507244edafad6f1c97db617fbb4d8828",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00583.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-10.jpg",
       "outputBytes": 686760,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00605.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00605.jpg",
+    "stories/porshia-tanay-proposal/pt-11.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (11).jpg",
       "sourceBytes": 6822598,
       "sourceSha256": "1a49a62fc2b1cfd45dd7871f15e8427294ae41cab26f975db2c6bede14e75909",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00605.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-11.jpg",
       "outputBytes": 456130,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00606.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00606.jpg",
+    "stories/porshia-tanay-proposal/pt-12.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (12).jpg",
       "sourceBytes": 8567433,
       "sourceSha256": "d84123e77e5b33bf68cba661e3066801027019658394e42bec385698b24ccd1d",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00606.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-12.jpg",
       "outputBytes": 247560,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00608.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00608.jpg",
+    "stories/porshia-tanay-proposal/pt-13.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (13).jpg",
       "sourceBytes": 7639761,
       "sourceSha256": "4ef8549865af75c3c9e53e81bb128c70739ff3ba419107377d501707ae4f44bf",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00608.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-13.jpg",
       "outputBytes": 410384,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00628.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00628.jpg",
+    "stories/porshia-tanay-proposal/pt-14.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (14).jpg",
       "sourceBytes": 7795933,
       "sourceSha256": "a3c01ee6c18cbad6f14cab46a2a08312a0e995dbdbc6a14c21e6dc70ea5abbae",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00628.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-14.jpg",
       "outputBytes": 442001,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00639.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00639.jpg",
+    "stories/porshia-tanay-proposal/pt-15.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (15).jpg",
       "sourceBytes": 7381378,
       "sourceSha256": "95d5a38c52ab2f29a9b5bc984f1c3c7a5164b476f54a70dcde3486756ceafbc5",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00639.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-15.jpg",
       "outputBytes": 303875,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00644.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00644.jpg",
+    "stories/porshia-tanay-proposal/pt-16.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (16).jpg",
       "sourceBytes": 7707936,
       "sourceSha256": "23bfe88e0c092a706b200a511edd83bd722a795e184fcd943192d4213cd2a3fa",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00644.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-16.jpg",
       "outputBytes": 192040,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
     },
-    "stories/porshia-tanay-proposal/pbn00653.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00653.jpg",
+    "stories/porshia-tanay-proposal/pt-17.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (17).jpg",
       "sourceBytes": 5516030,
       "sourceSha256": "157ddf4b2411941cfce03006aab14cdd7704ff4cabe35900673d2c838a060a9e",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00653.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-17.jpg",
       "outputBytes": 203804,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
-    "stories/porshia-tanay-proposal/pbn00656.jpg": {
-      "sourceRel": "Porshia & Tanay's Proposal/PBN00656.jpg",
+    "stories/porshia-tanay-proposal/pt-18.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (18).jpg",
       "sourceBytes": 6375703,
       "sourceSha256": "b11e6c80932d9eff636d24b8bc2c9c9dc0c30b8d842f16fcd2d97834002d1c38",
-      "outputRel": "stories/porshia-tanay-proposal/pbn00656.jpg",
+      "outputRel": "stories/porshia-tanay-proposal/pt-18.jpg",
       "outputBytes": 234559,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
+    },
+    "stories/porshia-tanay-proposal/pt-19.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (19).jpg",
+      "sourceBytes": 6992722,
+      "sourceSha256": "b1c671ed9a10d14939534341816ffa5bb494235ae656fe263106083606a37638",
+      "outputRel": "stories/porshia-tanay-proposal/pt-19.jpg",
+      "outputBytes": 455365,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/porshia-tanay-proposal/pt-20.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (20).jpg",
+      "sourceBytes": 7265741,
+      "sourceSha256": "d7cfc2af0294b6f0ba8df250f3ce887ef4858711d595e5a2b3b6f2ac8e4a433d",
+      "outputRel": "stories/porshia-tanay-proposal/pt-20.jpg",
+      "outputBytes": 673423,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/porshia-tanay-proposal/pt-21.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (21).jpg",
+      "sourceBytes": 7309113,
+      "sourceSha256": "e7b3b6d73e82d4435d546696bfc21cdc86df4eeb307adfdb840e7da0d14e0991",
+      "outputRel": "stories/porshia-tanay-proposal/pt-21.jpg",
+      "outputBytes": 474095,
+      "width": 1626,
+      "height": 2400,
+      "orientation": "portrait"
+    },
+    "stories/porshia-tanay-proposal/pt-22.jpg": {
+      "sourceRel": "Porshia & Tanay's Proposal/PT (22).jpg",
+      "sourceBytes": 4156175,
+      "sourceSha256": "cf2e19459398400462fbd2efce11c669a4850c8da8f535741ad30dd762ba040f",
+      "outputRel": "stories/porshia-tanay-proposal/pt-22.jpg",
+      "outputBytes": 547499,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
     },
     "stories/house-warming-story/cover.jpg": {
       "sourceRel": "SagarHouse Warming/Cover.jpg",

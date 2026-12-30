@@ -10,7 +10,7 @@ Items remaining before production launch. Remove entries as confirmed.
 ## Re-imported asset notes (current library: 104 web masters)
 All stale repo images from earlier passes were cleared and freshly re-imported from the 7 re-sequenced source folders (`LandingPage` + 6 story folders):
 
-- [ ] **`Porshia & Tanay's Proposal` cover ambiguity:** This folder had **no `Cover.jpg`** file. Selected `pbn00608.jpg` (matching `Landing (1).jpg`) provisionally as `cover:` in `src/content/stories/porshia-tanay-proposal.md` — drop a `Cover.jpg` or change that one line if you prefer another frame (e.g. `pbn00377.jpg`).
+- [x] **All 6 story covers matched explicitly to `cover.jpg` / `Cover.jpg`:** `Porshia & Tanay's Proposal` now uses its `cover.jpg` (`pbn00213.jpg` equivalent) and renamed `pt-02`–`pt-22` sequence cleanly.
 - [ ] **House Warming privacy review (`src/assets/stories/house-warming-story/`):**
   - [ ] `shw-14.jpg` (formerly `housewarming-17.jpg`) shows house number **`248`** on the brick next to the garage — crop, retouch, or exclude before launch if preferred.
   - [ ] `shw-06.jpg` (formerly `housewarming-08.jpg`) shows the exterior front of the house with a white SUV.
