@@ -66,7 +66,7 @@ const hero = defineCollection({
   schema: ({ image }) =>
     z.object({
       headline: z.string().trim().min(1, 'Slide headline is required.'),
-      subtext: z.string().trim().min(1, 'Slide subtext is required.'),
+      subtext: z.string().trim().optional(),
       image: image(),
       mobileImage: image().optional(),
       companionImage: image().optional(),

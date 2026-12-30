@@ -1,60 +1,30 @@
 # Content TODO
 
-Every item below is a temporary placeholder, draft, or missing confirmation. Nothing has been fabricated as final fact. Remove items here as final copy, handles, and photos are confirmed.
+Items remaining before production launch. Remove entries as confirmed.
 
 ## Blocking production build (`npm run build`)
-The placeholder gate in `scripts/check-placeholders.ts` intentionally blocks `npm run build` until these values in `src/config/site.ts` are replaced with confirmed production values:
+- [ ] **`SITE_URL`** in `src/config/site.ts` — currently staging placeholder `https://TODO-DOMAIN.houseofendlessstories.workers.dev`. Replace with the live `.workers.dev` URL or custom `.com` domain.
+- [x] **`SITE.contact.instagramHandle`** — `house.of.endless.stories`.
+- [x] **`SITE.contact.instagramUrl`** — `https://www.instagram.com/house.of.endless.stories`.
 
-- [ ] **`SITE_URL`** — currently staging placeholder `https://TODO-DOMAIN.houseofendlessstories.workers.dev`. Replace with the live `.workers.dev` URL or final custom `.com` domain.
-- [x] **`SITE.contact.instagramHandle`** — set to `house.of.endless.stories`.
-- [x] **`SITE.contact.instagramUrl`** — set to `https://www.instagram.com/house.of.endless.stories`.
+## Re-imported asset notes (current library: 104 web masters)
+All stale repo images from earlier passes were cleared and freshly re-imported from the 7 re-sequenced source folders (`LandingPage` + 6 story folders):
 
-## Temporary assets & missing reference frames
-- [ ] **Temporary source folder:** All images currently under `src/assets/hero/` and `src/assets/stories/` were processed from the temporary desktop source folder (`Vercel.app Images`). Confirm final gallery selections before launch.
-- [ ] **Ignored duplicate folder:** The `uncompressed/` subfolder inside the originals folder was excluded to prevent double-importing duplicates.
-- [ ] **Slide Show duplicates:** Top-level `Slide Show/` contains full-resolution copies matching selected images from `Birthday-1`, `Birthday-2`, and `House Warming`. Confirm the final 5–10 hero slides once the full library is curated.
-- [ ] **Corrupt file check:** The previously noted 2-byte `Birthday-A (2).jpg` appears intact (multi-MB) in this temporary source folder. Confirm against your primary backup before deleting any old folders.
-- [ ] **Reference frames NOT yet in the temporary source folder:**
-  - [ ] Archival / inverted candid frame (*"Seen from a different angle."*)
-- [x] **Gender Reveal frames imported (`src/assets/stories/harini-pradeep-gender-reveal/`):** `h-p-28.jpg`, `h-p-210.jpg`, `h-p-215.jpg`, `h-p-230.jpg`, `h-p-237.jpg`, `h-p-240.jpg` (31 photos total) are now imported and published in preview (`harini-pradeep-gender-reveal.md`). Confirm whether to add `h-p-28.jpg` and `h-p-230.jpg` / `h-p-240.jpg` to the hero slideshow.
-- [ ] **Categories without photos yet** (booking lists all 6 services; gallery filters stay hidden for empty categories until published stories are added):
-  - [ ] Graduation photos (`graduation`)
-  - [ ] Baby showers (`baby-shower`)
-  - [ ] Fashion (`fashion`)
+- [ ] **`Porshia & Tanay's Proposal` cover ambiguity:** This folder had **no `Cover.jpg`** file. Selected `pbn00608.jpg` (matching `Landing (1).jpg`) provisionally as `cover:` in `src/content/stories/porshia-tanay-proposal.md` — drop a `Cover.jpg` or change that one line if you prefer another frame (e.g. `pbn00377.jpg`).
+- [ ] **House Warming privacy review (`src/assets/stories/house-warming-story/`):**
+  - [ ] `shw-14.jpg` (formerly `housewarming-17.jpg`) shows house number **`248`** on the brick next to the garage — crop, retouch, or exclude before launch if preferred.
+  - [ ] `shw-06.jpg` (formerly `housewarming-08.jpg`) shows the exterior front of the house with a white SUV.
+- [ ] **House Warming title confirmation:** Currently titled *"A new home, blessed together"* (from `SagarHouse Warming/`). Confirm if you want it titled `"Sagar's House Warming"` instead.
+- [x] **Gender Reveal reconciled:** Re-imported cleanly to the exact 20 frames in `Harini & Pradeep's Gender Reveal/` (`cover.jpg` + `hp-02`–`hp-23`). Earlier removed frames are gone from the repo.
+- [x] **Repo filename hygiene:** All folders and filenames under `src/assets/` and `src/content/` are strict lowercase kebab-case. External originals stay read-only and untouched.
 
-## Draft stories & metadata to confirm
-All currently published stories use `published: true` / `featured: true` strictly for the temporary preview set:
-
-- [ ] **Birthday story one (`birthday-story-one`)** — confirm final title, slug, metro city (`Austin, TX` / `San Antonio, TX` / `Central TX`), optional date, hook, and photo captions. Never add home addresses or children's full names.
-- [ ] **Birthday story two (`birthday-story-two`)** — confirm final title, slug, metro city, optional date, hook, and photo captions. Never add home addresses or children's full names.
-- [ ] **House warming story (`house-warming-story`)** — confirm final title, slug, metro city, optional date, hook, and optional narrative body. Never add home addresses or children's full names.
-  - [ ] **Privacy review:** `housewarming-17.jpg` (and duplicate `hero/slide-10.jpg`) shows house number `248` on the brick next to the garage — crop/retouch or exclude before final launch if you prefer. Review `housewarming-08.jpg` (exterior with white SUV) as well.
-- [ ] **Harini & Pradeep's Gender Reveal (`harini-pradeep-gender-reveal`)** — confirm city (`San Antonio, TX` currently set as requested placeholder), optional date, and optional narrative body. First names only for adults; no street addresses or children's full names.
-  - [ ] **Source folder reconciliation (7 frames removed locally):** `src/assets/stories/harini-pradeep-gender-reveal/` still holds 31 imported frames, while the read-only local `Gender Reveal/` folder currently has 24. Confirm whether to remove these 7 files from the repo and `harini-pradeep-gender-reveal.md`: `h-p-20.jpg`, `h-p-27.jpg`, `h-p-29.jpg`, `h-p-139.jpg`, `h-p-206.jpg`, `h-p-209.jpg`, `h-p-249.jpg`.
-- [ ] **Two new shoots published for preview (`published: true`)** — confirm final titles, metro cities, optional dates, and whether to add `Maternity` / `Proposals` to `CATEGORIES` (booking & "What we photograph") in `src/config/site.ts`:
-  - [ ] **`Navya & Sandeep` (`src/content/stories/navya-sandeep-maternity.md`)** — 14 photos in `src/assets/stories/navya-sandeep/`, category `maternity`, cover `a7r07663-01.jpg`, metro `Central TX`.
-  - [ ] **`Porshia & Tanay's Proposal` (`src/content/stories/porshia-tanay-proposal.md`)** — 47 photos in `src/assets/stories/porshia-tanay-proposal/`, category `proposal`, cover `pbn00377.jpg`, metro `San Antonio, TX`.
-- [x] **Repo filename hygiene:** All folders and filenames under `src/assets/` and `src/content/` verified lowercase kebab-case (`0` non-conforming files). The outside-the-repo originals folder remains read-only and untouched by design.
-
-## Draft hero headlines & subtexts
-The hero slideshow shows **one photo per published event** (4 unique slides, auto-advancing every 2.5 seconds with pause on hover/tap and disabled under `prefers-reduced-motion`):
-
-- [ ] **Slide 1 (`01-every-second.md`)** — `birthday-story-two` (`slide-04.jpg`): *"Every second of her growing up."*
-- [ ] **Slide 2 (`02-gathered.md`)** — `birthday-story-one` (`slide-02.jpg`): *"Gathered around the table."* (draft copy)
-- [ ] **Slide 3 (`03-blessings.md`)** — `house-warming-story` (`slide-08.jpg`): *"Blessings before the walls settle."*
-- [ ] **Slide 4 (`04-gender-reveal.md`)** — `harini-pradeep-gender-reveal` (`h-p-240.jpg`): *"Joy that can't stay inside the lines."*
-- Alternate frames still available in `src/assets/` if you ever want to swap: `birthday-b-05.jpg` / `birthday-b-06.jpg`, `housewarming-19.jpg`, `slide-05.jpg`, `h-p-28.jpg`, `h-p-230.jpg`.
-
-## Booking page Instagram DM link
-- [x] Activated at `https://ig.me/m/house.of.endless.stories` with inline SVG icon on `/book/`, homepage `#book`, Menu, and footer (`https://www.instagram.com/house.of.endless.stories`).
+## Hero slideshow (`LandingPage` — 6 slides, `2500ms`)
+- [x] Slide 1 (`landing-01.jpg`) — **When forever begins.** → `porshia-tanay-proposal`
+- [x] Slide 2 (`landing-02.jpg`) — **Maternity: Our next little chapter.** → `navya-sandeep-maternity`
+- [x] Slide 3 (`landing-03.jpg`) — **Her very own superhero** (standalone portrait, no subtext, no story link)
+- [x] Slide 4 (`landing-04.jpg`) — **A surprise worth celebrating.** → `harini-pradeep-gender-reveal`
+- [x] Slide 5 (`landing-05.jpg`) — **A day all about you.** → `birthday-story-one`
+- [x] Slide 6 (`landing-06.jpg`) — **New beginnings, old traditions.** → `house-warming-story`
 
 ## Testimonials & About copy
-Updated with approved editorial copy in `src/config/site.ts` (zero `"placeholder"`/`"temporary"`/`"draft"` labels on the live site):
-
-- [x] **Testimonials (3 stacked quotes):** Birthday family (Austin), Graduation family (San Antonio), Housewarming family (Central Texas) — replace later only if attributing to specific client names with written permission.
-- [x] **About & studio copy:** *"Quiet stories. Beautifully remembered."* (no personal name).
-
-## Copy edits / old errors checklist
-- [x] Use **House of Endless Stories** everywhere (no personal name anywhere in site copy, headings, metadata, About, or testimonials).
-- [x] Normalize phrasing: *"Birthdays and graduation photos"*, *"What we photograph"*, *"Yashna's family"* (when/if that story is confirmed — not used until confirmed).
-- [ ] Review all final story alt texts and selective optional 2–3 word captions (only placed on curated frames, never forced under every photo) for accuracy and privacy before launch.
+- [x] Updated in `src/config/site.ts` with clean approved copy (zero `"placeholder"` / `"temporary"` / `"draft"` labels, zero personal name).

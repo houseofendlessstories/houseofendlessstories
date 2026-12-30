@@ -62,12 +62,16 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     expect((actionsBox?.x ?? 0) + (actionsBox?.width ?? 0)).toBeGreaterThanOrEqual(1440 - 48);
   }
 
-  // Verify hero has 4 unique event slides and quiet print header (no gold CTA or service tagline in hero)
+  // Verify hero has 6 ordered slides and quiet print header (no gold CTA or service tagline in hero)
   const hero = page.locator('[data-hero-section]');
   await expect(hero).toBeVisible();
-  await expect(hero.locator('[data-hero-slide]')).toHaveCount(4);
+  await expect(hero.locator('[data-hero-slide]')).toHaveCount(6);
   await expect(hero.locator('.btn-primary')).toHaveCount(0);
   await expect(hero).not.toContainText('San Antonio and Austin');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="0"] .hero-headline')).toHaveText('When forever begins.');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-headline')).toHaveText('Her very own superhero');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-subtext')).toHaveCount(0);
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-link')).toHaveCount(0);
 
   // Verify full-bleed edge-to-edge hero image on mobile (zero side margins) and flush-left on desktop
   const mediaBox = await hero.locator('[data-hero-slide][data-slide-index="0"] .hero-media').boundingBox();
@@ -137,8 +141,8 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
     fullPage: true,
   });
 
-  // Manual next advances counter by 1 (wrapping 04 -> 01)
-  const expectedNext = String((Number(beforeCounter) % 4) + 1).padStart(2, '0');
+  // Manual next advances counter by 1 (wrapping 06 -> 01)
+  const expectedNext = String((Number(beforeCounter) % 6) + 1).padStart(2, '0');
   await page.locator('[data-hero-next]').click();
   await expect(page.locator('[data-hero-current]')).toHaveText(expectedNext);
 });
@@ -150,7 +154,17 @@ test('stories filters sync with URL, back button works, and all stories show wit
   await page.goto('/stories/', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-story-card]:visible')).toHaveCount(6);
 
-  // Confirm only active categories appear (no empty filters)
+  // Confirm exact story sequence 1..6 and active category filters
+  const storyTitles = await page.locator('[data-story-card] .story-title').allTextContents();
+  expect(storyTitles.map((t) => t.trim())).toEqual([
+    'A new home, blessed together',
+    "Yashna's family celebration",
+    "Porshia & Tanay's Proposal",
+    'Navya & Sandeep',
+    "Shridhi's Birthday",
+    "Harini & Pradeep's Gender Reveal",
+  ]);
+
   const filterLabels = await page.locator('[data-filter-link]').allTextContents();
   expect(filterLabels.map((t) => t.replace(/\s+/g, ' ').trim())).toEqual([
     'All (6)',

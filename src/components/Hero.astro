@@ -112,7 +112,9 @@ const paddedTotal = String(total).padStart(2, '0');
               <h2 class="hero-headline">{slide.data.headline}</h2>
             )}
 
-            <p class="hero-subtext">{slide.data.subtext}</p>
+            {slide.data.subtext && (
+              <p class="hero-subtext">{slide.data.subtext}</p>
+            )}
 
             {slide.data.storySlug && (
               <a class="hero-link" href={`/stories/${slide.data.storySlug}/`}>

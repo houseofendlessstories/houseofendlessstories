@@ -80,10 +80,10 @@ async function main(): Promise<void> {
   await mkdir(outDir, { recursive: true });
 
   // Default OG share image from Hero Slide 1
-  const defaultSrc = path.join(repoRoot, 'src', 'assets', 'hero', 'slide-04.jpg');
+  const defaultSrc = path.join(repoRoot, 'src', 'assets', 'hero', 'landing-01.jpg');
   if (existsSync(defaultSrc)) {
     const outPath = path.join(outDir, 'default.jpg');
-    const bytes = await generateOgJpeg(defaultSrc, outPath, 42, 40);
+    const bytes = await generateOgJpeg(defaultSrc, outPath, 50, 44);
     console.log(`  [ok] public/og/default.jpg (${(bytes / 1024).toFixed(1)} KB)`);
   }
 

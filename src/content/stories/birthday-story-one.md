@@ -5,46 +5,47 @@ category: birthday
 city: Central TX
 hook: A lavender afternoon, a little birthday magic, and a room full of people celebrating one little life.
 cover:
-  src: ../../assets/stories/birthday-story-one/birthday-a-03.jpg
-  alt: Parents and siblings guiding a toddler's hand over a pink birthday cake in front of lavender balloons
+  src: ../../assets/stories/birthday-story-one/cover.jpg
+  alt: Toddler seated on a white cake table beside a pink birthday cake and lavender butterfly balloon arch
   focalPoint:
     x: 50
-    y: 45
+    y: 48
 photos:
-  - src: ../../assets/stories/birthday-story-one/birthday-a-01.jpg
+  - src: ../../assets/stories/birthday-story-one/cover.jpg
+    alt: Toddler seated on a white cake table beside a pink birthday cake and lavender butterfly balloon arch
+    presentation: letterbox
+  - src: ../../assets/stories/birthday-story-one/birthday-01.jpg
     alt: Family members reacting playfully indoors as a colorful toy flies across the gathering room
-  - src: ../../assets/stories/birthday-story-one/birthday-a-02.jpg
-    alt: Toddler seated on a white cake table beside a pink cake and lavender butterfly balloon arch
-  - src: ../../assets/stories/birthday-story-one/birthday-a-03.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-02.jpg
     alt: Parents and family cutting a pink birthday cake together in front of a lavender balloon backdrop
-  - src: ../../assets/stories/birthday-story-one/birthday-a-04.jpg
+    presentation: feature
+  - src: ../../assets/stories/birthday-story-one/birthday-13.jpg
     alt: Four friends smiling together in front of the lavender butterfly balloon arch
-  - src: ../../assets/stories/birthday-story-one/birthday-a-05.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-15.jpg
     alt: Five family guests standing together indoors for a candid group portrait
-  - src: ../../assets/stories/birthday-story-one/birthday-a-06.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-16.jpg
     alt: Six women smiling together in front of the pastel birthday balloon arch
-  - src: ../../assets/stories/birthday-story-one/birthday-a-07.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-17.jpg
     alt: Vertical portrait of a grandmother in a pink sari holding the birthday toddler in front of balloons
-  - src: ../../assets/stories/birthday-story-one/birthday-a-08.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-18.jpg
     alt: Young girl wearing a floral headband seated thoughtfully with warm yellow foreground bokeh
-  - src: ../../assets/stories/birthday-story-one/birthday-a-09.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-19.jpg
     alt: Magician in a top hat performing in front of seated children and parents in the community hall
-  - src: ../../assets/stories/birthday-story-one/birthday-a-10.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-20.jpg
     alt: Magician gesturing skyward during a trick while children watch attentively from their chairs
-  - src: ../../assets/stories/birthday-story-one/birthday-a-11.jpg
-    alt: Wide view of the magic show performance with families gathered facing the stage
-  - src: ../../assets/stories/birthday-story-one/birthday-a-12.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-21.jpg
     alt: Vertical candid of a laughing young boy sitting in the audience during the birthday entertainment
-  - src: ../../assets/stories/birthday-story-one/birthday-a-13.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-22.jpg
     alt: Vertical portrait of smiling parents holding two young children before the pink balloon display
-  - src: ../../assets/stories/birthday-story-one/birthday-a-14.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-23.jpg
     alt: Family of three posing warmly beside the lavender butterfly backdrop and neon birthday sign
-  - src: ../../assets/stories/birthday-story-one/birthday-a-15.jpg
-    alt: Vertical candid of a smiling child in a yellow shirt reaching up to catch a floating white balloon
-  - src: ../../assets/stories/birthday-story-one/birthday-a-16.jpg
+  - src: ../../assets/stories/birthday-story-one/birthday-24.jpg
     alt: Family and friends gathered closely around the table clapping and smiling during the celebration
+  - src: ../../assets/stories/birthday-story-one/birthday-25.jpg
+    alt: Black-and-white candid of three smiling family guests talking together indoors
+  - src: ../../assets/stories/birthday-story-one/birthday-26.jpg
+    alt: Vertical candid of a young boy in a red plaid shirt walking playfully across the gathering room
 featured: true
-order: 2
+order: 5
 published: true
 ---
-
