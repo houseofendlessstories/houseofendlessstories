@@ -50,7 +50,10 @@ const mailHref = buildMailtoUrl('Photography availability inquiry');
           <span>WhatsApp</span>
           <span class="link-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="menu-plain-link" href={mailHref}>{SITE.contact.email}</a>
+        <a class="menu-action-link" href={mailHref}>
+          <span>{SITE.contact.email}</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
         <a class="menu-action-link" href={telHref}>
           <span>{SITE.contact.phoneDisplay}</span>
           <span class="link-arrow" aria-hidden="true">↗</span>

@@ -88,7 +88,9 @@ const instagramDmHref = buildInstagramDmUrl();
           rel="noopener noreferrer"
         >
           <InstagramIcon />
-          <span>or DM us on Instagram (@{SITE.contact.instagramHandle})</span>
+          <span class="ig-dm-label">
+            or DM us on Instagram (@{SITE.contact.instagramHandle})&nbsp;<span class="link-arrow" aria-hidden="true">↗</span>
+          </span>
         </a>
       ) : (
         <p class="ig-placeholder">
@@ -258,6 +260,39 @@ const instagramDmHref = buildInstagramDmUrl();
 
   .ig-dm-link {
     gap: 0.45rem;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color var(--duration-fast) ease;
+  }
+
+  .ig-dm-link:hover,
+  .ig-dm-link:focus-visible {
+    text-decoration-color: var(--color-ink);
+  }
+
+  .link-arrow {
+    display: inline-block;
+    font-size: 0.85em;
+    color: var(--color-slate);
+    line-height: 1;
+    transition: transform var(--duration-fast) var(--ease-editorial), color var(--duration-fast) ease;
+  }
+
+  .ig-dm-link:hover .link-arrow,
+  .ig-dm-link:focus-visible .link-arrow {
+    color: var(--color-ink);
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ig-dm-link,
+    .link-arrow {
+      transition: none;
+    }
+    .ig-dm-link:hover .link-arrow,
+    .ig-dm-link:focus-visible .link-arrow {
+      transform: none;
+    }
   }
 
   .ig-placeholder {

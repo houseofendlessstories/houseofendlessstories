@@ -1,13 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingForm from '../components/BookingForm.astro';
-import InstagramIcon from '../components/InstagramIcon.astro';
 import { CATEGORIES, SITE } from '../config/site';
-import { buildMailtoUrl, buildTelUrl, buildWhatsAppUrl } from '../lib/contact';
-
-const whatsappHref = buildWhatsAppUrl('Hi House of Endless Stories, I would like to check availability.');
-const mailHref = buildMailtoUrl('Photography availability inquiry');
-const telHref = buildTelUrl();
 ---
 
 <BaseLayout
@@ -22,34 +16,6 @@ const telHref = buildTelUrl();
         <p class="lead-copy">
           Tell us a little about your occasion and when you're planning it. We'd love to hear your story.
         </p>
-
-        <div class="direct-contact">
-          <h2 class="direct-heading">Direct contact</h2>
-          <ul class="direct-list">
-            <li>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                WhatsApp · +1 {SITE.contact.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a href={mailHref}>{SITE.contact.email}</a>
-            </li>
-            <li>
-              <a href={telHref}>Phone · {SITE.contact.phoneDisplay}</a>
-            </li>
-            <li>
-              <a
-                class="direct-ig-link"
-                href={SITE.contact.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <InstagramIcon />
-                <span>Instagram · @{SITE.contact.instagramHandle}</span>
-              </a>
-            </li>
-          </ul>
-        </div>
       </header>
 
       <div class="book-form-wrap">
@@ -110,52 +76,6 @@ const telHref = buildTelUrl();
     color: var(--color-slate);
     line-height: 1.62;
     max-width: 48ch;
-  }
-
-  .area-accent {
-    color: var(--color-ink);
-    font-weight: 500;
-  }
-
-  .direct-contact {
-    margin-top: var(--space-4);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-rule);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .direct-heading {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-  }
-
-  .direct-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .direct-list a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-min);
-    font-size: var(--text-sm);
-    color: var(--color-ink);
-    text-decoration: none;
-    word-break: break-word;
-  }
-
-  .direct-list a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  .direct-ig-link {
-    gap: 0.45rem;
   }
 
   .book-services {

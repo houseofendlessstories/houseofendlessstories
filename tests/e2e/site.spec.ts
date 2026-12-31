@@ -108,7 +108,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   await expect(page.locator('#book .btn-primary')).toHaveText('Contact us');
   await expect(page.locator('[data-mobile-bar]')).toHaveCount(0);
   await expect(page.locator('.footer-quote')).toHaveText('Moments worth coming back to.');
-  await expect(page.locator('footer .footer-action-link .link-arrow')).toHaveCount(3);
+  await expect(page.locator('footer .footer-action-link .link-arrow')).toHaveCount(4);
   await expect(page.locator('footer a[href*="instagram.com/house.of.endless.stories"]')).toBeVisible();
 
   const order = await page.evaluate(() => {
@@ -257,7 +257,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   // Confirm menu drawer mirrors footer arrow cues (WhatsApp, phone, Instagram)
   await page.locator('[data-menu-open]').click();
   await expect(page.locator('#site-menu-dialog')).toBeVisible();
-  await expect(page.locator('#site-menu-dialog .menu-action-link .link-arrow')).toHaveCount(3);
+  await expect(page.locator('#site-menu-dialog .menu-action-link .link-arrow')).toHaveCount(4);
   await page.waitForTimeout(420);
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `menu-${testInfo.project.name}.png`),
@@ -393,6 +393,9 @@ test('booking form builds exact WhatsApp and email URLs with San Antonio default
   page,
 }, testInfo) => {
   await page.goto('/book/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.direct-contact')).toHaveCount(0);
+  await expect(page.locator('.site-header .header-link')).toHaveText('Contact');
+  await expect(page.locator('.ig-dm-link .link-arrow')).toHaveCount(1);
   await expect(page.locator('#booking-city')).toHaveValue('San Antonio, TX');
   await expect(page.locator('#booking-event-type option[value="other"]')).toHaveText('Other');
 
