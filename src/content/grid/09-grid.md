@@ -1,10 +1,10 @@
 ---
-image: ../../assets/stories/house-warming-story/shw-15.jpg
-alt: Parents walking down the sunlit driveway holding hands with their toddler daughter in front of their new home
+image: ../../assets/stories/harini-pradeep-gender-reveal/hp-01.jpg
+alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
 focalPoint:
   x: 50
-  y: 42
-storySlug: house-warming-story
+  y: 34
+storySlug: harini-pradeep-gender-reveal
 order: 9
 published: true
 ---

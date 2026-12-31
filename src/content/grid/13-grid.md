@@ -1,10 +1,10 @@
 ---
-image: ../../assets/stories/house-warming-story/shw-14.jpg
-alt: Extended family standing together outside the decorated garage doorway of the new home
+image: ../../assets/stories/satyav-birthday/sat-04.jpg
+alt: Vertical evening portrait of three brothers in traditional attire smiling together before a birthday backdrop
 focalPoint:
   x: 50
-  y: 42
-storySlug: house-warming-story
+  y: 34
+storySlug: satyav-birthday
 order: 13
 published: true
 ---

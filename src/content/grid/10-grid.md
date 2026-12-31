@@ -1,10 +1,10 @@
 ---
-image: ../../assets/stories/birthday-story-one/birthday-18.jpg
-alt: Young girl wearing a floral headband seated thoughtfully with warm yellow foreground bokeh
+image: ../../assets/stories/house-warming-story/cover.jpg
+alt: Black-and-white portrait of family members sharing a warm embrace during the house warming celebration
 focalPoint:
   x: 50
-  y: 34
-storySlug: birthday-story-one
+  y: 38
+storySlug: house-warming-story
 order: 10
 published: true
 ---

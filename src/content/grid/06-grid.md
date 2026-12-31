@@ -1,10 +1,10 @@
 ---
-image: ../../assets/stories/porshia-tanay-proposal/pt-04.jpg
-alt: Black-and-white vertical portrait of Porshia and Tanay standing under evening string lights
+image: ../../assets/stories/birthday-story-one/birthday-13.jpg
+alt: Four friends smiling together in front of the lavender butterfly balloon arch
 focalPoint:
   x: 50
-  y: 44
-storySlug: porshia-tanay-proposal
+  y: 42
+storySlug: birthday-story-one
 order: 6
 published: true
 ---

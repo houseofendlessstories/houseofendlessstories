@@ -55,7 +55,9 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
 
   await page.goto('/', { waitUntil: 'networkidle' });
 
-  // Verify full-width desktop header pins brand flush left and actions flush right
+  // Verify full-width desktop header pins brand flush left and actions flush right, with "Contact" label
+  await expect(page.locator('.site-header .header-link')).toHaveText('Contact');
+  await expect(page.locator('body')).not.toContainText('Enquire');
   if (testInfo.project.name === 'desktop-1440') {
     const brandBox = await page.locator('.site-header .brand').boundingBox();
     const actionsBox = await page.locator('.site-header .header-actions').boundingBox();
@@ -77,9 +79,12 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   await expect(hero).not.toContainText('San Antonio and Austin');
   await expect(hero.locator('[data-hero-slide][data-slide-index="0"] .hero-headline')).toHaveText('Our next little chapter.');
   await expect(hero.locator('[data-hero-slide][data-slide-index="1"] .hero-headline')).toHaveText('When forever begins.');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-headline')).toHaveText('New beginnings, old traditions.');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="4"] .hero-headline')).toHaveText('Her very own superhero');
-  await expect(hero.locator('[data-hero-slide][data-slide-index="4"] .hero-subtext')).toHaveText("In the arms she'll always know.");
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-headline')).toHaveText('Her very own superhero');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="2"] .hero-subtext')).toHaveText("In the arms she'll always know.");
+  await expect(hero.locator('[data-hero-slide][data-slide-index="3"] .hero-headline')).toHaveText('A surprise worth celebrating.');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="4"] .hero-headline')).toHaveText('New beginnings, old traditions.');
+  await expect(hero.locator('[data-hero-slide][data-slide-index="5"] .hero-headline')).toHaveText('A day all about you.');
+  await expect(hero.locator('.hero-link .hero-link-arrow')).toHaveCount(6);
 
   // Verify full-bleed edge-to-edge hero image on mobile (~70-80% tall viewport presence) and flush-left on desktop
   const mediaBox = await hero.locator('[data-hero-slide][data-slide-index="0"] .hero-media').boundingBox();
@@ -91,7 +96,7 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
 
   // Verify updated section copy & order: Frames we love -> View all stories (6) -> What we photograph? -> Have a date in mind?
   await expect(page.locator('#frames-heading')).toHaveText('Frames we love');
-  await expect(page.locator('[data-grid-frame]')).toHaveCount(17);
+  await expect(page.locator('[data-grid-frame]')).toHaveCount(14);
   await expect(page.locator('#frames')).toContainText('View all stories (7)');
   await expect(page.locator('#what-we-photograph .section-heading')).toHaveText('What we photograph?');
   await expect(page.locator('body')).not.toContainText('Some moments stay with us.');
@@ -155,20 +160,20 @@ test('home page screenshots, transfer budget, hero slideshow, and order', async 
   const railY1 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
   expect(Math.abs(railY1 - railY0)).toBeLessThanOrEqual(1);
 
-  // Jump to Slide 3 (landscape house warming crop + longest copy check) and screenshot it
-  while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '03') {
+  // Jump to Slide 5 (landscape house warming crop + longest copy check) and screenshot it
+  while (((await page.locator('[data-hero-current]').textContent())?.trim() ?? '') !== '05') {
     await page.locator('[data-hero-next]').click();
     await page.waitForTimeout(960);
   }
-  const railY2 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
-  expect(Math.abs(railY2 - railY0)).toBeLessThanOrEqual(1);
-  const slide3Fits = await page.locator('[data-hero-slide][data-slide-index="2"] .hero-copy').evaluate((el) => ({
+  const railY4 = (await page.locator('.hero-controls').boundingBox())?.y ?? -1;
+  expect(Math.abs(railY4 - railY0)).toBeLessThanOrEqual(1);
+  const slide5Fits = await page.locator('[data-hero-slide][data-slide-index="4"] .hero-copy').evaluate((el) => ({
     scrollHeight: el.scrollHeight,
     clientHeight: el.clientHeight,
   }));
-  expect(slide3Fits.scrollHeight, `Slide 3 hero-copy clipped (${slide3Fits.scrollHeight} > ${slide3Fits.clientHeight})`).toBeLessThanOrEqual(slide3Fits.clientHeight + 1);
+  expect(slide5Fits.scrollHeight, `Slide 5 hero-copy clipped (${slide5Fits.scrollHeight} > ${slide5Fits.clientHeight})`).toBeLessThanOrEqual(slide5Fits.clientHeight + 1);
   await page.screenshot({
-    path: path.join(SCREENSHOT_DIR, `home-hero-slide3-${testInfo.project.name}.png`),
+    path: path.join(SCREENSHOT_DIR, `home-hero-slide5-${testInfo.project.name}.png`),
     fullPage: false,
   });
 
@@ -389,6 +394,11 @@ test('booking form builds exact WhatsApp and email URLs with San Antonio default
 }, testInfo) => {
   await page.goto('/book/', { waitUntil: 'networkidle' });
   await expect(page.locator('#booking-city')).toHaveValue('San Antonio, TX');
+  await expect(page.locator('#booking-event-type option[value="other"]')).toHaveText('Other');
+
+  await page.selectOption('#booking-event-type', 'other');
+  const otherWaHref = await page.locator('[data-booking-whatsapp]').getAttribute('href');
+  expect(decodeURIComponent(otherWaHref!.split('?text=')[1]!)).toContain('Event type: Other');
 
   await page.selectOption('#booking-event-type', 'graduation');
   await page.fill('#booking-date', '2027-05-15');

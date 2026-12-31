@@ -785,9 +785,19 @@
     },
     "stories/harini-pradeep-gender-reveal/cover.jpg": {
       "sourceRel": "6.Harini & Pradeep's Gender Reveal/Cover.jpg",
+      "sourceBytes": 7770901,
+      "sourceSha256": "b3dc72a65bae9536fe91306a4cbdd454977aabce923feaa60761f6b432950dec",
+      "outputRel": "stories/harini-pradeep-gender-reveal/cover.jpg",
+      "outputBytes": 560655,
+      "width": 2400,
+      "height": 1600,
+      "orientation": "landscape"
+    },
+    "stories/harini-pradeep-gender-reveal/hp-01.jpg": {
+      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (1).jpg",
       "sourceBytes": 7316839,
       "sourceSha256": "c0e2856424de2227c001f1c65fb7593d2cdafe701ba4dcd849e7305d56cab2a9",
-      "outputRel": "stories/harini-pradeep-gender-reveal/cover.jpg",
+      "outputRel": "stories/harini-pradeep-gender-reveal/hp-01.jpg",
       "outputBytes": 434572,
       "width": 1590,
       "height": 2400,
@@ -800,16 +810,6 @@
       "outputRel": "stories/harini-pradeep-gender-reveal/hp-02.jpg",
       "outputBytes": 460972,
       "width": 1592,
-      "height": 2400,
-      "orientation": "portrait"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-04.jpg": {
-      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (4).jpg",
-      "sourceBytes": 7918511,
-      "sourceSha256": "42076b9c60cb71d3ab7a5c9b9efa470e886e1f816a17ce3726209fa1d098f7ab",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-04.jpg",
-      "outputBytes": 373755,
-      "width": 1470,
       "height": 2400,
       "orientation": "portrait"
     },
@@ -919,16 +919,6 @@
       "sourceSha256": "cf43a40f48090cd73d8b5a9baa5f9930a860c1857506bc61f5e9a424f817b14f",
       "outputRel": "stories/harini-pradeep-gender-reveal/hp-17.jpg",
       "outputBytes": 554977,
-      "width": 2400,
-      "height": 1600,
-      "orientation": "landscape"
-    },
-    "stories/harini-pradeep-gender-reveal/hp-18.jpg": {
-      "sourceRel": "6.Harini & Pradeep's Gender Reveal/HP (18).jpg",
-      "sourceBytes": 7770901,
-      "sourceSha256": "b3dc72a65bae9536fe91306a4cbdd454977aabce923feaa60761f6b432950dec",
-      "outputRel": "stories/harini-pradeep-gender-reveal/hp-18.jpg",
-      "outputBytes": 560655,
       "width": 2400,
       "height": 1600,
       "orientation": "landscape"
@@ -1165,43 +1155,43 @@
     },
     "hero/02.jpg": {
       "sourceRel": "LandingPage/2.jpg",
-      "sourceBytes": 7795933,
-      "sourceSha256": "a3c01ee6c18cbad6f14cab46a2a08312a0e995dbdbc6a14c21e6dc70ea5abbae",
+      "sourceBytes": 8408748,
+      "sourceSha256": "1cef24fb1a5ba9ce9722e7a21adf76c529b40b5588c5769c56dcd3a4bc600ec8",
       "outputRel": "hero/02.jpg",
-      "outputBytes": 442001,
+      "outputBytes": 330054,
       "width": 1600,
       "height": 2400,
       "orientation": "portrait"
     },
     "hero/03.jpg": {
       "sourceRel": "LandingPage/3.jpg",
-      "sourceBytes": 6441297,
-      "sourceSha256": "7327d8ca4bab735b305220818aaf7c17f2819dd6e3a57b649e43667589687f67",
+      "sourceBytes": 4838252,
+      "sourceSha256": "d752ac0c29006aa03add1f16f722ea20494b82ca6872b540344b1252130668dd",
       "outputRel": "hero/03.jpg",
-      "outputBytes": 414860,
-      "width": 2400,
-      "height": 1485,
-      "orientation": "landscape"
+      "outputBytes": 262957,
+      "width": 1600,
+      "height": 2400,
+      "orientation": "portrait"
     },
     "hero/04.jpg": {
       "sourceRel": "LandingPage/4.jpg",
-      "sourceBytes": 9213448,
-      "sourceSha256": "fde2f317a8bfd9d77ebc716616c6567a8bcd9d9392b15035e1968fd3ed17dc45",
+      "sourceBytes": 7316839,
+      "sourceSha256": "c0e2856424de2227c001f1c65fb7593d2cdafe701ba4dcd849e7305d56cab2a9",
       "outputRel": "hero/04.jpg",
-      "outputBytes": 460972,
-      "width": 1592,
+      "outputBytes": 434572,
+      "width": 1590,
       "height": 2400,
       "orientation": "portrait"
     },
     "hero/05.jpg": {
       "sourceRel": "LandingPage/5.jpg",
-      "sourceBytes": 4838252,
-      "sourceSha256": "d752ac0c29006aa03add1f16f722ea20494b82ca6872b540344b1252130668dd",
+      "sourceBytes": 11134171,
+      "sourceSha256": "9415487676ca954933ef757df2c47571f2b11507e476e2347e7896b6a7022396",
       "outputRel": "hero/05.jpg",
-      "outputBytes": 262957,
-      "width": 1600,
-      "height": 2400,
-      "orientation": "portrait"
+      "outputBytes": 338453,
+      "width": 2400,
+      "height": 1351,
+      "orientation": "landscape"
     },
     "hero/06.jpg": {
       "sourceRel": "LandingPage/6.jpg",

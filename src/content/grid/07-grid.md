@@ -1,9 +1,9 @@
 ---
-image: ../../assets/stories/birthday-story-one/birthday-13.jpg
-alt: Four friends smiling together in front of the lavender butterfly balloon arch
+image: ../../assets/stories/birthday-story-one/birthday-21.jpg
+alt: Vertical candid of a laughing young boy sitting in the audience during the birthday entertainment
 focalPoint:
   x: 50
-  y: 42
+  y: 36
 storySlug: birthday-story-one
 order: 7
 published: true

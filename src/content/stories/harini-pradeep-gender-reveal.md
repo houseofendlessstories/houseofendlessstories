@@ -6,22 +6,22 @@ city: San Antonio, TX
 hook: Joy that can't stay inside the lines — a room full of laughter, blue smoke, and people cheering for who arrives next.
 cover:
   src: ../../assets/stories/harini-pradeep-gender-reveal/cover.jpg
-  alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
+  alt: Harini and Pradeep posing with friends behind the gender reveal cake table after the reveal
   focalPoint:
     x: 50
-    y: 34
+    y: 40
 photos:
   - src: ../../assets/stories/harini-pradeep-gender-reveal/cover.jpg
-    alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
-    caption: Side by side.
+    alt: Harini and Pradeep posing with friends behind the gender reveal cake table after the reveal
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp.jpg
     alt: Harini and Pradeep releasing a cloud of blue smoke in front of the backdrop to reveal a baby boy
     caption: The reveal.
     presentation: feature
+  - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-01.jpg
+    alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
+    caption: Side by side.
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-02.jpg
     alt: Vertical portrait of Harini in pink and Pradeep in white standing together inside a warm wood-lined entryway
-  - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-04.jpg
-    alt: Vertical portrait of Harini and Pradeep smiling warmly in the hallway together
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-06.jpg
     alt: Candid outdoor moment of guests laughing together near the trees during the gathering
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-08.jpg
@@ -46,8 +46,6 @@ photos:
     presentation: letterbox
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-17.jpg
     alt: One inflatable baby costume tumbling playfully on the patio floor as Harini laughs beside the table
-  - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-18.jpg
-    alt: Harini and Pradeep posing with friends behind the cake table after the reveal
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-19.jpg
     alt: Group portrait of Harini, Pradeep, and friends standing before the balloon arch at dusk
   - src: ../../assets/stories/harini-pradeep-gender-reveal/hp-20.jpg

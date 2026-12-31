@@ -105,7 +105,8 @@ const paddedTotal = String(total).padStart(2, '0');
 
               {slide.data.storySlug && (
                 <a class="hero-link" href={`/stories/${slide.data.storySlug}/`}>
-                  View this story
+                  <span>View this story</span>
+                  <span class="hero-link-arrow" aria-hidden="true">↗</span>
                 </a>
               )}
             </div>
@@ -551,6 +552,7 @@ const paddedTotal = String(total).padStart(2, '0');
   .hero-link {
     display: inline-flex;
     align-items: center;
+    gap: 0.35rem;
     min-height: var(--tap-min);
     margin-top: auto;
     font-family: var(--font-body);
@@ -560,16 +562,41 @@ const paddedTotal = String(total).padStart(2, '0');
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--color-rule);
-    text-underline-offset: 0.3em;
+    text-underline-offset: 0.28em;
     transition: text-decoration-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
   }
 
-  .hero-link:hover {
+  .hero-link-arrow {
+    font-size: 0.85em;
+    color: var(--color-slate);
+    line-height: 1;
+    transition: transform var(--duration-fast) var(--ease-editorial), color var(--duration-fast) ease;
+  }
+
+  .hero-link:hover,
+  .hero-link:focus-visible {
     text-decoration-color: var(--color-ink);
+  }
+
+  .hero-link:hover .hero-link-arrow,
+  .hero-link:focus-visible .hero-link-arrow {
+    color: var(--color-ink);
+    transform: translate3d(2px, -2px, 0);
   }
 
   .hero-link:active {
     opacity: 0.65;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-link,
+    .hero-link-arrow {
+      transition: none;
+    }
+    .hero-link:hover .hero-link-arrow,
+    .hero-link:focus-visible .hero-link-arrow {
+      transform: none;
+    }
   }
 
   /* Locked minimal bottom control rail */

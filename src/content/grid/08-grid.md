@@ -1,10 +1,10 @@
 ---
-image: ../../assets/stories/harini-pradeep-gender-reveal/cover.jpg
-alt: Vertical frame of Harini and Pradeep walking down a bright hallway sharing a candid smile
+image: ../../assets/stories/birthday-story-one/birthday-20.jpg
+alt: Magician gesturing skyward during a trick while children watch attentively from their chairs
 focalPoint:
-  x: 50
-  y: 34
-storySlug: harini-pradeep-gender-reveal
+  x: 42
+  y: 38
+storySlug: birthday-story-one
 order: 8
 published: true
 ---
